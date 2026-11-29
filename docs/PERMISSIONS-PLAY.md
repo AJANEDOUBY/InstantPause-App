@@ -4,6 +4,8 @@ Deux formulaires bloquent la release. Textes prêts à coller, **en anglais** : 
 examinateurs Google lisent l'anglais, quelle que soit la langue de la Console. La version
 française suit chaque bloc pour contrôle.
 
+> Version concernée : **1.8.0** (`versionCode 19`, `targetSdk 37`).
+
 ---
 
 ## 0. Accès à l'application (« Informations de connexion manquantes »)

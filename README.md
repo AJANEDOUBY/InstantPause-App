@@ -18,9 +18,9 @@ window ends; try again afterward. The intercepted call cannot be resumed from th
 
 No emergency blocking, no surveillance, no server: everything stays on your phone.
 
-The interface is available in **English (default), French and Spanish**. Pick the language
-in the app — **Security tab › App language** (Android 13 and later) — or from
-**Settings › Apps › Instant Pause › Language**; otherwise the app follows the phone language.
+The interface is available in **English (default), Spanish, French, Simplified Chinese and
+Hindi**. Pick the language in the app — **Security tab › App language** (Android 13 and later) — or
+from **Settings › Apps › Instant Pause › Language**; otherwise the app follows the phone language.
 
 ---
 
@@ -247,6 +247,10 @@ Important design points:
 
 Four layers, with no dependency from the domain to the UI or Android.
 
+Since 1.8.0, **no permanent background service or watchdog runs**. A short-lived `specialUse`
+service opens the pause screen, while `BootReceiver` and `AlarmManager` only restore the previous
+sound state at boot and at window boundaries.
+
 ```
 app/src/main/java/com/instantpause/app/
 ├── CoolDownApplication.kt          # @HiltAndroidApp
@@ -316,15 +320,14 @@ No network dependency, no analytics, no account.
 
 The latest signed version is available in **[Releases](../../releases/latest)**:
 
-**[⬇ InstantPause-1.6.0](../../releases/download/v1.6.0/InstantPause-1.6.0.apk)** - 6.7 MB · Android 10+
+**[⬇ InstantPause-1.8.0](../../releases/download/v1.8.0/InstantPause-1.8.0.apk)** - Android 10+
 
-> 1.7.0 is rolling out on Google Play. Its APK will be attached to the `v1.7.0` release
-> after the review; until then, the GitHub download above is the last signed APK (1.6.0).
+> 1.8.0 is available on Google Play. Its signed APK is attached to the `v1.8.0` release.
 
 ```bash
 # Verify the integrity of the downloaded file
-sha256sum InstantPause-1.6.0.apk
-# e4c7dde1d3e6a89be20dde68449560fbad13f2e1cb93c42ccd30b42256920af3
+sha256sum InstantPause-1.8.0.apk
+# checksum published in the v1.8.0 release notes
 ```
 
 > 🔄 **Package renamed in 1.4.0**: versions 1.3.x and earlier used
@@ -387,7 +390,7 @@ Before the first publication, the Play Console requires:
 2. the **Data safety** form — here everything is local: "no data collected";
 3. the **justification for sensitive permissions**, to be written when submitting:
    - `ANSWER_PHONE_CALLS`: hang up at 3 minutes a call to an allowed contact;
-   - `specialUse` foreground service: keeping the protection alive and the call timer;
+   - `specialUse` foreground service: briefly showing the pause screen and the call timer;
    - `USE_FULL_SCREEN_INTENT`: show the pause screen over the lock screen;
 4. the **foreground services** usage declaration (separate form).
 
@@ -427,7 +430,7 @@ verification, git tag and GitHub publication with the APK as an asset.
 .\release.ps1 -DryRun
 
 # With custom release notes
-.\release.ps1 -Notes .\notes-1.7.0.md
+.\release.ps1 -Notes .\notes-1.8.0.md
 ```
 
 If the signing credentials are set (see below), Gradle produces a signed APK directly:
@@ -530,7 +533,7 @@ implementation), which allows it to run with in-memory fakes.
 | `USE_FULL_SCREEN_INTENT` | Display on the lock screen — offered once at install on Android 14+ (non-blocking) |
 | `RECEIVE_BOOT_COMPLETED` | Re-arming after reboot |
 | `SCHEDULE_EXACT_ALARM` | Wake at the start/end of a window to restore the sound (only if *Silence during the pause* is on; inexact fallback if denied) |
-| `FOREGROUND_SERVICE` / `FOREGROUND_SERVICE_SPECIAL_USE` | Pause screen and call timer |
+| `FOREGROUND_SERVICE` / `FOREGROUND_SERVICE_SPECIAL_USE` | Pause screen and call timer (short-lived, no permanent service) |
 | `ANSWER_PHONE_CALLS` | Hang up at 3:00 a call to an allowed contact — optional, can be granted later from the Security tab |
 | `ACCESS_NOTIFICATION_POLICY` | Optional: turns on Do Not Disturb during a window (granted in the Security tab, off by default) |
 
@@ -539,7 +542,7 @@ implementation), which allows it to run with in-memory fakes.
 ## Known limitations
 
 - **VoIP calls not covered** (WhatsApp, Signal, Messenger, Telegram) — *next project,
-  outside the scope of 1.6.x*. These apps do not place calls through Telecom: they open
+  outside the scope of 1.8.x*. These apps do not place calls through Telecom: they open
   their own audio stream, and `CallScreeningService` is never consulted. No Android API
   allows a third-party app to see or reject a VoIP call. Concretely, during a protected
   window:

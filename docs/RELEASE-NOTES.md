@@ -157,6 +157,80 @@ Ya no se solicita la exención de optimización de batería: un aviso abre ahora
 
 ---
 
+## 1.8.0 - Android 17, sans watchdog, cinq langues
+
+### Anglais - `en-US`
+
+```
+<en-US>
+Instant Pause 1.8.0 is ready for Android 17 and One UI 9.
+
+No more permanent background service or watchdog: protection restarts after a reboot and restores your previous sound mode with a lightweight alarm.
+
+The pause screen now appears on the lock screen, and a banner helps you re-enable notifications or call permissions.
+
+Available in English, Spanish, French, Simplified Chinese and Hindi.
+</en-US>
+```
+
+### Espagnol - `es-ES`
+
+```
+<es-ES>
+Instant Pause 1.8.0 está listo para Android 17 y One UI 9.
+
+Sin servicio permanente ni watchdog: la protección se reactiva tras reiniciar y restaura tu modo de sonido anterior con una alarma ligera.
+
+La pantalla de pausa aparece en la pantalla de bloqueo y un aviso te ayuda a reactivar notificaciones o permisos de llamada.
+
+Disponible en inglés, español, francés, chino simplificado e hindi.
+</es-ES>
+```
+
+### Français - `fr-FR`
+
+```
+<fr-FR>
+Instant Pause 1.8.0 est prêt pour Android 17 et One UI 9.
+
+Plus de service permanent ni de watchdog : la protection reprend après un redémarrage et restaure votre mode sonore précédent via une alarme légère.
+
+L'écran de pause s'affiche sur l'écran verrouillé, et un bandeau vous aide à réactiver les notifications ou les permissions d'appel.
+
+Disponible en anglais, espagnol, français, chinois simplifié et hindi.
+</fr-FR>
+```
+
+### Chinois simplifié - `zh-CN`
+
+```
+<zh-CN>
+Instant Pause 1.8.0 已适配 Android 17 和 One UI 9。
+
+不再运行常驻后台服务或 watchdog：重启后保护会自动恢复，并通过轻量闹钟还原此前的声音模式。
+
+暂停界面可显示在锁屏上，应用内提示可帮助你重新开启通知或通话权限。
+
+支持英语、西班牙语、法语、简体中文和印地语。
+</zh-CN>
+```
+
+### Hindi - `hi-IN`
+
+```
+<hi-IN>
+Instant Pause 1.8.0 अब Android 17 और One UI 9 के लिए तैयार है।
+
+कोई स्थायी बैकग्राउंड सेवा या वॉचडॉग नहीं: रीबूट के बाद सुरक्षा फिर चालू होती है और हल्के अलार्म से पिछला साउंड मोड बहाल होता है।
+
+पॉज़ स्क्रीन लॉक स्क्रीन पर दिखती है, और एक बैनर सूचनाएँ या कॉल अनुमतियाँ फिर से चालू करने में मदद करता है।
+
+अंग्रेज़ी, स्पेनिश, फ़्रेंच, सरलीकृत चीनी और हिंदी में उपलब्ध।
+</hi-IN>
+```
+
+---
+
 ## Modèle pour la prochaine version
 
 Garde la même structure : trois phrases maximum, ce qui change pour l'utilisateur, aucun détail

@@ -3,10 +3,11 @@
 Analyse des remarques reçues après la 1.4.0. Chaque point est confronté au code réel, pas à
 l'intention.
 
-> **État 1.7.0** : ce document est un compte rendu historique. L'administrateur d'appareil a
+> **État 1.8.0** : ce document est un compte rendu historique. L'administrateur d'appareil a
 > été **retiré** en 1.7.0 (voir `notes-1.7.0.md` et la section « Anti-désinstallation » des
 > README). Les sections 1 et 3 décrivent donc l'application telle qu'elle était en 1.4.0 ; elles
-> sont conservées pour la traçabilité de la décision, pas comme état courant.
+> sont conservées pour la traçabilité de la décision, pas comme état courant. La 1.8.0 supprime
+> le watchdog et les services permanents (voir `docs/RELEASE-NOTES.md`).
 
 ---
 
@@ -204,3 +205,9 @@ dossier de permissions. **Ne pas toucher au code avant la publication du test fe
 4. Export / import JSON.
 
 Rien de tout cela ne justifie de retarder la publication.
+
+### 1.8.0 — livré (tag `v1.8.0`, `versionCode 19`)
+1. Compatibilité Android 17 (API 37) / One UI 9.0.
+2. Suppression du watchdog et des services permanents ; reprise via `BootReceiver` + `AlarmManager`.
+3. Écran de pause plein écran sur écran verrouillé et bandeau de permissions.
+4. Cinq langues : anglais, espagnol, français, chinois simplifié et hindi.

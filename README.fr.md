@@ -19,10 +19,10 @@ plage protégée : réessayez après. L’appel intercepté ne peut pas être re
 
 Pas de blocage d'urgence, pas de surveillance, pas de serveur : tout reste sur votre téléphone.
 
-L'interface est disponible en **anglais (par défaut), français et espagnol**. La langue se
-choisit dans l'app — **onglet Sécurité › Langue de l'application** (Android 13 et plus) — ou
-dans **Réglages › Applications › Instant Pause › Langue** ; sinon l'app suit la langue du
-téléphone.
+L'interface est disponible en **anglais (par défaut), espagnol, français, chinois simplifié et
+hindi**. La langue se choisit dans l'app — **onglet Sécurité › Langue de l'application**
+(Android 13 et plus) — ou dans **Réglages › Applications › Instant Pause › Langue** ; sinon
+l'app suit la langue du téléphone.
 
 ---
 
@@ -250,6 +250,10 @@ Points de conception importants :
 
 Organisation en quatre couches, sans dépendance du domaine vers l'UI ou Android.
 
+Depuis la 1.8.0, **aucun service permanent ni watchdog ne tourne**. Un service `specialUse`
+de courte durée ouvre l'écran de pause ; `BootReceiver` et `AlarmManager` ne font que
+rétablir le mode sonore au démarrage et aux limites de plage.
+
 ```
 app/src/main/java/com/instantpause/app/
 ├── CoolDownApplication.kt          # @HiltAndroidApp
@@ -315,16 +319,14 @@ Aucune dépendance réseau, aucun analytics, aucun compte.
 
 La dernière version signée est disponible dans les **[Releases](../../releases/latest)** :
 
-**[⬇ InstantPause-1.6.0](../../releases/download/v1.6.0/InstantPause-1.6.0.apk)** - 6,7 Mo · Android 10+
+**[⬇ InstantPause-1.8.0](../../releases/download/v1.8.0/InstantPause-1.8.0.apk)** - Android 10+
 
-> La 1.7.0 est en cours de déploiement sur Google Play. Son APK sera joint à la release
-> `v1.7.0` après la revue ; d'ici là, le téléchargement GitHub ci-dessus est le dernier APK
-> signé (1.6.0).
+> La 1.8.0 est disponible sur Google Play. Son APK signé est joint à la release `v1.8.0`.
 
 ```bash
 # Vérifier l'intégrité du fichier téléchargé
-sha256sum InstantPause-1.6.0.apk
-# e4c7dde1d3e6a89be20dde68449560fbad13f2e1cb93c42ccd30b42256920af3
+sha256sum InstantPause-1.8.0.apk
+# empreinte publiée dans les notes de la release v1.8.0
 ```
 
 > 🔄 **Paquet renommé en 1.4.0** : les versions 1.3.x et antérieures utilisaient
@@ -427,7 +429,7 @@ tag git et publication GitHub avec l'APK en asset.
 .\release.ps1 -DryRun
 
 # Avec des notes de release personnalisées
-.\release.ps1 -Notes .\notes-1.7.0.md
+.\release.ps1 -Notes .\notes-1.8.0.md
 ```
 
 Si les identifiants de signature sont renseignés (voir ci-dessous), Gradle produit directement un
@@ -529,7 +531,7 @@ ce qui permet de l'exécuter avec des fakes en mémoire.
 | `USE_FULL_SCREEN_INTENT` | Affichage sur écran verrouillé — proposé une fois à l'installation sur Android 14+ (non bloquant) |
 | `RECEIVE_BOOT_COMPLETED` | Ré-armement après redémarrage |
 | `SCHEDULE_EXACT_ALARM` | Réveil au début/à la fin d'une plage pour rétablir le son (uniquement si *Silence pendant la pause* est actif ; repli inexact si refusée) |
-| `FOREGROUND_SERVICE` / `FOREGROUND_SERVICE_SPECIAL_USE` | Écran de pause et minuteur d'appel |
+| `FOREGROUND_SERVICE` / `FOREGROUND_SERVICE_SPECIAL_USE` | Écran de pause et minuteur d'appel (de courte durée, aucun service permanent) |
 | `ANSWER_PHONE_CALLS` | Raccrocher à 3:00 l'appel vers un contact autorisé — facultative, accordable plus tard depuis l'onglet Sécurité |
 | `ACCESS_NOTIFICATION_POLICY` | Optionnel : active « Ne pas déranger » pendant une plage (accordée dans l'onglet Sécurité, désactivé par défaut) |
 
@@ -538,7 +540,7 @@ ce qui permet de l'exécuter avec des fakes en mémoire.
 ## Limites connues
 
 - **Appels VoIP non couverts** (WhatsApp, Signal, Messenger, Telegram) — *prochain chantier,
-  hors périmètre de la 1.6.x*. Ces apps ne composent pas via Telecom : elles ouvrent leur propre
+  hors périmètre de la 1.8.x*. Ces apps ne composent pas via Telecom : elles ouvrent leur propre
   flux audio, et `CallScreeningService` n'est jamais consulté. Aucune API Android ne permet à
   une app tierce de voir ni de refuser un appel VoIP. Concrètement, pendant une plage
   protégée :

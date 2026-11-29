@@ -21,10 +21,10 @@ interceptada desde esa pantalla.
 
 Sin bloqueo de emergencia, sin vigilancia, sin servidor: todo se queda en tu teléfono.
 
-La interfaz está disponible en **inglés (por defecto), francés y español**. El idioma se
-elige en la app — **pestaña Seguridad › Idioma de la aplicación** (Android 13 o superior) — o
-en **Ajustes › Aplicaciones › Instant Pause › Idioma**; si no, la app sigue el idioma del
-teléfono.
+La interfaz está disponible en **inglés (por defecto), español, francés, chino simplificado e
+hindi**. El idioma se elige en la app — **pestaña Seguridad › Idioma de la aplicación**
+(Android 13 o superior) — o en **Ajustes › Aplicaciones › Instant Pause › Idioma**; si no, la
+app sigue el idioma del teléfono.
 
 ---
 
@@ -255,6 +255,10 @@ Puntos de diseño importantes:
 
 Organización en cuatro capas, sin dependencia del dominio hacia la UI o Android.
 
+Desde la 1.8.0, **no se ejecuta ningún servicio permanente ni watchdog**. Un servicio
+`specialUse` de corta duración abre la pantalla de pausa; `BootReceiver` y `AlarmManager` solo
+restablecen el modo de sonido al arrancar y en los límites de las franjas.
+
 ```
 app/src/main/java/com/instantpause/app/
 ├── CoolDownApplication.kt          # @HiltAndroidApp
@@ -320,16 +324,14 @@ Sin dependencia de red, sin analítica, sin cuenta.
 
 La última versión firmada está disponible en **[Releases](../../releases/latest)**:
 
-**[⬇ InstantPause-1.6.0](../../releases/download/v1.6.0/InstantPause-1.6.0.apk)** - 6,7 MB · Android 10+
+**[⬇ InstantPause-1.8.0](../../releases/download/v1.8.0/InstantPause-1.8.0.apk)** - Android 10+
 
-> La 1.7.0 se está desplegando en Google Play. Su APK se adjuntará a la release `v1.7.0`
-> tras la revisión; mientras tanto, la descarga de GitHub de arriba es el último APK firmado
-> (1.6.0).
+> La 1.8.0 está disponible en Google Play. Su APK firmado se adjunta a la release `v1.8.0`.
 
 ```bash
 # Verificar la integridad del archivo descargado
-sha256sum InstantPause-1.6.0.apk
-# e4c7dde1d3e6a89be20dde68449560fbad13f2e1cb93c42ccd30b42256920af3
+sha256sum InstantPause-1.8.0.apk
+# huella publicada en las notas de la release v1.8.0
 ```
 
 > 🔄 **Paquete renombrado en 1.4.0**: las versiones 1.3.x y anteriores usaban
@@ -435,7 +437,7 @@ etiqueta git y publicación en GitHub con el APK como asset.
 .\release.ps1 -DryRun
 
 # Con notas de release personalizadas
-.\release.ps1 -Notes .\notes-1.7.0.md
+.\release.ps1 -Notes .\notes-1.8.0.md
 ```
 
 Si las credenciales de firma están configuradas (ver abajo), Gradle produce directamente un
@@ -537,7 +539,7 @@ Android), lo que permite ejecutarlo con fakes en memoria.
 | `USE_FULL_SCREEN_INTENT` | Visualización en pantalla bloqueada — se propone una vez al instalar en Android 14+ (no bloqueante) |
 | `RECEIVE_BOOT_COMPLETED` | Rearme tras el reinicio |
 | `SCHEDULE_EXACT_ALARM` | Despertar al inicio/fin de una franja para restablecer el sonido (solo si *Silencio durante la pausa* está activo; recurso inexacto si se deniega) |
-| `FOREGROUND_SERVICE` / `FOREGROUND_SERVICE_SPECIAL_USE` | Pantalla de pausa y temporizador de llamada |
+| `FOREGROUND_SERVICE` / `FOREGROUND_SERVICE_SPECIAL_USE` | Pantalla de pausa y temporizador de llamada (de corta duración, sin servicio permanente) |
 | `ANSWER_PHONE_CALLS` | Colgar a las 3:00 la llamada a un contacto autorizado — opcional, se puede conceder más tarde en la pestaña Seguridad |
 | `ACCESS_NOTIFICATION_POLICY` | Opcional: activa « No molestar » durante una franja (se concede en la pestaña Seguridad, desactivado por defecto) |
 
@@ -546,7 +548,7 @@ Android), lo que permite ejecutarlo con fakes en memoria.
 ## Límites conocidos
 
 - **Llamadas VoIP no cubiertas** (WhatsApp, Signal, Messenger, Telegram) — *próximo
-  proyecto, fuera del alcance de la 1.6.x*. Estas apps no llaman a través de Telecom: abren
+  proyecto, fuera del alcance de la 1.8.x*. Estas apps no llaman a través de Telecom: abren
   su propio flujo de audio, y `CallScreeningService` nunca se consulta. Ninguna API de
   Android permite a una app de terceros ver ni rechazar una llamada VoIP. En concreto,
   durante una franja protegida:

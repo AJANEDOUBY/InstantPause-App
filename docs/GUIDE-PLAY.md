@@ -5,7 +5,7 @@
 > Guide écrit pour être suivi sans rien connaître à la Play Console. Chaque étape dit **où
 cliquer**, **ce qu'on écrit** et **combien de temps ça prend**.
 
-> Version concernée : **1.7.0** (`com.instantpause.app`), bundle `InstantPause-1.7.0.aab`.
+> Version concernée : **1.8.0** (`com.instantpause.app`, `versionCode 19`), bundle `InstantPause-1.8.0.aab`.
 > Compte : personnel, créé après le 13 novembre 2023 — les règles « 12 testeurs » s'appliquent.
 
 ---
@@ -16,7 +16,7 @@ Avant de toucher à la Play Console, réunir ces fichiers. Sans eux, on s'arrêt
 
 | Élément | Où | État |
 |---|---|---|
-| Le bundle | `InstantPause-1.7.0.aab` (généré par `release.ps1`) | ✅ prêt pour la 1.7.0 |
+| Le bundle | `InstantPause-1.8.0.aab` (généré par `release.ps1`) | ✅ prêt pour la 1.8.0 |
 | URL de confidentialité | `https://ajanedouby.github.io/instant-pause-privacy/` | ✅ en ligne |
 | Icône 512 × 512 px, PNG | à produire depuis `mipmap-anydpi/ic_launcher.xml` | ❌ manquant |
 | Visuel « bannière » 1024 × 500 px | à produire | ❌ manquant |
@@ -171,7 +171,7 @@ Menu **Politique → Contenu de l'application**. Chaque ligne doit finir en vert
 
 1. Menu **Tester et publier → Tests → Tests internes** → **Créer une release**.
    (Les tests internes sont facultatifs, mais ils évitent de griller une soumission en production.)
-2. **Importer** `InstantPause-1.7.0.aab`.
+2. **Importer** `InstantPause-1.8.0.aab`.
 3. La Console affiche alors les **déclarations de permissions sensibles**. C'est le moment
    délicat de tout le processus.
 
@@ -221,7 +221,7 @@ Deux choix :
 2. **Importer le zip préparé**, qui contient les `.so` extraits du bundle :
 
    ```
-   InstantPause-1.7.0-symboles-natifs.zip
+   InstantPause-1.8.0-symboles-natifs.zip
    ```
 
    Chemin dans la Console : **Tester et publier → Explorateur d'app bundle → sélectionner
