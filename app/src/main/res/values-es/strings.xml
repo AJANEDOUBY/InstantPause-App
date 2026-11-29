@@ -22,6 +22,8 @@
     <string name="banner_overlay_message">Necesario para mostrar la pantalla de pausa durante una llamada.</string>
     <string name="banner_battery_title">Protección tras reiniciar</string>
     <string name="banner_battery_message">Permite el inicio automático y el uso de batería sin restricciones.</string>
+    <string name="banner_notifications_title">Notificaciones desactivadas</string>
+    <string name="banner_notifications_message">Permita las notificaciones para mostrar alertas de pausa al bloquear una llamada.</string>
     <string name="banner_allow">Permitir</string>
 
     <!-- Pantalla de activación del rol -->
@@ -73,7 +75,6 @@
     <string name="security_title">Seguridad</string>
     <string name="security_subtitle">Evita que la protección se desactive por impulso.</string>
     <string name="version_label">Instant Pause %1$s</string>
-    <string name="action_remove_protection">Quitar la protección</string>
 
     <!-- Mensaje de la pantalla de pausa -->
     <string name="pause_message_title">Mensaje de la pantalla de pausa</string>
@@ -103,6 +104,7 @@
 
     <!-- Pantalla de pausa -->
     <string name="pause_title">Tómate un momento.</string>
+    <string name="pause_no_resume">Cerrar esta pantalla no realizará la llamada. Las llamadas seguirán bloqueadas hasta que termine este horario.</string>
     <string name="pause_inhale">Inspira suavemente…</string>
     <string name="pause_exhale">Espira despacio…</string>
     <string name="action_close">Cerrar</string>
@@ -113,7 +115,7 @@
     <string name="hangup_info_timer">La cuenta atrás empieza al contestar: 3 minutos de conversación, no 3 minutos contando el tono.</string>
     <string name="hangup_info_end">A las 0:00 se corta la línea. Vuelves a empezar de cero en la siguiente llamada, tantas veces como haga falta.</string>
     <string name="hangup_denied">El permiso se ha denegado de forma permanente: Android no volverá a mostrarlo. Abre los ajustes de la app para concederlo.</string>
-    <string name="hangup_footer">La app permanece en esta pantalla hasta que se conceda el permiso.</string>
+    <string name="hangup_footer">Puedes activarlo más tarde en la pestaña Seguridad.</string>
     <string name="action_allow">Permitir</string>
     <string name="action_open_settings">Abrir ajustes</string>
     <string name="action_app_settings">Ajustes de la app</string>
@@ -146,6 +148,12 @@
     <string name="zen_cancel_reason">¿Detener el modo Zen ahora? Las llamadas dejarán de bloquearse hasta la próxima franja.</string>
 
     <!-- Franjas -->
+    <string name="zen_hours_4">4 h</string>
+    <string name="zen_hours_6">6 h</string>
+    <string name="zen_hours_8">8 h</string>
+    <string name="zen_hours_10">10 h</string>
+    <string name="zen_hours_12">12 h</string>
+
     <string name="empty_title">Ninguna franja configurada</string>
     <string name="empty_body">Añade una franja para activar la protección automática (p. ej., de 22:00 a 7:00).</string>
     <string name="schedule_disable_reason">¿Desactivar la franja %1$s – %2$s? Sin ella, nada bloqueará tus llamadas en ese tramo.</string>
@@ -206,15 +214,11 @@
     <string name="channel_quiet_desc">Recordatorio discreto mientras se muestra la pantalla de pausa</string>
     <string name="channel_call_timer_name">Temporizador de llamada autorizada</string>
     <string name="channel_call_timer_desc">Cuenta atrás de las llamadas al círculo de confianza</string>
-    <string name="channel_watchdog_name">Vigilancia de Instant Pause</string>
-    <string name="channel_watchdog_desc">Mantiene la protección activa en segundo plano</string>
     <string name="notif_blocked_title">Llamada bloqueada</string>
     <string name="notif_blocked_text">Toca aquí para recuperar el aliento.</string>
     <string name="notif_blocked_big_text">Toca para abrir la pantalla de pausa y respirar un momento.</string>
     <string name="notif_pause_preparing">Preparando la pausa…</string>
     <string name="notif_allowed_call_title">Llamada autorizada</string>
-    <string name="notif_watchdog_title">Vigilancia de Instant Pause</string>
-    <string name="notif_watchdog_text">Tu protección está activa.</string>
     <string name="call_timer_prefix">Tiempo restante</string>
     <string name="call_timer_line">%1$s: %2$s</string>
     <string name="call_time_up_cut">Tiempo agotado: llamada cortada</string>
@@ -222,7 +226,7 @@
 
     <!-- Silencio durante las franjas (No molestar) -->
     <string name="dnd_title">Silencio durante la pausa</string>
-    <string name="dnd_subtitle">Silencia los tonos de WhatsApp, Signal y Telegram durante tus franjas. Las llamadas de emergencia y las alarmas siguen siendo posibles.</string>
+    <string name="dnd_subtitle">Activa « No molestar » durante tus franjas. Lo que sigue sonando depende de tus ajustes de Android.</string>
     <string name="dnd_allow">Permitir el acceso a «No molestar»</string>
     <string name="dnd_access_needed">Acceso no concedido: Android exige una autorización explícita (Ajustes › Acceso especial de apps).</string>
     <string name="dnd_access_lost">Acceso retirado: el sonido sigue silenciado hasta que desactives «No molestar» manualmente.</string>
@@ -239,5 +243,7 @@
     <string name="language_name_en">English</string>
     <string name="language_name_fr">Français</string>
     <string name="language_name_es">Español</string>
+    <string name="language_name_zh">中文</string>
+    <string name="language_name_hi">हिन्दी</string>
     <string name="language_requires_android13">Disponible desde Android 13. Antes, la aplicación sigue el idioma del teléfono.</string>
 </resources>

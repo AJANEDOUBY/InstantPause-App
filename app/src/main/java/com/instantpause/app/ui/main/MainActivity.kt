@@ -32,8 +32,6 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.instantpause.app.R
 import com.instantpause.app.domain.security.AppLockManager
-import com.instantpause.app.system.CoolDownWatchdogService
-import com.instantpause.app.system.WatchdogAlarmReceiver
 import com.instantpause.app.ui.logs.LogsScreen
 import com.instantpause.app.ui.schedule.ScheduleScreen
 import com.instantpause.app.ui.security.FullScreenIntentScreen
@@ -54,6 +52,7 @@ class MainActivity : ComponentActivity() {
     private var canHangUp by mutableStateOf(false)
     private var hangupAsked by mutableStateOf(false)
     private var fullScreenIntentAllowed by mutableStateOf(true)
+    private var notificationsEnabled by mutableStateOf(true)
 
     private val roleRequestLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult(),
@@ -63,7 +62,12 @@ class MainActivity : ComponentActivity() {
 
     private val notificationsPermissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestPermission()
-    ) { }
+    ) { granted ->
+        notificationsEnabled = granted && areNotificationsActive()
+        if (!notificationsEnabled) {
+            openNotificationSettings()
+        }
+    }
 
     /** Raccrocher un appel autorisé à la fin des 3 minutes (TelecomManager.endCall). */
     private val hangupPermissionLauncher = registerForActivityResult(
@@ -71,6 +75,7 @@ class MainActivity : ComponentActivity() {
     ) { granted ->
         canHangUp = granted
         hangupAsked = true
+        if (granted) viewModel.markHangupPromptDone()
     }
 
     /**
@@ -85,17 +90,9 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        CoolDownWatchdogService.startIfNeeded(this)
-        WatchdogAlarmReceiver.startAlarm(this)
         batteryOptimized = isBatteryOptimized()
         refreshFullScreenIntent()
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
-            (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) !=
-                    PackageManager.PERMISSION_GRANTED)
-        ) {
-            notificationsPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
-        }
+        notificationsEnabled = areNotificationsActive()
 
         setContent {
             CoolDownTheme {
@@ -104,12 +101,15 @@ class MainActivity : ComponentActivity() {
                 val lockState by securityViewModel.state.collectAsStateWithLifecycle()
                 val fullScreenAcknowledged by
                     viewModel.fullScreenIntentDone.collectAsStateWithLifecycle()
+                val hangupAcknowledged by
+                    viewModel.hangupPromptDone.collectAsStateWithLifecycle()
 
                 when (onboardingStage(
                     loading = lockState.status == AppLockManager.Status.LOADING,
                     hasCode = lockState.status != AppLockManager.Status.DISABLED,
                     roleHeld = roleHeld,
                     canHangUp = canHangUp,
+                    hangupAcknowledged = hangupAcknowledged,
                     canUseFullScreenIntent = fullScreenIntentAllowed,
                     fullScreenAcknowledged = fullScreenAcknowledged
                 )) {
@@ -119,7 +119,9 @@ class MainActivity : ComponentActivity() {
                     // Aucun code : l'app ne va pas plus loin. Le verrou n'est pas une option.
                     OnboardingStage.SETUP_CODE -> SetupScreen(vm = securityViewModel)
 
-                    // Raccrochage à 3 minutes : obligatoire, ce n'est pas une option.
+                    // Raccrochage à 3 minutes : proposé une fois, non bloquant.
+                    // Refusé, la protection fonctionne toujours (minuteur visible
+                    // mais ligne non coupée) et l'onglet Sécurité permet d'y revenir.
                     OnboardingStage.HANGUP_PERMISSION -> HangupPermissionScreen(
                         needsSettings = hangupNeedsSettings,
                         onRequest = {
@@ -127,7 +129,8 @@ class MainActivity : ComponentActivity() {
                                 Manifest.permission.ANSWER_PHONE_CALLS
                             )
                         },
-                        onOpenSettings = { openAppSettings() }
+                        onOpenSettings = { openAppSettings() },
+                        onSkip = { viewModel.markHangupPromptDone() }
                     )
 
                     OnboardingStage.ACTIVATE_ROLE -> RoleActivationScreen(
@@ -148,6 +151,7 @@ class MainActivity : ComponentActivity() {
                     OnboardingStage.MAIN -> MainScreen(
                         hasOverlayPermission = hasOverlayPermission,
                         batteryOptimized = batteryOptimized,
+                        notificationsEnabled = notificationsEnabled,
                         onRequestOverlayPermission = {
                             startActivity(
                                 Intent(
@@ -156,7 +160,8 @@ class MainActivity : ComponentActivity() {
                                 )
                             )
                         },
-                        onRequestBatteryExemption = { requestBatteryExemption() }
+                        onRequestBatteryExemption = { requestBatteryExemption() },
+                        onRequestNotifications = { requestOrOpenNotifications() }
                     )
                 }
             }
@@ -168,10 +173,53 @@ class MainActivity : ComponentActivity() {
         viewModel.refreshRole()
         hasOverlayPermission = Settings.canDrawOverlays(this)
         batteryOptimized = isBatteryOptimized()
+        notificationsEnabled = areNotificationsActive()
         canHangUp = checkSelfPermission(Manifest.permission.ANSWER_PHONE_CALLS) ==
                 PackageManager.PERMISSION_GRANTED
+        if (canHangUp) viewModel.markHangupPromptDone()
         refreshFullScreenIntent()
         viewModel.syncDnd()
+    }
+
+    private fun areNotificationsActive(): Boolean {
+        val nm = getSystemService(NotificationManager::class.java) ?: return false
+        val permissionOk = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
+                checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) ==
+                PackageManager.PERMISSION_GRANTED
+        if (!permissionOk || !nm.areNotificationsEnabled()) return false
+
+        val channel = nm.getNotificationChannel("cooldown_protection")
+        return channel == null || channel.importance != NotificationManager.IMPORTANCE_NONE
+    }
+
+    private fun requestOrOpenNotifications() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) !=
+            PackageManager.PERMISSION_GRANTED
+        ) {
+            notificationsPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+        } else {
+            openNotificationSettings()
+        }
+    }
+
+    private fun openNotificationSettings() {
+        val nm = getSystemService(NotificationManager::class.java)
+        val channel = nm?.getNotificationChannel("cooldown_protection")
+        val channelMuted = nm?.areNotificationsEnabled() == true &&
+                channel?.importance == NotificationManager.IMPORTANCE_NONE
+
+        val intent = if (channelMuted) {
+            Intent(Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS).apply {
+                putExtra(Settings.EXTRA_APP_PACKAGE, packageName)
+                putExtra(Settings.EXTRA_CHANNEL_ID, "cooldown_protection")
+            }
+        } else {
+            Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).apply {
+                putExtra(Settings.EXTRA_APP_PACKAGE, packageName)
+            }
+        }
+        runCatching { startActivity(intent) }.onFailure { openAppSettings() }
     }
 
     /**
@@ -221,12 +269,9 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun requestBatteryExemption() {
-        // Conforme Google Play : ouvre les réglages batterie sans utiliser REQUEST_IGNORE_BATTERY_OPTIMIZATIONS.
-        runCatching {
-            startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
-        }.onFailure {
-            openAppSettings()
-        }
+        // Ouvre directement la fiche Informations sur l'application (Batterie -> Non restreinte)
+        // au lieu de la liste globale Android filtrée sur Samsung One UI.
+        openAppSettings()
     }
 }
 
@@ -241,8 +286,10 @@ private fun LoadingScreen() {
 private fun MainScreen(
     hasOverlayPermission: Boolean,
     batteryOptimized: Boolean,
+    notificationsEnabled: Boolean,
     onRequestOverlayPermission: () -> Unit,
-    onRequestBatteryExemption: () -> Unit
+    onRequestBatteryExemption: () -> Unit,
+    onRequestNotifications: () -> Unit
 ) {
     var selectedTab by remember { mutableIntStateOf(0) }
 
@@ -274,6 +321,9 @@ private fun MainScreen(
             }
             if (batteryOptimized) {
                 BatteryBanner(onRequestExemption = onRequestBatteryExemption)
+            }
+            if (!notificationsEnabled) {
+                NotificationBanner(onRequestNotifications = onRequestNotifications)
             }
 
             Box(modifier = Modifier.weight(1f).fillMaxWidth()) {

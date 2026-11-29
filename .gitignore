@@ -18,7 +18,6 @@ local.properties
 *.apk
 *.aab
 /app/build
-/build
 .kotlin/
 *.hprof
 
@@ -31,6 +30,6 @@ local.properties
 *symboles-natifs.zip
 
 # Artefacts locaux temporaires
-CoolDown
+/CoolDown
 CoolDown-1.zip
 copy

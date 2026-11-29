@@ -2,9 +2,11 @@ package com.instantpause.app.ui.schedule
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.instantpause.app.R
 import com.instantpause.app.data.datastore.ProtectionPrefs
 import com.instantpause.app.domain.dnd.DndController
 import com.instantpause.app.domain.model.Schedule
+import com.instantpause.app.domain.protection.ProtectionAlarms
 import com.instantpause.app.domain.repository.ScheduleRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
@@ -18,7 +20,8 @@ import javax.inject.Inject
 class ScheduleViewModel @Inject constructor(
     private val repository: ScheduleRepository,
     private val prefs: ProtectionPrefs,
-    private val dnd: DndController
+    private val dnd: DndController,
+    private val alarms: ProtectionAlarms
 ) : ViewModel() {
 
     val schedules: StateFlow<List<Schedule>> = repository.observeAll()
@@ -51,6 +54,7 @@ class ScheduleViewModel @Inject constructor(
                 )
             )
             syncDnd()
+            rescheduleAlarms()
         }
     }
 
@@ -67,6 +71,7 @@ class ScheduleViewModel @Inject constructor(
         viewModelScope.launch {
             prefs.setEmergencyUntil(end)
             syncDnd()
+            rescheduleAlarms()
         }
     }
 
@@ -75,6 +80,7 @@ class ScheduleViewModel @Inject constructor(
         viewModelScope.launch {
             prefs.clearEmergency()
             syncDnd()
+            rescheduleAlarms()
         }
     }
 
@@ -82,6 +88,7 @@ class ScheduleViewModel @Inject constructor(
         viewModelScope.launch {
             repository.setActive(schedule.id, !schedule.isActive)
             syncDnd()
+            rescheduleAlarms()
         }
     }
 
@@ -89,6 +96,7 @@ class ScheduleViewModel @Inject constructor(
         viewModelScope.launch {
             repository.delete(schedule.id)
             syncDnd()
+            rescheduleAlarms()
         }
     }
 
@@ -101,6 +109,16 @@ class ScheduleViewModel @Inject constructor(
         runCatching { dnd.sync() }
     }
 
+    /**
+     * Une plage a changé : le filtre et l'alarme de transition doivent suivre.
+     *
+     * Séparé de [syncDnd] parce que la boucle d'horloge de l'écran Plages appelle
+     * cette dernière toutes les 15 s — inutile de replanifier une alarme aussi souvent.
+     */
+    private suspend fun rescheduleAlarms() {
+        runCatching { alarms.reschedule() }
+    }
+
     /** Version non suspendue, pour les écrans qui n'ont pas de coroutine sous la main. */
     fun requestDndSync() {
         viewModelScope.launch { syncDnd() }
@@ -111,13 +129,13 @@ class ScheduleViewModel @Inject constructor(
         const val MIN_ZEN_MS = 5 * 60 * 1000L
         const val MAX_ZEN_MS = 24 * 60 * 60 * 1000L
 
-        /** Durées proposées d'un seul appui, de la plus courte à la plus longue. */
-        val ZEN_PRESETS: List<Pair<String, Long>> = listOf(
-            "4 h" to 4 * 60 * 60 * 1000L,
-            "6 h" to 6 * 60 * 60 * 1000L,
-            "8 h" to 8 * 60 * 60 * 1000L,
-            "10 h" to 10 * 60 * 60 * 1000L,
-            "12 h" to 12 * 60 * 60 * 1000L
+        /** Durées proposées d'un seul appui : libellé localisé puis durée en millisecondes. */
+        val ZEN_PRESETS: List<Pair<Int, Long>> = listOf(
+            R.string.zen_hours_4 to 4 * 60 * 60 * 1000L,
+            R.string.zen_hours_6 to 6 * 60 * 60 * 1000L,
+            R.string.zen_hours_8 to 8 * 60 * 60 * 1000L,
+            R.string.zen_hours_10 to 10 * 60 * 60 * 1000L,
+            R.string.zen_hours_12 to 12 * 60 * 60 * 1000L
         )
 
         private const val SAME_END_TOLERANCE_MS = 60_000L

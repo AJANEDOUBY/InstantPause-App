@@ -17,6 +17,8 @@
     <string name="banner_overlay_message">Requis pour montrer l\'écran de pause pendant un appel.</string>
     <string name="banner_battery_title">Protection après redémarrage</string>
     <string name="banner_battery_message">Autorisez le démarrage auto et l\'énergie sans restriction.</string>
+    <string name="banner_notifications_title">Notifications désactivées</string>
+    <string name="banner_notifications_message">Autorisez les notifications pour afficher les alertes de pause lors d’un blocage.</string>
     <string name="banner_allow">Autoriser</string>
 
     <!-- Écran d'activation du rôle -->
@@ -62,13 +64,12 @@
     <string name="setup_title">Bienvenue dans Instant Pause</string>
     <string name="setup_subtitle">Dernière étape avant la protection : choisissez votre code.</string>
     <string name="setup_explanation">Il sera demandé pour couper une plage ou la supprimer. Choisissez-le maintenant, à froid : c\'est lui qui tiendra ce soir-là.</string>
-    <string name="setup_rules">6 caractères minimum, avec au moins une lettre et un chiffre. Le code n\'est jamais stocké en clair et ne peut pas être récupéré : si vous l\'oubliez, il faudra effacer les données de l\'app.</string>
+    <string name="setup_rules">Six caractères minimum, avec au moins une lettre et un chiffre. Le code n\'est jamais stocké en clair et ne peut pas être récupéré : si vous l\'oubliez, il faudra effacer les données de l\'app.</string>
 
     <!-- Onglet Sécurité -->
     <string name="security_title">Sécurité</string>
     <string name="security_subtitle">Empêcher la protection d\'être coupée sur un coup de tête.</string>
     <string name="version_label">Instant Pause %1$s</string>
-    <string name="action_remove_protection">Retirer la protection</string>
 
     <!-- Message de l'écran de pause -->
     <string name="pause_message_title">Message de l\'écran de pause</string>
@@ -98,17 +99,18 @@
 
     <!-- Écran de pause -->
     <string name="pause_title">Prenez un instant.</string>
+    <string name="pause_no_resume">Fermer cet écran ne passe pas l’appel. Les appels restent bloqués jusqu’à la fin de cette plage.</string>
     <string name="pause_inhale">Inspirer doucement…</string>
     <string name="pause_exhale">Expirer lentement…</string>
     <string name="action_close">Fermer</string>
 
-    <!-- Étape : raccrochage à 3 minutes -->
-    <string name="hangup_title">Couper les appels à 3 minutes</string>
+    <!-- Étape : raccrochage à trois minutes -->
+    <string name="hangup_title">Couper les appels à trois minutes</string>
     <string name="hangup_body">Un contact autorisé peut toujours vous joindre — mais pas pendant une heure. Android n\'autorise une application à raccrocher qu\'avec cette permission : sans elle, vous pourriez parler indéfiniment.</string>
-    <string name="hangup_info_timer">Le décompte part du décroché : 3 minutes de parole, pas 3 minutes incluant la sonnerie.</string>
+    <string name="hangup_info_timer">Le décompte part du décroché : trois minutes de parole, pas trois minutes incluant la sonnerie.</string>
     <string name="hangup_info_end">À 0:00, la ligne est coupée. Vous repartez de zéro pour le prochain appel, autant de fois que nécessaire.</string>
     <string name="hangup_denied">L\'autorisation a été refusée définitivement : Android ne réaffichera plus la demande. Ouvrez les réglages de l\'app pour l\'accorder.</string>
-    <string name="hangup_footer">L\'app reste bloquée sur cet écran tant que l\'autorisation n\'est pas accordée.</string>
+    <string name="hangup_footer">Vous pouvez l\'activer plus tard dans l\'onglet Sécurité.</string>
     <string name="action_allow">Autoriser</string>
     <string name="action_open_settings">Ouvrir les réglages</string>
     <string name="action_app_settings">Réglages de l\'app</string>
@@ -141,6 +143,12 @@
     <string name="zen_cancel_reason">Arrêter le mode Zen maintenant ? Les appels ne seront plus bloqués jusqu\'à la prochaine plage.</string>
 
     <!-- Plages -->
+    <string name="zen_hours_4">4 h</string>
+    <string name="zen_hours_6">6 h</string>
+    <string name="zen_hours_8">8 h</string>
+    <string name="zen_hours_10">10 h</string>
+    <string name="zen_hours_12">12 h</string>
+
     <string name="empty_title">Aucune plage configurée</string>
     <string name="empty_body">Ajoutez une plage pour activer la protection automatique (ex : 22 h – 7 h).</string>
     <string name="schedule_disable_reason">Désactiver la plage %1$s – %2$s ? Sans elle, plus rien ne bloquera vos appels sur ce créneau.</string>
@@ -201,15 +209,11 @@
     <string name="channel_quiet_desc">Rappel discret pendant que l\'écran de pause est affiché</string>
     <string name="channel_call_timer_name">Minuteur d\'appel autorisé</string>
     <string name="channel_call_timer_desc">Compte à rebours des appels vers le cercle de confiance</string>
-    <string name="channel_watchdog_name">Instant Pause veille</string>
-    <string name="channel_watchdog_desc">Maintient la protection active en arrière-plan</string>
     <string name="notif_blocked_title">Appel bloqué</string>
     <string name="notif_blocked_text">Touchez ici pour reprendre votre souffle.</string>
     <string name="notif_blocked_big_text">Touchez pour ouvrir l\'écran de pause et respirer un instant.</string>
     <string name="notif_pause_preparing">Préparation de la pause…</string>
     <string name="notif_allowed_call_title">Appel autorisé</string>
-    <string name="notif_watchdog_title">Instant Pause veille</string>
-    <string name="notif_watchdog_text">Votre protection est active.</string>
     <string name="call_timer_prefix">Temps restant</string>
     <string name="call_timer_line">%1$s : %2$s</string>
     <string name="call_time_up_cut">Temps écoulé — appel coupé</string>
@@ -217,7 +221,7 @@
 
     <!-- Silence pendant les plages (Ne pas déranger) -->
     <string name="dnd_title">Silence pendant la pause</string>
-    <string name="dnd_subtitle">Coupe les sonneries WhatsApp, Signal et Telegram pendant vos plages. Les appels d\'urgence et les alarmes restent possibles.</string>
+    <string name="dnd_subtitle">Active « Ne pas déranger » pendant vos plages. Ce qui sonne encore dépend de vos réglages Android.</string>
     <string name="dnd_allow">Autoriser l\'accès « Ne pas déranger »</string>
     <string name="dnd_access_needed">Accès non accordé : Android exige une autorisation explicite (Réglages › Accès spéciaux des applications).</string>
     <string name="dnd_access_lost">Accès retiré : le son reste coupé jusqu\'à ce que vous désactiviez « Ne pas déranger » à la main.</string>
@@ -234,5 +238,7 @@
     <string name="language_name_en">English</string>
     <string name="language_name_fr">Français</string>
     <string name="language_name_es">Español</string>
+    <string name="language_name_zh">中文</string>
+    <string name="language_name_hi">हिन्दी</string>
     <string name="language_requires_android13">Disponible à partir d\'Android 13. Avant, l\'application suit la langue du téléphone.</string>
 </resources>
