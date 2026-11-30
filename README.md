@@ -327,7 +327,7 @@ The latest signed version is available in **[Releases](../../releases/latest)**:
 ```bash
 # Verify the integrity of the downloaded file
 sha256sum InstantPause-1.8.0.apk
-# checksum published in the v1.8.0 release notes
+# a14c4808f15660304801b853c3850c27900cc8bdf98f01a671377a27434c2b29
 ```
 
 > 🔄 **Package renamed in 1.4.0**: versions 1.3.x and earlier used

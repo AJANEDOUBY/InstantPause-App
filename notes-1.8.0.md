@@ -43,6 +43,20 @@ Aucune permission **Device Admin** ni **exemption d'optimisation batterie** n'es
   `ProtectionAlarmReceiver`.
 - Textes et métadonnées alignés : `PRIVACY_POLICY.md`, `README*.md`, `docs/*`.
 
+## Vérification
+
+SHA-256 de l'APK `InstantPause-1.8.0.apk` :
+
+```
+a14c4808f15660304801b853c3850c27900cc8bdf98f01a671377a27434c2b29
+```
+
+SHA-256 de l'AAB `app-release.aab` :
+
+```
+eb086d71de82846bff8cea9c1100ab45cc6ae7a7c77556d195da53e0e59af53b
+```
+
 ## Mise à jour
 
 Les installations 1.7.0 passent en 1.8.0 sans perte de données. La signature release est
