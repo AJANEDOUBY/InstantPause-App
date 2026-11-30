@@ -15,7 +15,9 @@ vérifier après.
 | Keystore | `keystore/cooldown-release.jks` (PKCS12, 4 396 octets) | Non (`.gitignore` → `/keystore/`) |
 | Alias | `cooldown` | - |
 | Identifiants | `local.properties` → `signing.storePassword`, `signing.keyPassword` | Non (`.gitignore` → `local.properties`) |
+| Gestionnaire de secrets | KeePassXC, base `base locale KeePassXC`, entrée « Instant Pause - cle de televersement » | Non (hors dépôt) |
 | Lecture côté Gradle | `app/build.gradle.kts` → `signingValue(...)` | Oui (sans valeur) |
+| Fichier keystore | SHA-256 `076BC0BCFB63010FB9B917E31C1AFC5E6867BB1E79C4F0CF3C29BC21768B84F1` | - |
 | Certificat | SHA-256 `4F:14:D6:6F:67:70:61:BC:C9:37:38:CF:62:51:B8:7B:DA:57:92:D0:F4:28:9E:27:1E:3F:D8:1B:73:1A:F0:F5` | - |
 
 Gradle accepte deux sources, dans cet ordre : la clé `signing.*` de `local.properties`, puis la
@@ -74,6 +76,23 @@ du compte. Règles appliquées le 10 novembre 2026 :
 
 Vidéos, corbeilles et versions de fichiers : après avoir retiré une copie du cloud, **vider la
 corbeille** et l'historique de versions, sinon l'ancienne copie reste accessible des semaines.
+
+### 3.2 Nettoyage du 30 novembre 2026
+
+`keystore/KEYSTORE-INFO.txt` contenait encore le mot de passe en clair, avec deux copies
+synchronisées dans OneDrive. Les fichiers ont été réécrits : ils ne portent plus que l'alias, les
+empreintes et le renvoi vers KeePassXC.
+
+| Contrôle | Résultat |
+|---|---|
+| Mot de passe dans l'historique Git | Aucune occurrence (`.jks` et `local.properties` n'ont jamais été suivis) |
+| `keystore/KEYSTORE-INFO.txt` (dépôt) | Réécrit, 0 secret |
+| `…\AndroidStudioProjects.V2\keystore\KEYSTORE-INFO.txt` | Réécrit, 0 secret |
+| `…\AndroidStudioProjects.V2-1\keystore\KEYSTORE-INFO.txt` | Ancien mot de passe, keystore **différent** (`c85cc291…`) : jamais utilisé pour Play |
+| Signature après nettoyage | `validateSigningRelease` → BUILD SUCCESSFUL |
+
+Reste à faire côté cloud : purger l'historique de versions et la corbeille OneDrive, sinon
+l'ancien contenu reste récupérable une trentaine de jours.
 
 ---
 
@@ -288,7 +307,8 @@ liens vers des commits précis ne résolvent plus. Le contenu, lui, est identiqu
 ## 9. Règles d'hygiène
 
 - Le mot de passe vit dans `local.properties` et dans un gestionnaire de mots de passe. **Nulle
-  part ailleurs.**
+  part ailleurs.** Depuis le 30 novembre 2026, le gestionnaire est **KeePassXC**
+  (`base locale KeePassXC`) ; aucune copie en clair ne subsiste sur disque.
 - Ne jamais le coller dans un ticket, un chat, une capture d'écran ou un fichier de documentation.
   S'il a circulé, refaire une rotation.
 - Le fichier `keystore/KEYSTORE-INFO.txt` ne doit contenir **aucun** mot de passe : uniquement
