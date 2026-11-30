@@ -91,8 +91,18 @@ empreintes et le renvoi vers KeePassXC.
 | `…\AndroidStudioProjects.V2-1\keystore\KEYSTORE-INFO.txt` | Ancien mot de passe, keystore **différent** (`c85cc291…`) : jamais utilisé pour Play |
 | Signature après nettoyage | `validateSigningRelease` → BUILD SUCCESSFUL |
 
-Reste à faire côté cloud : purger l'historique de versions et la corbeille OneDrive, sinon
-l'ancien contenu reste récupérable une trentaine de jours.
+L'audit du disque qui a suivi a révélé **une copie supplémentaire**, hors du dépôt : un fichier de
+notes personnel synchronisé dans OneDrive contenait le mot de passe en clair, à côté d'une copie du
+`.jks` et de plusieurs clés d'API. Ces clés ont été **révoquées le 30 novembre 2026**.
+
+| Action restante | État |
+|---|---|
+| Rotation du mot de passe (`keytool -storepasswd`) | **à faire** |
+| Suppression du fichier de notes et de l'entrée KeePassXC obsolète | **à faire** |
+| Purge de l'historique de versions et de la corbeille OneDrive | **à faire** |
+
+Tant que la rotation n'est pas faite, considérer le mot de passe actuel comme exposé : le `.jks`
+et son mot de passe ont résidé dans le même dossier cloud.
 
 ---
 
@@ -308,7 +318,8 @@ liens vers des commits précis ne résolvent plus. Le contenu, lui, est identiqu
 
 - Le mot de passe vit dans `local.properties` et dans un gestionnaire de mots de passe. **Nulle
   part ailleurs.** Depuis le 30 novembre 2026, le gestionnaire est **KeePassXC**
-  (`base locale KeePassXC`) ; aucune copie en clair ne subsiste sur disque.
+  (`base locale KeePassXC`) ; les copies en clair restantes hors dépôt sont
+  inventoriées et éliminées, voir §3.2.
 - Ne jamais le coller dans un ticket, un chat, une capture d'écran ou un fichier de documentation.
   S'il a circulé, refaire une rotation.
 - Le fichier `keystore/KEYSTORE-INFO.txt` ne doit contenir **aucun** mot de passe : uniquement
