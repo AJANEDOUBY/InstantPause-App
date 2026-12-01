@@ -1,6 +1,6 @@
 # Instant Pause
 
-[English](README.md) · **Español** · [Français](README.fr.md)
+[English](README.md) · **Español** · [Français](README.fr.md) · [简体中文](README.zh.md) · [हिन्दी](README.hi.md)
 
 > **Nombre anterior: CoolDown.** Desde la versión **1.4.0**, el identificador de la
 > aplicación es `com.instantpause.app`: `com.cooldown.app` y `com.cooldown` ya estaban
