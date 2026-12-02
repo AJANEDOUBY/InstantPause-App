@@ -3,7 +3,7 @@
 
 **English** · [Español](#política-de-privacidad--instant-pause) · [Français](#politique-de-confidentialité--instant-pause) · [简体中文](#zh) · [हिन्दी](#hi)
 
-**Last updated: 29 November 2026**
+**Last updated: 2 December 2026**
 
 Instant Pause (`com.instantpause.app`) is an Android app that helps you resist impulsive calls.
 This policy explains, plainly, what data the app uses and what it does not do with it.
@@ -139,7 +139,7 @@ state so explicitly before activation.
 
 [English](#privacy-policy--instant-pause) · **Español** · [Français](#politique-de-confidentialité--instant-pause) · [简体中文](#zh) · [हिन्दी](#hi)
 
-**Última actualización: 29 de noviembre de 2026**
+**Última actualización: 2 de diciembre de 2026**
 
 Instant Pause (`com.instantpause.app`) es una aplicación Android que te ayuda a resistir las
 llamadas impulsivas. Esta política explica, sin rodeos, qué datos utiliza la aplicación y qué no
@@ -283,7 +283,7 @@ sincronización opcional), lo indicaría explícitamente antes de activarse.
 
 [English](#privacy-policy--instant-pause) · [Español](#política-de-privacidad--instant-pause) · **Français** · [简体中文](#zh) · [हिन्दी](#hi)
 
-**Dernière mise à jour : 29 novembre 2026**
+**Dernière mise à jour : 2 décembre 2026**
 
 Instant Pause (`com.instantpause.app`) est une application Android qui vous aide à résister aux
 appels impulsifs. Cette politique explique, sans détour, quelles données l'application utilise et
@@ -427,7 +427,7 @@ optionnelle), elle le signalerait explicitement avant activation.
 
 [English](#privacy-policy--instant-pause) · [Español](#política-de-privacidad--instant-pause) · [Français](#politique-de-confidentialité--instant-pause) · **简体中文** · [हिन्दी](#hi)
 
-**最后更新：2026 年 11 月 29 日**
+**最后更新：2026 年 12 月 2 日**
 
 Instant Pause（`com.instantpause.app`）是一款帮助你抵抗冲动通话的 Android 应用。本政策以平实的语言说明应用使用了哪些数据，以及不会用这些数据做什么。
 
@@ -535,7 +535,7 @@ Instant Pause（`com.instantpause.app`）是一款帮助你抵抗冲动通话的
 
 [English](#privacy-policy--instant-pause) · [Español](#política-de-privacidad--instant-pause) · [Français](#politique-de-confidentialité--instant-pause) · [简体中文](#zh) · **हिन्दी**
 
-**अंतिम अद्यतन: 29 नवंबर 2026**
+**अंतिम अद्यतन: 2 दिसंबर 2026**
 
 Instant Pause (`com.instantpause.app`) एक Android ऐप है जो आपको आवेगपूर्ण कॉलों का विरोध करने में मदद करता है। यह नीति सरल भाषा में बताती है कि ऐप कौन-सा डेटा उपयोग करता है और उसके साथ क्या नहीं करता।
 
