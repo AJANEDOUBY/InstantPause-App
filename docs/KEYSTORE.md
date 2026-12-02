@@ -100,13 +100,13 @@ notes personnel synchronisé dans OneDrive contenait le mot de passe en clair, �
 | Rotation du mot de passe (`keytool -storepasswd`) | **fait le 2 décembre 2026** |
 | Suppression des deux fichiers de clés d'API (`GitHub api token.txt`, `Opencode Api Key.txt`) | **fait le 2 décembre 2026** |
 | Suppression du keystore obsolète `AndroidStudioProjects.V2-1` et de sa note en clair | **fait le 2 décembre 2026** |
-| Purge de l'historique de versions et de la corbeille OneDrive | **à faire — connexion à onedrive.live.com requise** |
+| Purge de l'historique de versions et de la corbeille OneDrive | **fait le 2 décembre 2026** |
 
 Le mot de passe exposé ne fonctionne plus : la rotation du 2 décembre l'a remplacé, et l'ancien
-keystore n'a jamais signé de version publiée. Il reste à purger les copies cloud (corbeille et
-historique de `KEYSTORE-INFO.txt`) pour effacer les traces. OneDrive n'est plus installé sur ce PC
-(aucun `OneDrive.exe`) : le dossier `C:\Users\janed\OneDrive` n'est donc plus synchronisé, et la
-purge se fait depuis le site web.
+keystore n'a jamais signé de version publiée. Côté cloud, la vérification du 2 décembre montre que
+`KEYSTORE-INFO.txt` n'a **qu'une seule version** (celle du 30 novembre, déjà nettoyée) : OneDrive ne
+conservait pas d'ancienne copie contenant le mot de passe. Le dossier `AndroidStudioProjects.V2-1` a
+été supprimé définitivement de la corbeille, et aucun fichier de clé d'API ne subsiste.
 
 ---
 
