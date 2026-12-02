@@ -15,7 +15,7 @@ vérifier après.
 | Keystore | `keystore/cooldown-release.jks` (PKCS12, 4 396 octets) | Non (`.gitignore` → `/keystore/`) |
 | Alias | `cooldown` | - |
 | Identifiants | `local.properties` → `signing.storePassword`, `signing.keyPassword` | Non (`.gitignore` → `local.properties`) |
-| Gestionnaire de secrets | KeePassXC, base `base locale KeePassXC`, entrée « Instant Pause - cle de televersement » | Non (hors dépôt) |
+| Gestionnaire de secrets | KeePassXC, base locale (hors dépôt), entrée « Instant Pause - cle de televersement » | Non (hors dépôt) |
 | Lecture côté Gradle | `app/build.gradle.kts` → `signingValue(...)` | Oui (sans valeur) |
 | Fichier keystore | SHA-256 `7BAAF64EDC546D92B1391CC6AFE15FED940283A6E5B76E4CADD6ACEC2BAB1D6A` (change à chaque rotation ; l'empreinte du certificat, elle, ne change pas) | - |
 | Certificat | SHA-256 `4F:14:D6:6F:67:70:61:BC:C9:37:38:CF:62:51:B8:7B:DA:57:92:D0:F4:28:9E:27:1E:3F:D8:1B:73:1A:F0:F5` | - |
@@ -344,9 +344,9 @@ liens vers des commits précis ne résolvent plus. Le contenu, lui, est identiqu
 ## 9. Règles d'hygiène
 
 - Le mot de passe vit dans `local.properties` et dans un gestionnaire de mots de passe. **Nulle
-  part ailleurs.** Depuis le 30 novembre 2026, le gestionnaire est **KeePassXC**
-  (`base locale KeePassXC`) ; les copies en clair restantes hors dépôt sont
-  inventoriées et éliminées, voir §3.2.
+  part ailleurs.** Depuis le 30 novembre 2026, le gestionnaire est **KeePassXC**, avec une base
+  locale conservée hors dépôt ; les copies en clair restantes sont inventoriées et éliminées,
+  voir §3.2.
 - Ne jamais le coller dans un ticket, un chat, une capture d'écran ou un fichier de documentation.
   S'il a circulé, refaire une rotation.
 - Le fichier `keystore/KEYSTORE-INFO.txt` ne doit contenir **aucun** mot de passe : uniquement
