@@ -2,6 +2,10 @@
 
 [English](README.md) · [Español](README.es.md) · [Français](README.fr.md) · **简体中文** · [हिन्दी](README.hi.md)
 
+> ✅ **Google Play：** 已于 **2026 年 12 月 6 日**获得正式版（production）发布权限。
+> **1.8.0** 版（versionCode 19）正在等待 Google 审核；审核通过后，Play Store 页面将向
+> 所有用户开放。签名 APK 仍可在下方下载。
+
 > **原名：CoolDown。** 自 **1.4.0** 版起，应用 ID 为 `com.instantpause.app`：`com.cooldown.app`
 > 和 `com.cooldown` 在 Google Play 上已被占用。因此 Android 会将 1.4.0 视为**另一款应用**
 > —— 旧版本的数据不会迁移过来。只有内部类名（`CoolDown*`）保留了旧名称。
@@ -307,7 +311,7 @@ app/src/main/java/com/instantpause/app/
 
 **[⬇ InstantPause-1.8.0](../../releases/download/v1.8.0/InstantPause-1.8.0.apk)** - Android 10+
 
-> 1.8.0 已在 Google Play 上架。其签名 APK 已附在 `v1.8.0` 发布页中。
+> 1.8.0 已提交 Google Play，正在审核中。其签名 APK 已附在 `v1.8.0` 发布页中。
 
 ```bash
 # 校验下载文件的完整性
@@ -352,8 +356,9 @@ sha256sum InstantPause-1.8.0.apk
 
 ## Google Play
 
-应用以标识符 **`com.instantpause.app`** 发布 —— 应用在 Play 管理中心创建后，
-该标识符不可更改。
+已于 **2026 年 12 月 6 日**获得正式版发布权限。1.8.0 版（versionCode 19）正在审核中；
+审核通过后将向所有用户开放分发。应用以标识符 **`com.instantpause.app`** 发布 ——
+应用在 Play 管理中心创建后，该标识符不可更改。
 
 | 项目 | 值 |
 |---|---|

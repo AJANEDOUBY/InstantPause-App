@@ -2,6 +2,10 @@
 
 [English](README.md) · **Español** · [Français](README.fr.md) · [简体中文](README.zh.md) · [हिन्दी](README.hi.md)
 
+> ✅ **Google Play:** el acceso a producción se concedió el **6 de diciembre de 2026**.
+> La versión **1.8.0** (versionCode 19) está en revisión por Google; la ficha de Play
+> Store se abrirá a todos en cuanto se apruebe. El APK firmado sigue disponible abajo.
+
 > **Nombre anterior: CoolDown.** Desde la versión **1.4.0**, el identificador de la
 > aplicación es `com.instantpause.app`: `com.cooldown.app` y `com.cooldown` ya estaban
 > ocupados en Google Play. Por lo tanto, Android considera la 1.4.0 como una
@@ -326,7 +330,8 @@ La última versión firmada está disponible en **[Releases](../../releases/late
 
 **[⬇ InstantPause-1.8.0](../../releases/download/v1.8.0/InstantPause-1.8.0.apk)** - Android 10+
 
-> La 1.8.0 está disponible en Google Play. Su APK firmado se adjunta a la release `v1.8.0`.
+> La 1.8.0 se ha enviado a Google Play y está en revisión. Su APK firmado se adjunta a
+> la release `v1.8.0`.
 
 ```bash
 # Verificar la integridad del archivo descargado
@@ -374,8 +379,10 @@ sha256sum InstantPause-1.8.0.apk
 
 ## Google Play
 
-La aplicación se publica con el identificador **`com.instantpause.app`** — inmutable una
-vez creada la app en Play Console.
+El acceso a producción se concedió el **6 de diciembre de 2026**. La versión 1.8.0
+(versionCode 19) está en revisión; la distribución se abrirá a todos los usuarios cuando
+Google la apruebe. La aplicación se publica con el identificador **`com.instantpause.app`**
+— inmutable una vez creada la app en Play Console.
 
 | Elemento | Valor |
 |---|---|
