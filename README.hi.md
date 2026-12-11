@@ -2,9 +2,10 @@
 
 [English](README.md) · [Español](README.es.md) · [Français](README.fr.md) · [简体中文](README.zh.md) · **हिन्दी**
 
-> ✅ **Google Play:** **6 दिसंबर 2026** को प्रोडक्शन एक्सेस मिल गया। संस्करण **1.8.0**
-> (versionCode 19) Google की समीक्षा में है; मंज़ूरी मिलने पर Play Store लिस्टिंग सभी के
-> लिए खुल जाएगी। हस्ताक्षरित APK नीचे उपलब्ध है।
+> ✅ **Google Play:** Instant Pause **11 दिसंबर 2026** से Google Play पर उपलब्ध है —
+> संस्करण **1.8.0** (versionCode 19), 178 देश/क्षेत्र:
+> **https://play.google.com/store/apps/details?id=com.instantpause.app**। हस्ताक्षरित APK
+> नीचे उपलब्ध है।
 
 > **पूर्व नाम: CoolDown।** संस्करण **1.4.0** से एप्लिकेशन ID
 > `com.instantpause.app` है: `com.cooldown.app` और `com.cooldown` Google Play पर
@@ -327,8 +328,8 @@ app/src/main/java/com/instantpause/app/
 
 **[⬇ InstantPause-1.8.0](../../releases/download/v1.8.0/InstantPause-1.8.0.apk)** - Android 10+
 
-> 1.8.0 Google Play पर समीक्षा के लिए भेजा गया है। इसका हस्ताक्षरित APK `v1.8.0` रिलीज़ के
-> साथ संलग्न है।
+> 1.8.0 **Google Play पर उपलब्ध है**। इसका हस्ताक्षरित APK भी `v1.8.0` रिलीज़ के साथ
+> संलग्न है और सीधा डाउनलोड बना हुआ है।
 
 ```bash
 # डाउनलोड की गई फ़ाइल की अखंडता जाँचें
@@ -373,8 +374,9 @@ sha256sum InstantPause-1.8.0.apk
 
 ## Google Play
 
-**6 दिसंबर 2026** को प्रोडक्शन एक्सेस मिल गया। संस्करण 1.8.0 (versionCode 19) समीक्षा में
-है; Google की मंज़ूरी के बाद वितरण सभी उपयोगकर्ताओं के लिए खुल जाएगा। एप्लिकेशन
+Instant Pause **11 दिसंबर 2026** से **Google Play पर उपलब्ध** है — संस्करण 1.8.0
+(versionCode 19), **178 देश/क्षेत्र**:
+**https://play.google.com/store/apps/details?id=com.instantpause.app**। एप्लिकेशन
 **`com.instantpause.app`** पहचानकर्ता के अंतर्गत प्रकाशित है — Play Console में ऐप बनने के
 बाद यह अपरिवर्तनीय है।
 
@@ -387,7 +389,7 @@ sha256sum InstantPause-1.8.0.apk
 | डेटा संग्रह | **कोई नहीं** (देखें [गोपनीयता](#गोपनीयता)) |
 | गोपनीयता नीति | **https://ajanedouby.github.io/instant-pause-privacy/** |
 
-पहले प्रकाशन से पहले, Play Console को आवश्यकता होती है:
+पहले प्रकाशन के लिए Play Console को निम्नलिखित की आवश्यकता थी (सभी पूर्ण):
 
 1. एक सार्वजनिक **गोपनीयता नीति URL** — हो गया:
    **https://ajanedouby.github.io/instant-pause-privacy/** (सार्वजनिक रिपॉज़िटरी

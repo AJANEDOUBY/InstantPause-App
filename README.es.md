@@ -2,9 +2,10 @@
 
 [English](README.md) · **Español** · [Français](README.fr.md) · [简体中文](README.zh.md) · [हिन्दी](README.hi.md)
 
-> ✅ **Google Play:** el acceso a producción se concedió el **6 de diciembre de 2026**.
-> La versión **1.8.0** (versionCode 19) está en revisión por Google; la ficha de Play
-> Store se abrirá a todos en cuanto se apruebe. El APK firmado sigue disponible abajo.
+> ✅ **Google Play:** Instant Pause está **disponible en Google Play** desde el
+> **11 de diciembre de 2026** — versión **1.8.0** (versionCode 19), 178 países:
+> **https://play.google.com/store/apps/details?id=com.instantpause.app**. El APK firmado
+> sigue disponible abajo.
 
 > **Nombre anterior: CoolDown.** Desde la versión **1.4.0**, el identificador de la
 > aplicación es `com.instantpause.app`: `com.cooldown.app` y `com.cooldown` ya estaban
@@ -330,8 +331,8 @@ La última versión firmada está disponible en **[Releases](../../releases/late
 
 **[⬇ InstantPause-1.8.0](../../releases/download/v1.8.0/InstantPause-1.8.0.apk)** - Android 10+
 
-> La 1.8.0 se ha enviado a Google Play y está en revisión. Su APK firmado se adjunta a
-> la release `v1.8.0`.
+> La 1.8.0 ya está **disponible en Google Play**. Su APK firmado también se adjunta a la
+> release `v1.8.0` y sigue siendo la descarga directa.
 
 ```bash
 # Verificar la integridad del archivo descargado
@@ -379,10 +380,11 @@ sha256sum InstantPause-1.8.0.apk
 
 ## Google Play
 
-El acceso a producción se concedió el **6 de diciembre de 2026**. La versión 1.8.0
-(versionCode 19) está en revisión; la distribución se abrirá a todos los usuarios cuando
-Google la apruebe. La aplicación se publica con el identificador **`com.instantpause.app`**
-— inmutable una vez creada la app en Play Console.
+Instant Pause está **disponible en Google Play** desde el **11 de diciembre de 2026**, con
+la versión 1.8.0 (versionCode 19) en **178 países**:
+**https://play.google.com/store/apps/details?id=com.instantpause.app**. La aplicación se
+publica con el identificador **`com.instantpause.app`** — inmutable una vez creada la app
+en Play Console.
 
 | Elemento | Valor |
 |---|---|
@@ -393,7 +395,7 @@ Google la apruebe. La aplicación se publica con el identificador **`com.instant
 | Recogida de datos | **ninguna** (ver [Privacidad](#privacidad)) |
 | Política de privacidad | **https://ajanedouby.github.io/instant-pause-privacy/** |
 
-Antes de la primera publicación, Play Console exige:
+Play Console exigía lo siguiente para la primera publicación (todo completado):
 
 1. una **URL de política de privacidad** pública — hecho:
    **https://ajanedouby.github.io/instant-pause-privacy/** (GitHub Pages del repositorio

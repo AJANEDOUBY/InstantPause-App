@@ -1,7 +1,10 @@
 # Reddit launch post — r/droidappshowcase
 
-Statut : **brouillon**, à publier après l'approbation de la release 1.8.0 par Google Play.
-Lien Play Store à insérer dans `PLAY_URL` une fois la fiche publique.
+Statut : **publié le 11 décembre 2026** (après la mise en ligne de la 1.8.0 sur Google Play).
+
+- Post : https://www.reddit.com/r/droidappshowcase/comments/1yi8q9c/
+- Flair obligatoire : **Showcase** (le subreddit refuse un post sans flair)
+- Titre limité à **65 caractères** par le subreddit — d'où le titre raccourci ci-dessous
 
 - Subreddit : **r/droidappshowcase** (r/androidapps interdit l'auto-promotion, règle 3)
 - Langue : anglais obligatoire
@@ -12,7 +15,7 @@ Lien Play Store à insérer dans `PLAY_URL` une fois la fiche publique.
 
 ## Titre
 
-Instant Pause: a pause screen for outgoing calls during your quiet hours (open source, no account, no internet)
+Instant Pause: a pause before impulsive calls (open source)
 
 ## Corps
 
@@ -32,6 +35,6 @@ everything stays on your phone.
 - Android 10+, needs the Call Redirection role
 - Signed APK and source: https://github.com/AJANEDOUBY/InstantPause-App
 
-Google Play: PLAY_URL
+Google Play: https://play.google.com/store/apps/details?id=com.instantpause.app
 
 I'm the developer, so I'll answer questions and feedback here. Thanks!
