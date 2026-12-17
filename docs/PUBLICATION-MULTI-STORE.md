@@ -74,6 +74,11 @@
 - **Portail** : https://global.developer.mi.com/
 - **Compte** : compte Xiaomi → « Become a Mi Developer » → vérification d'identité
   (particulier ou entreprise ; pays éligibles variables, à vérifier dans la console).
+- ⚠️ **Vérifié dans la console le 17/12/2026** : le formulaire
+  `global.developer.mi.com/register/profile` (« Create your GetApps Developer ») exige
+  **« Upload business license »** avec la mention explicite :
+  *« GetApps only accepts company documents. Don't upload personal ID documents. »*
+  → **compte individuel refusé** sur le portail global ; il faut une licence commerciale.
 - **Binaire** : **APK signé** (pas d'AAB), `versionCode` croissant, signature release.
 - **Fiche** : icône 512×512, **3 à 8 captures** (≤ 2 Mo chacune), description en anglais ou
   langue locale, classification d'âge, politique de confidentialité, justifications de
@@ -88,11 +93,18 @@
 - **vivo** (V-Appstore global) : https://developer.vivo.com/
   - Compte développeur + vérification ; APK ≤ 3 Go ; IARC pour l'âge ; déclaration de
     confidentialité ; pays de diffusion hors Chine.
+  - ⚠️ FAQ officielle (juin 2026) : *« the platform does not support registration of
+    individual developers »* — licence commerciale requise. Une ouverture aux particuliers
+    a été annoncée en septembre 2026 mais limitée aux catégories **AI / Blue River / IoT**
+    (notre app « Outils » n'est pas éligible).
   - Preuve de copyright pour un développeur non chinois : captures Google Play acceptées.
   - Revue : quelques jours ouvrés.
 - **Honor** : https://developer.honor.com/
   - Vérification entreprise/organisation recommandée ; revue 1 à 3 jours ouvrés ; cohérence
     stricte icône / captures / nom / version / description ; déclaration de confidentialité.
+  - ⚠️ Source indépendante (nov. 2026) : les comptes **individuels** ne couvriraient que les
+    **Web apps** ; la publication d'APK natifs exigerait une vérification entreprise (+ ICP /
+    copyright logiciel pour la Chine). À confirmer directement dans la console.
 - **OPPO** : https://open.oppomobile.com/ (Open Platform) — orienté Chine et vérification
   entreprise ; le canal international est moins accessible aux particuliers. À tenter après
   Samsung / Huawei / Xiaomi.
