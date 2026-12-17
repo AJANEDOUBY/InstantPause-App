@@ -1,0 +1,14 @@
+﻿VIVO V-APPSTORE (global) — dossier d'upload
+Console : https://developer.vivo.com/
+
+Champs → fichiers :
+- App name → Instant Pause
+- Recommendation → SHORT DESCRIPTION du listing
+- Detailed description → FULL DESCRIPTION du listing
+- Update notes → WHAT'S NEW du listing
+- Screenshots → screenshots/ (portrait)
+- IARC age rating → 3+
+- Privacy statement → URL du listing
+- Copyright proof (hors Chine) : captures Google Play ou dépôt public GitHub
+
+Distribution : pays hors Chine continentale.

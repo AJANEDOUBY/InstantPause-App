@@ -1,0 +1,8 @@
+﻿OPPO SOFTWARE STORE — dossier d'upload
+Console : https://open.oppomobile.com/
+
+⚠️ Canal international moins accessible aux particuliers : vérifier le type de compte
+et les pays éligibles avant de préparer une soumission. La Chine continentale exige
+entité locale, copyright logiciel et enregistrement MIIT — hors périmètre.
+
+Champs → fichiers : mêmes que Honor/vivo ; captures dans screenshots/.

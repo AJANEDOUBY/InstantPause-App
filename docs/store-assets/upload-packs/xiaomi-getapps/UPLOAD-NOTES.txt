@@ -1,0 +1,17 @@
+﻿XIAOMI GETAPPS — dossier d'upload
+Console : https://global.developer.mi.com/
+Compte Xiaomi → « Become a Mi Developer » ; vérifier l'éligibilité du pays.
+
+Champs → fichiers :
+- App name → Instant Pause
+- One-sentence profile → SHORT DESCRIPTION du listing
+- App introduction → FULL DESCRIPTION du listing
+- Keywords → KEYWORDS / TAGS du listing
+- Screenshots → screenshots/ (3 à 8, <= 2 Mo chacune : 43–121 Ko)
+- Age rating → 3+
+- App privacy policy → URL du listing
+- Sensitive permissions → section PERMISSION JUSTIFICATIONS
+
+Points de vigilance revue Xiaomi :
+- service de premier plan + RECEIVE_BOOT_COMPLETED justifiés (voir listing)
+- pas de pub, pas de réseau, pas de demandes de permissions superflues

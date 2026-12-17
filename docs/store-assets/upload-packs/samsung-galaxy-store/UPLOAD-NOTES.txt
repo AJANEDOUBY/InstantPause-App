@@ -1,0 +1,17 @@
+﻿SAMSUNG GALAXY STORE — dossier d'upload
+Console : https://seller.samsungapps.com/
+Statut « commercial seller » obligatoire, même pour une app gratuite.
+
+Champs → fichiers :
+- App Information → listing-EN.txt / listing-ZH.txt / listing-HI.txt (langues supportées)
+- Binary → app/build/outputs/apk/release/app-release.apk (ou copie locale)
+  Case « uses Google Mobile Services » : NON
+- Screenshots → screenshots/ (ratio 2:1, 1920x960, 5 fichiers — minimum 4)
+- Data Safety → section « No data collected, no data shared »
+- Review comments → coller les justifications de permissions du listing EN
+
+Vérifications Samsung :
+- pages 16 Ko : OK (apk vérifié avec zipalign -c -P 16)
+- signature v2 : OK
+- nom d'app « Instant Pause » = label de l'APK
+- email de support et URL de confidentialité renseignés

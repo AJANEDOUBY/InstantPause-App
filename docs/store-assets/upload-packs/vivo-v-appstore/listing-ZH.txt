@@ -1,0 +1,92 @@
+﻿STORE: vivo V-Appstore (global)
+LANGUAGE: 简体中文 (zh-CN)
+APP TITLE: Instant Pause
+
+SHORT DESCRIPTION / BRIEF INTRODUCTION (<= 80 characters)
+å†²åŠ¨æ¥ç”µå‰å…ˆæš‚åœã€‚ä»…é™è¿è¥å•† SIM å¡é€šè¯ï¼Œä¸å« WhatsAppã€‚
+
+FULL DESCRIPTION / DETAILED INTRODUCTION
+åº”ç”¨çš„ä½œç”¨
+
+åœ¨ä½ è®¾å®šçš„æ—¶æ®µå†…ï¼Œæ¯ä¸€é€šå¤–æ‹¨ç”µè¯éƒ½ä¼šè¢«æ‹¦æˆªï¼Œå¹¶æ›¿æ¢ä¸ºæš‚åœç•Œé¢ï¼š
+å‘¼å¸ã€å†·é™ï¼Œç„¶åŽå†å†³å®šã€‚è¿™ä¸æ˜¯ä¸€å µå¢™ï¼Œä¹Ÿä¸æ˜¯æƒ©ç½šï¼Œ
+è€Œæ˜¯å†²åŠ¨ä¸Žè¡ŒåŠ¨ä¹‹é—´çš„å‡ ç§’é’Ÿã€‚
+
+æ™šä¸Š 11 ç‚¹ã€‚ä½ å¾ˆæ¸…æ¥šä¸è¯¥æ‰“è¿™é€šç”µè¯ï¼Œå´è¿˜æ˜¯æ‰“äº†ã€‚
+Instant Pause å°±æ˜¯ä¸ºé‚£ä¸€åˆ†é’Ÿè€Œå­˜åœ¨çš„ã€‚
+
+<b>ä»…é™è¿è¥å•† SIM å¡é€šè¯ï¼š</b>WhatsAppã€Signalã€Telegram å’Œ Messenger
+çš„è¯­éŸ³é€šè¯ä¸ä¼šè¢«æ‹¦æˆªã€‚
+
+â€¢ ç”±ä½ é€‰æ‹©æ—¶æ®µï¼ˆä¾‹å¦‚æ¯å¤© 22:00 â€“ 07:00ï¼‰ã€‚
+â€¢ æ—¶æ®µå†…ä»»ä½•è¿è¥å•† SIM å¡å¤–æ‹¨ç”µè¯éƒ½ä¼šæ‰“å¼€æš‚åœç•Œé¢ï¼Œè€Œä¸æ˜¯ç›´æŽ¥æ‹¨å‡ºã€‚
+â€¢ Zen æ¨¡å¼å¯æŒ‰éœ€æ‹¦æˆªé€šè¯ï¼ŒæŒç»­ 4 è‡³ 12 å°æ—¶ã€‚
+â€¢ ä¸‰ä½ä¿¡ä»»è”ç³»äººå§‹ç»ˆå¯ä»¥è”ç³»åˆ°ä½ ï¼šä»–ä»¬çš„é€šè¯ä¼šåœ¨ 3 åˆ†é’ŸåŽè‡ªåŠ¨åˆ‡æ–­ã€‚
+
+ä¸Žä¼—ä¸åŒä¹‹å¤„
+
+â€¢ ä¿æŠ¤ä»£ç åœ¨ä¸€åˆ‡å¼€å§‹ä¹‹å‰ã€å†·é™æ—¶åˆ›å»ºï¼Œä¸”ä»Žä¸æ˜Žæ–‡ä¿å­˜ã€‚
+â€¢ åœç”¨æ—¶æ®µæˆ–ç§»é™¤å…è®¸çš„è”ç³»äººéƒ½éœ€è¦è¿™ä¸ªä»£ç ã€‚
+â€¢ æ— è´¦æˆ·ã€æ— å¹¿å‘Šã€æ— åˆ†æžã€æ— æœåŠ¡å™¨ã€‚
+â€¢ åº”ç”¨ä¸ç”³è¯·è¯»å–é€šè®¯å½•çš„æƒé™ï¼šä½ é€šè¿‡ Android è‡ªå¸¦çš„è”ç³»äººé€‰æ‹©å™¨
+æŒ‘é€‰ä¸€ä½è”ç³»äººï¼Œåªä¿å­˜è¿™ä¸€æ¡è®°å½•ã€‚
+
+ç´§æ€¥å‘¼å«ç»ä¸ä¼šè¢«æ‹¦æˆª
+
+ä¸€æ—¦å‡ºé”™æˆ–æœ‰ç–‘é—®ï¼Œç”µè¯å°±ä¼šæŽ¥é€šã€‚å§‹ç»ˆå¦‚æ­¤ã€‚
+å®å¯æ”¾è¡Œä¸€é€šç”µè¯ï¼Œä¹Ÿä¸èƒ½æ‹¦æˆªç´§æ€¥å‘¼å«ã€‚
+
+ä»…é™è¿è¥å•† SIM å¡é€šè¯
+
+Instant Pause æ‹¦æˆªä½ ä½¿ç”¨ SIM å¡å’Œæ‰‹æœºæ‹¨å·å™¨æ‹¨å‡ºçš„ç”µè¯ã€‚
+åœ¨ WhatsAppã€Telegramã€Signalã€Messenger æˆ–å…¶ä»–åº”ç”¨å†…æ‹¨æ‰“çš„ç”µè¯
+ä¸å—å½±å“ï¼šAndroid ä¸å…è®¸ç¬¬ä¸‰æ–¹åº”ç”¨åœ¨æŽ¥é€šå‰æ‹¦æˆªè¿™äº›é€šè¯ã€‚
+å¦‚æžœä½ çš„å†²åŠ¨æ¥ç”µå¤§å¤šæ¥è‡ªè¿™äº›åº”ç”¨ï¼Œæœ¬åº”ç”¨æ— æ³•å¸®åˆ°ä½ ã€‚
+
+ä½ çš„æ•°æ®ç•™åœ¨ä½ èº«è¾¹
+
+å®Œå…¨ç¦»çº¿è¿è¡Œï¼šä¸æ”¶é›†ã€ä¸ä¸Šä¼ ä»»ä½•ä¸ªäººæ•°æ®ï¼Œæ— ç½‘ç»œæƒé™ã€‚
+æ—¶æ®µã€è”ç³»äººå’Œè®¾ç½®éƒ½ä¿å­˜åœ¨æ‰‹æœºä¸Šçš„åº”ç”¨ç§æœ‰å­˜å‚¨ä¸­ã€‚
+å®Œæ•´æ”¿ç­–è§ï¼š
+https://ajanedouby.github.io/instant-pause-privacy/
+
+5 æ­¥å®Œæˆè®¾ç½®
+
+1. é€‰æ‹©ä½ çš„ä»£ç ã€‚
+2. å…è®¸ 3 åˆ†é’ŸåŽæŒ‚æ–­é€šè¯ã€‚
+3. æŽ¥å—é€šè¯é‡å®šå‘è§’è‰²ã€‚
+4. å…è®¸åœ¨é€šè¯ä¸Šæ–¹æ˜¾ç¤ºã€‚
+5. åˆ›å»ºä¸€ä¸ªæ—¶æ®µã€‚å°±è¿™ä¹ˆç®€å•ã€‚
+
+å‘çŽ°é—®é¢˜ã€æœ‰ç–‘é—®æˆ–é‡åˆ°å´©æºƒï¼šè¯·å†™ä¿¡è‡³ janedouby@gmail.comã€‚
+
+WHAT'S NEW - 1.8.0 (<= 500 characters)
+1.8.0：通话处理更清晰（暂停界面不会接通电话）、重启后恢复勿扰时段边界、挂断权限改为可选、新增简体中文与印地语、改进通知与无障碍。
+
+CATEGORY: Tools
+AGE RATING: IARC 3+
+KEYWORDS / TAGS: call blocker, pause, zen
+SUPPORT EMAIL: janedouby@gmail.com
+WEBSITE + PRIVACY POLICY: https://ajanedouby.github.io/instant-pause-privacy/
+PRIVACY RIGHTS URL: https://github.com/AJANEDOUBY/instant-pause-privacy/issues
+
+DATA SAFETY
+No data collected, no data shared, no network permission, no account, no ads, no analytics, no third-party SDK. All settings stay in the app's private storage on the device.
+
+PERMISSION JUSTIFICATIONS
+ANSWER_PHONE_CALLS（可选）：仅在 3:00 通过 TelecomManager.endCall() 挂断三位信任联系人之一的通话。安装时可拒绝，之后可在「安全」中授予；拒绝后通话不会被切断，3 分钟限制仅作为视觉提醒。
+FOREGROUND_SERVICE_SPECIAL_USE：通话期间保持暂停界面与 3 分钟计时器运行，不进行后台数据处理。
+USE_FULL_SCREEN_INTENT / SYSTEM_ALERT_WINDOW：拨号瞬间在拨号器和锁屏之上显示暂停界面。
+ACCESS_NOTIFICATION_POLICY：Zen 时段开启勿扰模式，结束时恢复原状态。
+POST_NOTIFICATIONS：呼叫被拦截时发出一条提醒。
+RECEIVE_BOOT_COMPLETED / SCHEDULE_EXACT_ALARM：重启后重新设置保护边界（时段起止、Zen 到期）。
+不申请 READ_CONTACTS 权限：通过 Android 自带选择器挑选信任联系人，仅保存该条记录。
+
+SCREENSHOTS TO UPLOAD (in this order)
+1. 01_home.png - Windows tab, Zen mode
+2. 02_contacts.png - Trust circle
+3. 03_history.png - History
+4. 04_security.png - Security
+5. 05_new_window.png - New window dialog
+6. 06_zen_active.png - PENDING: capture from the tablet where Zen mode is active
+FORMAT: portrait, 3-8 captures

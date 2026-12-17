@@ -1,0 +1,19 @@
+﻿HUAWEI APPGALLERY — dossier d'upload
+Console : https://developer.huawei.com/consumer/en/ → AppGallery Connect
+HUAWEI ID + vérification d'identité ; pays de diffusion hors Chine continentale.
+
+Champs → fichiers :
+- App name → Instant Pause (doit correspondre au label de l'APK)
+- Brief introduction (<= 80, vise <= 25) → SHORT DESCRIPTION du listing
+- Full introduction (<= 8000) → FULL DESCRIPTION du listing
+- New features (<= 500) → WHAT'S NEW du listing
+- Localization → une fiche par langue : EN, ZH (zh-CN), HI (hi-IN)
+- Screenshots → screenshots/ (portrait 720x1612)
+- Privacy statement URL → https://ajanedouby.github.io/instant-pause-privacy/
+- Privacy rights URL → https://github.com/AJANEDOUBY/instant-pause-privacy/issues
+- Highly sensitive permissions → section PERMISSION JUSTIFICATIONS
+
+Vérifications Huawei :
+- APK 64 bits : OK (lib AndroidX 64 bits présentes)
+- Hong Kong / Chine continentale : ne pas cocher
+- HarmonyOS NEXT n'exécute pas les APK : audience = Huawei Android/HarmonyOS <= 4

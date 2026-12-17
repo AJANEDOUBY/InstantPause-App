@@ -1,0 +1,95 @@
+﻿STORE: HONOR AppMarket
+LANGUAGE: English (en-US)
+APP TITLE: Instant Pause
+
+SHORT DESCRIPTION / BRIEF INTRODUCTION (<= 80 characters)
+Pause before impulsive phone calls. SIM calls only, not WhatsApp.
+
+FULL DESCRIPTION / DETAILED INTRODUCTION
+WHAT THE APP DOES
+
+During the time windows you set, every outgoing call is intercepted and replaced
+by a pause screen: breathe, calm down, then decide. Not a wall. Not a punishment.
+Closing the screen does not place the call. Calls stay blocked until the protected window
+ends; try again afterward. The intercepted call cannot be resumed from the pause screen.
+
+It's 11 p.m. You know perfectly well you shouldn't call. You call anyway.
+Instant Pause exists for that minute.
+
+<b>Phone calls only:</b> WhatsApp, Signal, Telegram and Messenger calls are not
+intercepted.
+
+â€¢ You choose time windows (for example 10 p.m. - 7 a.m., every day).
+â€¢ Any outgoing SIM call during a window opens the pause screen instead of dialling.
+â€¢ A Zen mode can block calls on demand, for 4 to 12 hours.
+â€¢ Three trusted contacts can always be reached: their call is automatically cut
+at 3 minutes.
+
+WHAT MAKES IT DIFFERENT
+
+â€¢ The protection code is created cold, before anything else, and is never stored
+in clear text.
+â€¢ Cutting a window or removing an allowed contact requires that code.
+â€¢ No account. No ads. No analytics. No server.
+â€¢ The app does not ask for permission to read your contacts: you pick one contact
+with Android's own picker, and only that entry is stored.
+
+EMERGENCY NUMBERS ARE NEVER BLOCKED
+
+On error or doubt, the call goes through. Always. Better to let a call through than
+block an emergency.
+
+PHONE CALLS ONLY
+
+Instant Pause intercepts the calls you make with your SIM card and your phone's
+dialler. Calls made inside WhatsApp, Telegram, Signal, Messenger or any other app
+are not affected: Android gives no third-party app a way to intercept them before
+they connect. If most of your impulsive calls go through those apps, this app will
+not help you.
+
+YOUR DATA STAYS WITH YOU
+
+No network connection, no cloud backup. Windows, contacts and settings live in the
+app's private storage, on your phone. The full policy is here:
+https://ajanedouby.github.io/instant-pause-privacy/
+
+SETUP IN 5 STEPS
+
+1. Choose your code.
+2. Allow the 3-minute hang-up.
+3. Accept the call redirection role.
+4. Allow drawing over calls.
+5. Create a time window. That's it.
+
+A code fix, a doubt, a crash: write to janedouby@gmail.com.
+
+WHAT'S NEW - 1.8.0 (<= 500 characters)
+1.8.0: clearer call handling (the pause screen never places the call), Do Not Disturb boundaries restored after reboot, optional hang-up permission, Chinese and Hindi languages, notification and accessibility fixes.
+
+CATEGORY: Tools
+AGE RATING: 3+
+KEYWORDS / TAGS: call blocker, pause, zen
+SUPPORT EMAIL: janedouby@gmail.com
+WEBSITE + PRIVACY POLICY: https://ajanedouby.github.io/instant-pause-privacy/
+PRIVACY RIGHTS URL: https://github.com/AJANEDOUBY/instant-pause-privacy/issues
+
+DATA SAFETY
+No data collected, no data shared, no network permission, no account, no ads, no analytics, no third-party SDK. All settings stay in the app's private storage on the device.
+
+PERMISSION JUSTIFICATIONS
+ANSWER_PHONE_CALLS (optional): hangs up, at 3:00, a call to one of the 3 trusted contacts via TelecomManager.endCall(). Refusable at install, grantable later in Security; without it calls are not cut and the limit stays a visual reminder (pill, notification, vibration).
+FOREGROUND_SERVICE_SPECIAL_USE: keeps the pause screen and the 3-minute call timer alive while the user is on a call. No background data processing.
+USE_FULL_SCREEN_INTENT / SYSTEM_ALERT_WINDOW: shows the pause screen over the dialer and the lock screen at the moment a number is dialled, before the call connects.
+ACCESS_NOTIFICATION_POLICY: enables Do Not Disturb during a Zen period and restores the previous state when it ends.
+POST_NOTIFICATIONS: one alert when a call is blocked.
+RECEIVE_BOOT_COMPLETED / SCHEDULE_EXACT_ALARM: re-arms the protection boundaries (window start/end, Zen expiry) after a reboot.
+No READ_CONTACTS permission: a trusted contact is chosen with Android's own picker and only that entry is stored.
+
+SCREENSHOTS TO UPLOAD (in this order)
+1. 01_home.png - Windows tab, Zen mode
+2. 02_contacts.png - Trust circle
+3. 03_history.png - History
+4. 04_security.png - Security
+5. 05_new_window.png - New window dialog
+6. 06_zen_active.png - PENDING: capture from the tablet where Zen mode is active
+FORMAT: portrait, 3-8 captures

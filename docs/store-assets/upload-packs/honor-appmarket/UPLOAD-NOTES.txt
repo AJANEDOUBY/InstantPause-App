@@ -1,0 +1,12 @@
+﻿HONOR APPMARKET — dossier d'upload
+Console : https://developer.honor.com/
+
+Champs → fichiers :
+- App name → Instant Pause
+- Description → FULL DESCRIPTION du listing
+- Screenshots → screenshots/ (portrait)
+- Content classification → 3+
+- Privacy statement → URL du listing
+- Copyright information → dépôt public GitHub / captures Play
+
+Cohérence exigée par Honor : icône, captures, nom, version et fonction réelle identiques.
