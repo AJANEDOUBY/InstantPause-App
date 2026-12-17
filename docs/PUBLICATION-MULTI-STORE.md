@@ -33,6 +33,14 @@
 - **Compte** : compte Samsung → inscription Seller Portal → **statut « commercial seller »**
   obligatoire même pour une app gratuite (particulier ou société ; email de préférence sur
   domaine propre, sinon justifier un Gmail ; le pays du compte Samsung est définitif).
+- ⚠️ **Vérifié dans la console le 17/12/2026** : un compte **Private Seller** ne peut **pas**
+  enregistrer de contenu Android — même gratuit. Le message affiché est explicite :
+  « *To sell Android content, a status change to corporate Commercial Distribution Seller is
+  necessary … you will not be able to register Android content* ». La demande de statut
+  **Corporate Commercial Distribution Seller** exige un **numéro D‑U‑N‑S** (donc une entité
+  commerciale enregistrée). Le statut « Private Commercial Seller » ne couvre que les apps
+  **Galaxy Watch**. → **Galaxy Store est bloqué pour un développeur individuel** ; à tenter
+  uniquement si une société avec D‑U‑N‑S est disponible.
 - **Délai** : quelques jours pour le statut commercial (jusqu'à 10 j ouvrés pour D-U-N-S /
   vérification bancaire).
 - **Fiche** : titre, description courte + longue, icône 512×512, **4 à 8 captures ratio 2:1**,
