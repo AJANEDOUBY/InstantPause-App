@@ -21,10 +21,15 @@ Deux jeux de captures, interface en **anglais** (langue par défaut pour les fic
 - **1920×1200**, capturées sur Galaxy Tab **SM-X236B** (APK release 1.8.0).
 - Utile pour **Samsung Galaxy Store** (ratio 2:1) : recadrer en 1920×960 / 2000×1000.
 
+| Fichier | Écran |
+|---|---|
+| `01-home.png` … `05-new-window.png` | Les mêmes cinq écrans, en paysage |
+| `06-zen-active.png` | Bannière verte **« Zen mode on until 19:14 »** (protection active) — paysage uniquement, utilisée telle quelle dans les dossiers d'upload hors Samsung |
+
 ## Limites des deux jeux
 
-- Les écrans montrent l'app **non configurée** (aucun créneau actif). Un écran « créneau actif »
-  et l'**écran de pause** (le vrai visuel de vente) seraient plus parlants.
+- Les écrans 01 à 05 montrent l'app **non configurée** ; la capture 06 montre la **protection active**
+  (Zen). L'**écran de pause** (le vrai visuel de vente) reste le seul visuel manquant.
 - L'écran de pause n'a pas pu être déclenché : ni la tablette ni le téléphone n'ont de ligne
   SIM permettant de passer un appel.
 - Tailles : 43 à 121 Ko par capture — bien sous la limite de 2 Mo de Xiaomi.

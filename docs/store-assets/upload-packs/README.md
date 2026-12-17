@@ -26,13 +26,13 @@ Un dossier par boutique, prêt à copier-coller dans la console correspondante.
 `app/build/outputs/apk/release/app-release.apk` — 6,72 Mo, `com.instantpause.app`,
 version **1.8.0** (`versionCode 19`), signé v2, pages 16 Ko vérifiées.
 
-## ⚠️ 6ᵉ capture en attente — mode Zen actif
+## ✅ 6ᵉ capture — mode Zen actif
 
-Les listing mentionnent `06_zen_active.png` (« Zen mode on until 19:14 »), mais le fichier
-n'a **pas encore pu être capturé** : la tablette où le Zen était actif est débranchée, et
-le Zen n'est pas actif sur le téléphone connecté (le réactiver bloquerait les appels 4 h
-sur un téléphone personnel). Dès que la tablette est rebranchée — ou si l'image est
-enregistrée sur le PC — je l'ajoute aux six dossiers.
+`06_zen_active.png` montre la bannière verte « Zen mode on until 19:14 » (capture tablette
+**1920×1200**). Elle est présente dans les six dossiers :
+- recadrée en **1920×960 (ratio 2:1)** pour Samsung ;
+- copiée telle quelle (paysage) pour les cinq autres — les boutiques acceptent un mélange
+  d'orientations, mais une version portrait phone reste préférable si vous en avez une.
 
 ## Rappels
 

@@ -90,5 +90,6 @@ SCREENSHOTS TO UPLOAD (in this order)
 3. 03_history.png - History
 4. 04_security.png - Security
 5. 05_new_window.png - New window dialog
-6. 06_zen_active.png - PENDING: capture from the tablet where Zen mode is active
+6. 06_zen_active.png - Zen mode active (green banner, e.g. "Zen mode on until 19:14")
 FORMAT: portrait, 3-8 captures, <= 2 MB each
+
