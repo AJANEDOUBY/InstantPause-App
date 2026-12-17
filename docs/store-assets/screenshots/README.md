@@ -1,26 +1,30 @@
 # Captures d'écran — Instant Pause 1.8.0
 
-Capturées le 17/12/2026 sur **Samsung Galaxy Tab (SM-X236B, Android 17)** avec l'APK
-release 1.8.0 (`versionCode 19`), interface en **anglais** (langue par défaut pour les
-boutiques hors France).
+Deux jeux de captures, interface en **anglais** (langue par défaut pour les fiches internationales).
+
+## `portrait/` — recommandé (téléphone)
+
+- **720×1612**, capturées le 17/12/2026 sur **itel A665L (Android 13)** avec l'app 1.8.0 déjà
+  installée (aucune réinstallation, données de l'app intactes).
+- Convient à Huawei AppGallery, Xiaomi GetApps, vivo, Honor et Google Play.
 
 | Fichier | Écran |
 |---|---|
-| `01-home.png` | Onglet **Windows** : état « Protection inactive », carte Mode Zen (4–12 h), aucun créneau |
+| `01-home.png` | Onglet **Windows** : état « Protection inactive », Mode Zen (4–12 h), aucun créneau |
 | `02-contacts.png` | Onglet **Contacts** (contacts de confiance) |
 | `03-history.png` | Onglet **History** (journal des blocages) |
 | `04-security.png` | Onglet **Security** : DND, langue, ce que protège le code |
-| `05-new-window.png` | Boîte de dialogue **New window** (début 22:00, fin 07:00, jours de la semaine) |
+| `05-new-window.png` | Dialogue **New window** (début 22:00, fin 07:00, jours de la semaine) |
 
-## À savoir avant l'upload
+## `landscape-tablet/` — réserve (tablette)
 
-- **Format** : 1920×1200 (paysage, tablette). Les boutiques téléphones attendent du
-  **portrait** ; pour un rendu optimal, recapturer sur un téléphone/émulateur portrait.
-- **Samsung Galaxy Store** : ratio **2:1**, 4 à 8 captures → le paysage convient, recadrer
-  à 1920×960 ou 2000×1000.
-- **Xiaomi GetApps** : 3 à 8 captures, **≤ 2 Mo** chacune (les nôtres font ~105 Ko : OK).
-- **Huawei AppGallery** : portraits recommandés (1080×1920).
-- Les captures montrent l'app **non configurée** (aucun créneau actif) ; c'est honnête et
-  suffisant pour une première soumission, mais un écran « créneau actif » et l'**écran de
-  pause** (le vrai visuel de vente) seraient plus parlants. L'écran de pause ne peut pas
-  être déclenché sur cette tablette (pas de ligne SIM pour passer un appel).
+- **1920×1200**, capturées sur Galaxy Tab **SM-X236B** (APK release 1.8.0).
+- Utile pour **Samsung Galaxy Store** (ratio 2:1) : recadrer en 1920×960 / 2000×1000.
+
+## Limites des deux jeux
+
+- Les écrans montrent l'app **non configurée** (aucun créneau actif). Un écran « créneau actif »
+  et l'**écran de pause** (le vrai visuel de vente) seraient plus parlants.
+- L'écran de pause n'a pas pu être déclenché : ni la tablette ni le téléphone n'ont de ligne
+  SIM permettant de passer un appel.
+- Tailles : 43 à 121 Ko par capture — bien sous la limite de 2 Mo de Xiaomi.
