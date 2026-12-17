@@ -19,20 +19,25 @@ Un dossier par boutique, prêt à copier-coller dans la console correspondante.
   **justifications des permissions sensibles** dans la langue cible.
   > « ZN » dans la demande = **ZH** (chinois simplifié, `zh-CN`).
 - `UPLOAD-NOTES.txt` — URL de la console, correspondance champ → fichier, points de vigilance.
-- `screenshots/` — 5 captures renommées dans l'ordre d'upload.
+- `screenshots/` — **7 captures** renommées dans l'ordre d'upload, dont l'**écran de pause**
+  (cercle de respiration, « Take a moment ») et la bannière **Zen active**.
 
 ## Binaire à uploader (identique pour toutes les boutiques)
 
 `app/build/outputs/apk/release/app-release.apk` — 6,72 Mo, `com.instantpause.app`,
 version **1.8.0** (`versionCode 19`), signé v2, pages 16 Ko vérifiées.
 
-## ✅ 6ᵉ capture — mode Zen actif
+## ✅ Captures 6 et 7 — mode Zen actif et écran de pause
 
-`06_zen_active.png` montre la bannière verte « Zen mode on until 19:14 » (capture tablette
-**1920×1200**). Elle est présente dans les six dossiers :
-- recadrée en **1920×960 (ratio 2:1)** pour Samsung ;
-- copiée telle quelle (paysage) pour les cinq autres — les boutiques acceptent un mélange
+`06_zen_active.png` (bannière verte « Zen mode on until 19:14 ») et `07_pause_screen.png`
+(écran de pause : « Take a moment », cercle de respiration) ont été capturés sur la tablette
+en **1920×1200**. Ils sont présents dans les six dossiers :
+- recadrés en **1920×960 (ratio 2:1)** pour Samsung ;
+- copiés tels quels (paysage) pour les cinq autres — les boutiques acceptent un mélange
   d'orientations, mais une version portrait phone reste préférable si vous en avez une.
+
+L'écran de pause a été déclenché en composant le numéro de test `00000000` pendant une
+période Zen active ; l'app a bien bloqué l'appel (visible dans l'onglet History).
 
 ## Rappels
 

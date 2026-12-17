@@ -24,12 +24,16 @@ Deux jeux de captures, interface en **anglais** (langue par défaut pour les fic
 | Fichier | Écran |
 |---|---|
 | `01-home.png` … `05-new-window.png` | Les mêmes cinq écrans, en paysage |
-| `06-zen-active.png` | Bannière verte **« Zen mode on until 19:14 »** (protection active) — paysage uniquement, utilisée telle quelle dans les dossiers d'upload hors Samsung |
+| `06-zen-active.png` | Bannière verte **« Zen mode on until 19:14 »** (protection active) |
+| `07-pause-screen.png` | **Écran de pause** : « Take a moment », cercle de respiration, « Breathe in gently… » |
+
+Les deux sont en paysage uniquement (recadrés en 1920×960 pour Samsung, copiés tels quels
+dans les autres dossiers d'upload).
 
 ## Limites des deux jeux
 
-- Les écrans 01 à 05 montrent l'app **non configurée** ; la capture 06 montre la **protection active**
-  (Zen). L'**écran de pause** (le vrai visuel de vente) reste le seul visuel manquant.
-- L'écran de pause n'a pas pu être déclenché : ni la tablette ni le téléphone n'ont de ligne
-  SIM permettant de passer un appel.
-- Tailles : 43 à 121 Ko par capture — bien sous la limite de 2 Mo de Xiaomi.
+- Les écrans 01 à 05 montrent l'app **non configurée** ; les captures 06 et 07 montrent la
+  **protection active** et l'**écran de pause** (le vrai visuel de vente).
+- L'écran de pause a été obtenu en appelant le numéro de test `00000000` pendant une période
+  Zen : l'app a bloqué l'appel et affiché l'écran. Le numéro apparaît dans l'historique.
+- Tailles : 39 à 121 Ko par capture — bien sous la limite de 2 Mo de Xiaomi.
