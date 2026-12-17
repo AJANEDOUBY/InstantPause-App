@@ -104,10 +104,11 @@ pasan, incluso en plena franja de protección.
   flotante muestra «Tiempo restante» y el cronómetro (`2:59 / 3:00`), la notificación
   repite la mención y una vibración avisa a los 0:30 y a los 0:00.
   La cuenta atrás empieza en la **conexión** (el tono de llamada no consume tiempo de
-  conversación) y, a las 0:00, la llamada **se cuelga automáticamente** gracias al permiso
-  `ANSWER_PHONE_CALLS`.
-  Este permiso es **obligatorio**: se solicita durante la instalación y la app no se abre
-  sin él, de lo contrario el límite de 3 minutos solo sería un recordatorio visual.
+  conversación) y, a las 0:00, la llamada **se cuelga automáticamente** si se concede el
+  permiso `ANSWER_PHONE_CALLS`. Este permiso es **opcional**: se solicita durante la
+  instalación, se puede rechazar y conceder más tarde desde la pestaña Seguridad. Sin él,
+  el límite de 3 minutos sigue siendo un recordatorio visual (burbuja, notificación,
+  vibración).
 
 ### 🌬️ Pantalla de pausa
 Cuando se bloquea una llamada, aparece una pantalla completa (incluso con el teléfono
@@ -356,9 +357,9 @@ sha256sum InstantPause-1.6.0.apk
 1. Instala el APK (release o build local).
 2. Abre la app → **elige tu código de protección**. Es obligatorio: la pantalla no se puede
    saltar, y el código ya no podrá eliminarse después.
-3. Concede **Llamar y gestionar llamadas**: es lo que permite colgar la llamada a los
-   3 minutos. Este paso es obligatorio — sin él, un contacto autorizado podría tenerte una
-   hora al teléfono.
+3. Concede **Llamar y gestionar llamadas** (opcional): es lo que permite colgar la llamada
+   a los 3 minutos. Puedes rechazarlo y concederlo más tarde desde la pestaña Seguridad —
+   sin él, un contacto autorizado podría tenerte una hora al teléfono.
 4. Acepta el rol **Redirección de llamadas**.
 5. Permite la **visualización a pantalla completa** (Android 14+): el ajuste de Android se
    abre automáticamente. Este paso se propone **una sola vez** y no es bloqueante — sin él,
@@ -393,8 +394,8 @@ Antes de la primera publicación, Play Console exige:
    [Markdown](https://ajanedouby.github.io/instant-pause-privacy/PRIVACY_POLICY.md));
 2. el formulario **Seguridad de los datos** — aquí todo es local: «ningún dato recogido»;
 3. la **justificación de los permisos sensibles**, que se redacta al enviar:
-   - `ANSWER_PHONE_CALLS`: colgar a los 3 minutos una llamada a un contacto autorizado;
-   - servicio en primer plano `specialUse`: mantener la protección y el temporizador de
+   - `ANSWER_PHONE_CALLS` (opcional): colgar a los 3 minutos una llamada a un contacto autorizado;
+   - servicio en primer plano `specialUse`: mostrar la pantalla de pausa y el temporizador de
      llamada;
    - `USE_FULL_SCREEN_INTENT`: mostrar la pantalla de pausa sobre el bloqueo;
 4. la declaración de uso de los **servicios en primer plano** (formulario aparte).
@@ -569,13 +570,13 @@ Android), lo que permite ejecutarlo con fakes en memoria.
   aplicaciones no se bloquean**. Ver la [hoja de ruta](#hoja-de-ruta).
 - **Números de emergencia**: deliberadamente fuera de alcance, y **no testeables** en
   desarrollo.
-- **Colgado a las 3:00 garantizado por un permiso obligatorio**: `TelecomManager.endCall()`,
-  la única API que permite a una app de terceros cortar una línea, exige
-  `ANSWER_PHONE_CALLS`. Este permiso forma parte de la instalación: sin él, la app no se
-  abre (de lo contrario el límite solo sería un recordatorio). Una vez concedido, la
-  llamada se corta en seco al final del temporizador. La burbuja desaparece sola al colgar;
-  si la llamada nunca se estableció (ocupado, sin respuesta), puede permanecer hasta el
-  vencimiento de los 3 minutos.
+- **Colgado a las 3:00 condicionado a `ANSWER_PHONE_CALLS` (opcional)**:
+  `TelecomManager.endCall()`, la única API que permite a una app de terceros cortar una
+  línea, exige este permiso. Rechazado o retirado, la llamada no se corta: el límite de
+  3 minutos sigue siendo un recordatorio visual (burbuja, notificación, vibración). Una vez
+  concedido, la llamada se corta en seco al final del temporizador. La burbuja desaparece
+  sola al colgar; si la llamada nunca se estableció (ocupado, sin respuesta), puede
+  permanecer hasta el vencimiento de los 3 minutos.
 - **Rol revocable**: si el sistema retira `ROLE_CALL_REDIRECTION` (otra app de filtrado, una
   actualización), la protección se detiene; la app lo detecta y muestra un banner.
 - **Bloqueo evitable**: el código protege los ajustes de la app, no el sistema. `adb`, un

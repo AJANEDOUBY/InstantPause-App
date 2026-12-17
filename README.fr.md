@@ -102,9 +102,10 @@ toujours, même en pleine plage de protection.
   affiche « Temps restant » et le chronomètre (`2:59 / 3:00`), la notification reprend la
   mention, et une vibration signale 0:30 puis 0:00.
   Le décompte part de la **connexion** (la sonnerie ne mange pas le temps de parole) et, à
-  0:00, l'appel est **raccroché automatiquement** grâce à la permission `ANSWER_PHONE_CALLS`.
-  Cette permission est **obligatoire** : elle est demandée pendant l'installation et l'app
-  ne s'ouvre pas sans elle, sinon la limite de 3 minutes ne serait qu'un rappel visuel.
+  0:00, l'appel est **raccroché automatiquement** si la permission `ANSWER_PHONE_CALLS` est
+  accordée. Cette permission est **facultative** : demandée pendant l'installation, elle
+  peut être refusée et accordée plus tard depuis l'onglet Sécurité. Sans elle, la limite
+  de 3 minutes reste un rappel visuel (pastille, notification, vibration).
 
 ### 🌬️ Écran de pause
 Quand un appel est bloqué, un écran plein écran s'affiche (même verrouillé) :
@@ -349,9 +350,10 @@ sha256sum InstantPause-1.6.0.apk
 1. Installez l'APK (release ou build locale).
 2. Ouvrez l'app → **choisissez votre code de protection**. Il est obligatoire : l'écran ne se
    contourne pas, et le code ne pourra plus être supprimé ensuite.
-3. Accordez **Passer et gérer des appels téléphoniques** : c'est ce qui permet de couper
-   l'appel à 3 minutes. Cette étape est obligatoire — sans elle, un contact autorisé
-   pourrait vous garder une heure au téléphone.
+3. Accordez **Passer et gérer des appels téléphoniques** (facultatif) : c'est ce qui permet
+   de couper l'appel à 3 minutes. Vous pouvez refuser et l'accorder plus tard depuis
+   l'onglet Sécurité — sans elle, un contact autorisé pourrait vous garder une heure au
+   téléphone.
 4. Acceptez le rôle **Redirection d'appels**.
 5. Autorisez l'**affichage plein écran** (Android 14+) : le réglage Android s'ouvre
    automatiquement. Cette étape est proposée **une seule fois** et n'est pas bloquante —
@@ -386,8 +388,8 @@ Avant la première publication, la Play Console réclame :
    [Markdown](https://ajanedouby.github.io/instant-pause-privacy/PRIVACY_POLICY.md)) ;
 2. le formulaire **Sécurité des données** — ici, tout est local : « aucune donnée collectée » ;
 3. la **justification des permissions sensibles**, à rédiger au moment de l'envoi :
-   - `ANSWER_PHONE_CALLS` : couper à 3 minutes un appel vers un contact autorisé ;
-   - service de premier plan `specialUse` : maintien de la protection et minuteur d'appel ;
+   - `ANSWER_PHONE_CALLS` (facultative) : couper à 3 minutes un appel vers un contact autorisé ;
+   - service de premier plan `specialUse` : afficher l'écran de pause et le minuteur d'appel ;
    - `USE_FULL_SCREEN_INTENT` : afficher l'écran de pause par-dessus le verrouillage ;
 4. la déclaration d'usage des **services de premier plan** (formulaire séparé).
 
@@ -560,12 +562,13 @@ ce qui permet de l'exécuter avec des fakes en mémoire.
   En attendant, le périmètre est assumé et affiché comme tel : **les appels d'applications ne
   sont pas bloqués**. Voir la [feuille de route](#feuille-de-route).
 - **Numéros d'urgence** : volontairement hors périmètre, et **non testables** en développement.
-- **Raccrochage à 3:00 garanti par une permission obligatoire** : `TelecomManager.endCall()`,
-  seule API qui permette à une app tierce de couper une ligne, exige `ANSWER_PHONE_CALLS`.
-  Cette permission fait partie de l'installation : sans elle, l'app ne s'ouvre pas (sinon la
-  limite ne serait qu'un rappel). Une fois accordée, l'appel est coupé net à la fin du
-  minuteur. La pastille disparaît d'elle-même au raccrochage ; si l'appel n'a jamais abouti
-  (occupé, non décroché), elle peut rester jusqu'à l'échéance des 3 minutes.
+- **Raccrochage à 3:00 conditionné à `ANSWER_PHONE_CALLS` (facultative)** :
+  `TelecomManager.endCall()`, seule API qui permette à une app tierce de couper une ligne,
+  exige cette permission. Refusée ou retirée, l'appel n'est pas coupé : la limite de
+  3 minutes reste un rappel visuel (pastille, notification, vibration). Une fois accordée,
+  l'appel est coupé net à la fin du minuteur. La pastille disparaît d'elle-même au
+  raccrochage ; si l'appel n'a jamais abouti (occupé, non décroché), elle peut rester
+  jusqu'à l'échéance des 3 minutes.
 - **Rôle révocable** : si le système retire `ROLE_CALL_REDIRECTION` (autre app de filtrage,
   mise à jour), la protection s'arrête ; l'app le détecte et affiche un bandeau.
 - **Verrou contournable** : le code protège les réglages de l'app, pas le système. Un

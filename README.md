@@ -99,9 +99,10 @@ even in the middle of a protection window.
   timer (`2:59 / 3:00`), the notification repeats it, and a vibration warns at 0:30 then
   0:00.
   The countdown starts at **connection** (ringing does not eat into talk time) and, at
-  0:00, the call is **automatically hung up** through the `ANSWER_PHONE_CALLS` permission.
-  This permission is **mandatory**: it is requested during installation and the app will
-  not open without it, otherwise the 3-minute limit would only be a visual reminder.
+  0:00, the call is **automatically hung up** if the `ANSWER_PHONE_CALLS` permission is
+  granted. This permission is **optional**: requested during installation, it can be
+  refused and granted later from the Security tab. Without it, the 3-minute limit remains
+  a visual reminder (pill, notification, vibration).
 
 ### 🌬️ Pause screen
 When a call is blocked, a full-screen screen appears (even when locked):
@@ -349,9 +350,9 @@ sha256sum InstantPause-1.6.0.apk
 1. Install the APK (release or local build).
 2. Open the app → **choose your protection code**. It is mandatory: the screen cannot be
    bypassed, and the code can no longer be deleted afterwards.
-3. Grant **Pass and manage phone calls**: this is what allows the call to be cut at
-   3 minutes. This step is mandatory — without it, an allowed contact could keep you on
-   the phone for an hour.
+3. Grant **Pass and manage phone calls** (optional): this is what allows the call to be cut
+   at 3 minutes. You can refuse and grant it later from the Security tab — without it, an
+   allowed contact could keep you on the phone for an hour.
 4. Accept the **Call redirection** role.
 5. Allow **full-screen display** (Android 14+): the Android setting opens
    automatically. This step is offered **only once** and is not blocking — without it,
@@ -386,8 +387,8 @@ Before the first publication, the Play Console requires:
    [Markdown](https://ajanedouby.github.io/instant-pause-privacy/PRIVACY_POLICY.md));
 2. the **Data safety** form — here everything is local: "no data collected";
 3. the **justification for sensitive permissions**, to be written when submitting:
-   - `ANSWER_PHONE_CALLS`: hang up at 3 minutes a call to an allowed contact;
-   - `specialUse` foreground service: keeping the protection alive and the call timer;
+   - `ANSWER_PHONE_CALLS` (optional): hang up at 3 minutes a call to an allowed contact;
+   - `specialUse` foreground service: displaying the pause screen and the call timer;
    - `USE_FULL_SCREEN_INTENT`: show the pause screen over the lock screen;
 4. the **foreground services** usage declaration (separate form).
 
@@ -561,12 +562,12 @@ implementation), which allows it to run with in-memory fakes.
   In the meantime, the scope is assumed and displayed as such: **app calls are not
   blocked**. See the [roadmap](#roadmap).
 - **Emergency numbers**: deliberately out of scope, and **not testable** in development.
-- **Hang-up at 3:00 guaranteed by a mandatory permission**: `TelecomManager.endCall()`,
-  the only API that lets a third-party app cut a line, requires `ANSWER_PHONE_CALLS`.
-  This permission is part of the installation: without it, the app does not open
-  (otherwise the limit would only be a reminder). Once granted, the call is cut cleanly
-  at the end of the timer. The pill disappears by itself on hang-up; if the call never
-  connected (busy, not answered), it may remain until the 3-minute deadline.
+- **Hang-up at 3:00 conditional on `ANSWER_PHONE_CALLS` (optional)**:
+  `TelecomManager.endCall()`, the only API that lets a third-party app cut a line,
+  requires this permission. If refused or revoked, the call is not cut: the 3-minute limit
+  remains a visual reminder (pill, notification, vibration). Once granted, the call is cut
+  cleanly at the end of the timer. The pill disappears by itself on hang-up; if the call
+  never connected (busy, not answered), it may remain until the 3-minute deadline.
 - **Revocable role**: if the system removes `ROLE_CALL_REDIRECTION` (another filtering
   app, an update), protection stops; the app detects it and shows a banner.
 - **Bypassable lock**: the code protects the app's settings, not the system. `adb`,
