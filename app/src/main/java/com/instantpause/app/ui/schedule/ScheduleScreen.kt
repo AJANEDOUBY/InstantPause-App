@@ -1,5 +1,7 @@
 package com.instantpause.app.ui.schedule
 
+import android.content.Intent
+import android.provider.Settings
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
@@ -17,6 +19,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
@@ -45,6 +48,10 @@ fun ScheduleScreen(
 ) {
     val schedules by viewModel.schedules.collectAsStateWithLifecycle()
     val emergencyUntil by viewModel.emergencyUntil.collectAsStateWithLifecycle()
+    // Même préférence que l'interrupteur de l'onglet Sécurité : un seul propriétaire
+    // du filtre « Ne pas déranger », mais contrôlable aussi depuis la carte Zen.
+    val dndEnabled by securityViewModel.dndEnabled.collectAsStateWithLifecycle()
+    val context = LocalContext.current
     var nowMs by remember { mutableLongStateOf(System.currentTimeMillis()) }
     var showAddDialog by remember { mutableStateOf(false) }
 
@@ -153,6 +160,20 @@ fun ScheduleScreen(
                         guard(resources.getString(R.string.zen_cancel_reason)) {
                             viewModel.cancelZenMode()
                         }
+                    },
+                    dndEnabled = dndEnabled,
+                    onDndToggle = { securityViewModel.setDndEnabled(it) },
+                    onPrioritySettings = {
+                        val opened = runCatching {
+                            context.startActivity(Intent(Settings.ACTION_ZEN_MODE_PRIORITY_SETTINGS))
+                        }.isSuccess
+                        if (!opened) {
+                            runCatching {
+                                context.startActivity(
+                                    Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS)
+                                )
+                            }
+                        }
                     }
                 )
             }
@@ -253,7 +274,10 @@ private fun StatusBanner(
 private fun ZenModeCard(
     zenUntil: Long,
     onActivate: (Long) -> Unit,
-    onCancel: () -> Unit
+    onCancel: () -> Unit,
+    dndEnabled: Boolean,
+    onDndToggle: (Boolean) -> Unit,
+    onPrioritySettings: () -> Unit
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
@@ -299,6 +323,31 @@ private fun ZenModeCard(
                         label = { Text(stringResource(labelRes)) }
                     )
                 }
+            }
+
+            // 1.9.0 Beta : le silence pendant le Zen est contrôlable ici, tout en
+            // restant la même préférence que l'onglet Sécurité (DndController unique).
+            Spacer(Modifier.height(12.dp))
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = stringResource(R.string.zen_dnd_title),
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Text(
+                        text = stringResource(R.string.zen_dnd_subtitle),
+                        style = MaterialTheme.typography.bodySmall
+                    )
+                }
+                Spacer(Modifier.width(8.dp))
+                Switch(checked = dndEnabled, onCheckedChange = onDndToggle)
+            }
+            TextButton(onClick = onPrioritySettings) {
+                Text(stringResource(R.string.dnd_priority_link))
             }
 
             if (zenUntil > 0L) {

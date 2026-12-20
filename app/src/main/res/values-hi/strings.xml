@@ -196,7 +196,7 @@
     <string name="call_time_up_hang_up">समय पूरा — कॉल काटें</string>
 
     <string name="dnd_title">अवधि के दौरान शांति</string>
-    <string name="dnd_subtitle">आपकी अवधि के दौरान “परेशान न करें” चालू करता है। कौन-सी ध्वनियाँ बजेंगी, यह आपकी Android सेटिंग्स पर निर्भर करता है।</string>
+    <string name="dnd_subtitle">आपकी अवधि और Zen के दौरान “परेशान न करें” चालू करता है। कौन-सी ध्वनियाँ बजेंगी, यह आपकी Android सेटिंग्स पर निर्भर करता है।</string>
     <string name="dnd_allow">परेशान न करें की अनुमति दें</string>
     <string name="dnd_access_needed">अनुमति नहीं मिली: Android को स्पष्ट अनुमति चाहिए (सेटिंग्स › विशेष ऐप एक्सेस)।</string>
     <string name="dnd_access_lost">अनुमति हट गई: जब तक आप “परेशान न करें” खुद बंद न करें, आवाज़ शांत रहेगी।</string>
@@ -215,4 +215,6 @@
     <string name="language_name_zh">中文</string>
     <string name="language_name_hi">हिन्दी</string>
     <string name="language_requires_android13">Android 13 से उपलब्ध। उससे पहले ऐप फ़ोन की भाषा अपनाता है।</string>
+    <string name="zen_dnd_title">आने वाली कॉल भी साइलेंट करें</string>
+    <string name="zen_dnd_subtitle">Zen के दौरान आने वाली कॉल साइलेंट रहती हैं। आपके 3 विश्वास संपर्क और आपातकालीन नंबर Android की डू नॉट डिस्टर्ब सेटिंग के अनुसार बज सकते हैं। यह साइलेंस है, ब्लॉक नहीं।</string>
 </resources>

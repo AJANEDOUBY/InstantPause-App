@@ -226,7 +226,7 @@
 
     <!-- Silencio durante las franjas (No molestar) -->
     <string name="dnd_title">Silencio durante la pausa</string>
-    <string name="dnd_subtitle">Activa « No molestar » durante tus franjas. Lo que sigue sonando depende de tus ajustes de Android.</string>
+    <string name="dnd_subtitle">Activa « No molestar » durante tus franjas y el modo Zen. Lo que sigue sonando depende de tus ajustes de Android.</string>
     <string name="dnd_allow">Permitir el acceso a «No molestar»</string>
     <string name="dnd_access_needed">Acceso no concedido: Android exige una autorización explícita (Ajustes › Acceso especial de apps).</string>
     <string name="dnd_access_lost">Acceso retirado: el sonido sigue silenciado hasta que desactives «No molestar» manualmente.</string>
@@ -246,4 +246,6 @@
     <string name="language_name_zh">中文</string>
     <string name="language_name_hi">हिन्दी</string>
     <string name="language_requires_android13">Disponible desde Android 13. Antes, la aplicación sigue el idioma del teléfono.</string>
+    <string name="zen_dnd_title">Silenciar también las llamadas entrantes</string>
+    <string name="zen_dnd_subtitle">Durante el Zen, las llamadas entrantes se silencian. Tus 3 contactos de confianza y los números de emergencia pueden sonar según tus ajustes de No molestar de Android. Es silencio, no bloqueo.</string>
 </resources>

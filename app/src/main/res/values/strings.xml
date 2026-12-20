@@ -224,7 +224,7 @@
 
     <!-- Silence pendant les plages (Ne pas deranger) -->
     <string name="dnd_title">Silence during the pause</string>
-    <string name="dnd_subtitle">Turns on Do Not Disturb during your windows. What still rings depends on your Android settings.</string>
+    <string name="dnd_subtitle">Turns on Do Not Disturb during your windows and Zen periods. What still rings depends on your Android settings.</string>
     <string name="dnd_allow">Allow Do Not Disturb access</string>
     <string name="dnd_access_needed">Access not granted: Android requires an explicit authorization (Settings › Special app access).</string>
     <string name="dnd_access_lost">Access removed: sound stays muted until you turn Do Not Disturb off manually.</string>
@@ -244,4 +244,6 @@
     <string name="language_name_zh">中文</string>
     <string name="language_name_hi">हिन्दी</string>
     <string name="language_requires_android13">Available from Android 13. Before that, the app follows your phone language.</string>
+    <string name="zen_dnd_title">Also silence incoming calls</string>
+    <string name="zen_dnd_subtitle">During Zen, incoming calls are silenced. Your 3 trusted contacts and emergency numbers can still ring, depending on your Android Do Not Disturb settings. This is silence, not blocking.</string>
 </resources>

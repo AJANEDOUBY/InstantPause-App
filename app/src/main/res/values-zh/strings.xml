@@ -196,7 +196,7 @@
     <string name="call_time_up_hang_up">时间到 — 请挂断</string>
 
     <string name="dnd_title">暂停期间静音</string>
-    <string name="dnd_subtitle">在时间段内开启“勿扰模式”。哪些声音仍会响，取决于你的 Android 设置。</string>
+    <string name="dnd_subtitle">在时间段和 Zen 期间开启“勿扰模式”。哪些声音仍会响，取决于你的 Android 设置。</string>
     <string name="dnd_allow">允许“勿扰模式”访问</string>
     <string name="dnd_access_needed">尚未授予访问权限：Android 需要明确授权（设置 › 特殊应用权限）。</string>
     <string name="dnd_access_lost">访问权限已移除：在你手动关闭“勿扰模式”之前，声音会保持静音。</string>
@@ -215,4 +215,6 @@
     <string name="language_name_zh">中文</string>
     <string name="language_name_hi">हिन्दी</string>
     <string name="language_requires_android13">从 Android 13 起可用。在此之前，应用会跟随手机语言。</string>
+    <string name="zen_dnd_title">同时静音来电</string>
+    <string name="zen_dnd_subtitle">Zen 期间来电会被静音。你的 3 位信任联系人和紧急号码仍可响铃，取决于 Android「勿扰」设置。这是静音，不是拦截。</string>
 </resources>

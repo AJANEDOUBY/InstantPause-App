@@ -18,8 +18,8 @@ android {
         applicationId = "com.instantpause.app"
         minSdk = 29
         targetSdk = 37
-        versionCode = 19
-        versionName = "1.8.0"
+        versionCode = 20
+        versionName = "1.9.0-beta"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
