@@ -246,4 +246,7 @@
     <string name="language_requires_android13">Available from Android 13. Before that, the app follows your phone language.</string>
     <string name="zen_dnd_title">Also silence incoming calls</string>
     <string name="zen_dnd_subtitle">During Zen, incoming calls are silenced. Your 3 trusted contacts and emergency numbers can still ring, depending on your Android Do Not Disturb settings. This is silence, not blocking.</string>
+    <string name="zen_screening_explain">For only your 3 trusted contacts and emergency numbers to ring during Zen, set Instant Pause as your call screening app. This replaces your current call screening app.</string>
+    <string name="zen_screening_activate">Enable call screening</string>
+    <string name="zen_screening_active">Call screening enabled</string>
 </resources>

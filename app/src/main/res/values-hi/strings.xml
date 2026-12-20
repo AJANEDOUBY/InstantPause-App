@@ -217,4 +217,7 @@
     <string name="language_requires_android13">Android 13 से उपलब्ध। उससे पहले ऐप फ़ोन की भाषा अपनाता है।</string>
     <string name="zen_dnd_title">आने वाली कॉल भी साइलेंट करें</string>
     <string name="zen_dnd_subtitle">Zen के दौरान आने वाली कॉल साइलेंट रहती हैं। आपके 3 विश्वास संपर्क और आपातकालीन नंबर Android की डू नॉट डिस्टर्ब सेटिंग के अनुसार बज सकते हैं। यह साइलेंस है, ब्लॉक नहीं।</string>
+    <string name="zen_screening_explain">Zen के दौरान केवल आपके 3 विश्वास संपर्क और आपातकालीन नंबर बजें, इसके लिए Instant Pause को कॉल स्क्रीनिंग ऐप बनाएँ। यह मौजूदा स्क्रीनिंग ऐप की जगह लेगा।</string>
+    <string name="zen_screening_activate">कॉल स्क्रीनिंग चालू करें</string>
+    <string name="zen_screening_active">कॉल स्क्रीनिंग चालू है</string>
 </resources>

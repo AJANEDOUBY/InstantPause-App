@@ -14,6 +14,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -30,6 +32,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.instantpause.app.R
 import com.instantpause.app.domain.model.Schedule
+import com.instantpause.app.system.CallScreeningRole
 import com.instantpause.app.ui.security.SecurityViewModel
 import com.instantpause.app.ui.security.UnlockDialog
 import kotlinx.coroutines.launch
@@ -52,6 +55,10 @@ fun ScheduleScreen(
     // du filtre « Ne pas déranger », mais contrôlable aussi depuis la carte Zen.
     val dndEnabled by securityViewModel.dndEnabled.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    var roleHeld by remember { mutableStateOf(CallScreeningRole.isHeld(context)) }
+    val roleLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { roleHeld = CallScreeningRole.isHeld(context) }
     var nowMs by remember { mutableLongStateOf(System.currentTimeMillis()) }
     var showAddDialog by remember { mutableStateOf(false) }
 
@@ -61,6 +68,7 @@ fun ScheduleScreen(
         while (true) {
             delay(15_000)
             nowMs = System.currentTimeMillis()
+            roleHeld = CallScreeningRole.isHeld(context)
             viewModel.requestDndSync()
         }
     }
@@ -163,6 +171,10 @@ fun ScheduleScreen(
                     },
                     dndEnabled = dndEnabled,
                     onDndToggle = { securityViewModel.setDndEnabled(it) },
+                    screeningRoleHeld = roleHeld,
+                    onEnableScreening = {
+                        CallScreeningRole.requestIntent(context)?.let { roleLauncher.launch(it) }
+                    },
                     onPrioritySettings = {
                         val opened = runCatching {
                             context.startActivity(Intent(Settings.ACTION_ZEN_MODE_PRIORITY_SETTINGS))
@@ -277,6 +289,8 @@ private fun ZenModeCard(
     onCancel: () -> Unit,
     dndEnabled: Boolean,
     onDndToggle: (Boolean) -> Unit,
+    screeningRoleHeld: Boolean,
+    onEnableScreening: () -> Unit,
     onPrioritySettings: () -> Unit
 ) {
     Card(
@@ -348,6 +362,24 @@ private fun ZenModeCard(
             }
             TextButton(onClick = onPrioritySettings) {
                 Text(stringResource(R.string.dnd_priority_link))
+            }
+
+            // Stratégie C : le rôle de filtrage est une action explicite de l'utilisateur.
+            // Sans lui, Telecom ne lie jamais ZenCallScreeningService.
+            if (!screeningRoleHeld) {
+                Text(
+                    text = stringResource(R.string.zen_screening_explain),
+                    style = MaterialTheme.typography.bodySmall
+                )
+                TextButton(onClick = onEnableScreening) {
+                    Text(stringResource(R.string.zen_screening_activate))
+                }
+            } else {
+                Text(
+                    text = stringResource(R.string.zen_screening_active),
+                    style = MaterialTheme.typography.bodySmall,
+                    fontWeight = FontWeight.Bold
+                )
             }
 
             if (zenUntil > 0L) {

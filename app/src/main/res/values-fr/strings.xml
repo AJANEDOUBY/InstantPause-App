@@ -243,4 +243,7 @@
     <string name="language_requires_android13">Disponible à partir d\'Android 13. Avant, l\'application suit la langue du téléphone.</string>
     <string name="zen_dnd_title">Silencer aussi les appels entrants</string>
     <string name="zen_dnd_subtitle">Pendant le Zen, les appels entrants sont silencieux. Vos 3 contacts de confiance et les numéros d\'urgence peuvent encore sonner selon vos réglages Android Ne pas déranger. C\'est un silence, pas un blocage.</string>
+    <string name="zen_screening_explain">Pour que seuls vos 3 contacts de confiance et les numéros d\'urgence sonnent pendant le Zen, désignez Instant Pause comme application de filtrage d\'appels. Cela remplace l\'application de filtrage actuelle.</string>
+    <string name="zen_screening_activate">Activer le filtrage des appels</string>
+    <string name="zen_screening_active">Filtrage des appels actif</string>
 </resources>

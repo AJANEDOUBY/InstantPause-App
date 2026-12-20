@@ -95,6 +95,18 @@
             </intent-filter>
         </service>
 
+        <!-- 1.9.0 Beta : filtrage des appels entrants pendant le Zen.
+             Telecom ne lie ce service que si l'utilisateur a accordé le rôle
+             ROLE_CALL_SCREENING (demande explicite depuis la carte Zen). -->
+        <service
+            android:name=".system.ZenCallScreeningService"
+            android:exported="true"
+            android:permission="android.permission.BIND_SCREENING_SERVICE">
+            <intent-filter>
+                <action android:name="android.telecom.CallScreeningService" />
+            </intent-filter>
+        </service>
+
         <!-- Foreground Service ultra-court : ouvre PauseActivity depuis l'arrière-plan -->
         <service
             android:name=".system.PauseForegroundService"

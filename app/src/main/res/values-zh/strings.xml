@@ -217,4 +217,7 @@
     <string name="language_requires_android13">从 Android 13 起可用。在此之前，应用会跟随手机语言。</string>
     <string name="zen_dnd_title">同时静音来电</string>
     <string name="zen_dnd_subtitle">Zen 期间来电会被静音。你的 3 位信任联系人和紧急号码仍可响铃，取决于 Android「勿扰」设置。这是静音，不是拦截。</string>
+    <string name="zen_screening_explain">若要在 Zen 期间只让 3 位信任联系人和紧急号码响铃，请将 Instant Pause 设为来电过滤应用。这会替换当前的过滤应用。</string>
+    <string name="zen_screening_activate">启用来电过滤</string>
+    <string name="zen_screening_active">来电过滤已启用</string>
 </resources>
