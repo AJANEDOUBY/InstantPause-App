@@ -111,6 +111,28 @@ fun ScheduleScreen(
         }
     }
 
+    // Les deux cartes (sortant / entrant) partagent la même periode Zen : une seule
+    // echeance, un seul proprietaire du filtre « Ne pas deranger ».
+    val activateZen: (Long) -> Unit = { durationMs ->
+        val now = System.currentTimeMillis()
+        if (ScheduleViewModel.shortensCurrentZen(now, emergencyUntil, durationMs)) {
+            guard(
+                resources.getString(
+                    R.string.zen_shorten_reason,
+                    formatClock(now + durationMs),
+                    formatClock(emergencyUntil)
+                )
+            ) { viewModel.activateZenMode(durationMs) }
+        } else {
+            viewModel.activateZenMode(durationMs)
+        }
+    }
+    val cancelZen: () -> Unit = {
+        guard(resources.getString(R.string.zen_cancel_reason)) {
+            viewModel.cancelZenMode()
+        }
+    }
+
     // Vérifie si au moins une plage est active MAINTENANT, ou si le Zen court encore
     val zenActive = emergencyUntil > nowMs
     val isCurrentlyProtected = zenActive || schedules.any {
@@ -163,28 +185,21 @@ fun ScheduleScreen(
                 )
             }
 
+            // 1. Mode Zen : je n'appelle pas.
             item {
                 ZenModeCard(
                     zenUntil = if (zenActive) emergencyUntil else 0L,
-                    onActivate = { durationMs ->
-                        val now = System.currentTimeMillis()
-                        if (ScheduleViewModel.shortensCurrentZen(now, emergencyUntil, durationMs)) {
-                            guard(
-                                resources.getString(
-                                    R.string.zen_shorten_reason,
-                                    formatClock(now + durationMs),
-                                    formatClock(emergencyUntil)
-                                )
-                            ) { viewModel.activateZenMode(durationMs) }
-                        } else {
-                            viewModel.activateZenMode(durationMs)
-                        }
-                    },
-                    onCancel = {
-                        guard(resources.getString(R.string.zen_cancel_reason)) {
-                            viewModel.cancelZenMode()
-                        }
-                    },
+                    onActivate = activateZen,
+                    onCancel = cancelZen
+                )
+            }
+
+            // 2. Mode entrant : je ne recois que mes contacts autorises.
+            item {
+                IncomingSilenceCard(
+                    zenUntil = if (zenActive) emergencyUntil else 0L,
+                    onActivate = activateZen,
+                    onCancel = cancelZen,
                     dndEnabled = dndEnabled,
                     onDndToggle = { securityViewModel.setDndEnabled(it) },
                     screeningRoleHeld = roleHeld,
@@ -306,14 +321,7 @@ private fun StatusBanner(
 private fun ZenModeCard(
     zenUntil: Long,
     onActivate: (Long) -> Unit,
-    onCancel: () -> Unit,
-    dndEnabled: Boolean,
-    onDndToggle: (Boolean) -> Unit,
-    screeningRoleHeld: Boolean,
-    contactsGranted: Boolean,
-    onRequestContacts: () -> Unit,
-    onEnableScreening: () -> Unit,
-    onPrioritySettings: () -> Unit
+    onCancel: () -> Unit
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
@@ -330,7 +338,7 @@ private fun ZenModeCard(
                 Spacer(Modifier.width(16.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = stringResource(R.string.zen_title),
+                        text = stringResource(R.string.zen_outgoing_title),
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.Bold
                     )
@@ -338,7 +346,7 @@ private fun ZenModeCard(
                         text = if (zenUntil > 0L) {
                             stringResource(R.string.zen_running_help, formatClock(zenUntil))
                         } else {
-                            stringResource(R.string.zen_help)
+                            stringResource(R.string.zen_outgoing_subtitle)
                         },
                         style = MaterialTheme.typography.bodySmall
                     )
@@ -361,16 +369,53 @@ private fun ZenModeCard(
                 }
             }
 
-            // 1.9.0 Beta : le silence pendant le Zen est contrôlable ici, tout en
-            // restant la même préférence que l'onglet Sécurité (DndController unique).
-            Spacer(Modifier.height(12.dp))
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
+            if (zenUntil > 0L) {
+                Spacer(Modifier.height(8.dp))
+                TextButton(
+                    onClick = onCancel,
+                    modifier = Modifier.align(Alignment.End)
+                ) {
+                    Text(stringResource(R.string.action_stop_zen))
+                }
+            }
+        }
+    }
+}
+
+/**
+ * Deuxieme mode, distinct du Zen sortant : l'utilisateur decide de ne plus recevoir
+ * que ses contacts autorises. La duree est la meme periode Zen (une seule echeance,
+ * un seul proprietaire du filtre DND) ; seule l'intention utilisateur est differente.
+ */
+@Composable
+private fun IncomingSilenceCard(
+    zenUntil: Long,
+    onActivate: (Long) -> Unit,
+    onCancel: () -> Unit,
+    dndEnabled: Boolean,
+    onDndToggle: (Boolean) -> Unit,
+    screeningRoleHeld: Boolean,
+    contactsGranted: Boolean,
+    onRequestContacts: () -> Unit,
+    onEnableScreening: () -> Unit,
+    onPrioritySettings: () -> Unit
+) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)
+    ) {
+        Column(modifier = Modifier.padding(16.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(
+                    imageVector = Icons.Default.Block,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(32.dp)
+                )
+                Spacer(Modifier.width(16.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = stringResource(R.string.zen_dnd_title),
+                        text = stringResource(R.string.zen_incoming_title),
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.Bold
                     )
@@ -379,15 +424,30 @@ private fun ZenModeCard(
                         style = MaterialTheme.typography.bodySmall
                     )
                 }
-                Spacer(Modifier.width(8.dp))
                 Switch(checked = dndEnabled, onCheckedChange = onDndToggle)
             }
-            TextButton(onClick = onPrioritySettings) {
-                Text(stringResource(R.string.dnd_priority_link))
+
+            Spacer(Modifier.height(8.dp))
+            Text(
+                text = stringResource(R.string.zen_help),
+                style = MaterialTheme.typography.bodySmall
+            )
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                ScheduleViewModel.ZEN_PRESETS.forEach { (labelRes, durationMs) ->
+                    FilterChip(
+                        selected = false,
+                        onClick = { onActivate(durationMs) },
+                        label = { Text(stringResource(labelRes)) }
+                    )
+                }
             }
 
-            // Stratégie C : le rôle de filtrage est une action explicite de l'utilisateur.
-            // Sans lui, Telecom ne lie jamais ZenCallScreeningService.
+            Spacer(Modifier.height(8.dp))
             if (!screeningRoleHeld) {
                 Text(
                     text = stringResource(R.string.zen_screening_explain),
@@ -412,9 +472,11 @@ private fun ZenModeCard(
                     }
                 }
             }
+            TextButton(onClick = onPrioritySettings) {
+                Text(stringResource(R.string.dnd_priority_link))
+            }
 
             if (zenUntil > 0L) {
-                Spacer(Modifier.height(8.dp))
                 TextButton(
                     onClick = onCancel,
                     modifier = Modifier.align(Alignment.End)

@@ -248,4 +248,7 @@
     <string name="zen_screening_active">Filtrage des appels actif</string>
     <string name="zen_contacts_explain">Pour filtrer aussi les appels des contacts enregistrés, Instant Pause doit lire vos contacts. Les numéros d\'urgence sonnent toujours.</string>
     <string name="zen_contacts_allow">Autoriser l\'accès aux contacts</string>
+    <string name="zen_outgoing_title">Mode Zen - je n\'appelle pas</string>
+    <string name="zen_outgoing_subtitle">Pendant la durée choisie, vos appels sortants sont bloqués et l\'écran de pause s\'affiche.</string>
+    <string name="zen_incoming_title">Appels entrants - contacts autorisés seulement</string>
 </resources>

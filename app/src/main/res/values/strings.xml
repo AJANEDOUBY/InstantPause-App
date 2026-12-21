@@ -251,4 +251,7 @@
     <string name="zen_screening_active">Call screening enabled</string>
     <string name="zen_contacts_explain">To screen calls from saved contacts too, Instant Pause needs access to your contacts. Emergency numbers still ring.</string>
     <string name="zen_contacts_allow">Allow contacts access</string>
+    <string name="zen_outgoing_title">Zen mode - I do not call</string>
+    <string name="zen_outgoing_subtitle">During the chosen period, outgoing calls are blocked and the pause screen appears.</string>
+    <string name="zen_incoming_title">Incoming calls - allowed contacts only</string>
 </resources>

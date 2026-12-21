@@ -222,4 +222,7 @@
     <string name="zen_screening_active">कॉल स्क्रीनिंग चालू है</string>
     <string name="zen_contacts_explain">सहेजे गए संपर्कों की कॉल भी फ़िल्टर करने के लिए Instant Pause को आपके संपर्क देखने की अनुमति चाहिए। आपातकालीन नंबर बजते रहेंगे।</string>
     <string name="zen_contacts_allow">संपर्कों की अनुमति दें</string>
+    <string name="zen_outgoing_title">ज़ेन मोड - मैं कॉल नहीं करता</string>
+    <string name="zen_outgoing_subtitle">चुनी गई अवधि में आने वाली कॉल रोकी जाती हैं और पॉज़ स्क्रीन दिखती है।</string>
+    <string name="zen_incoming_title">आने वाली कॉल - केवल अनुमत संपर्क</string>
 </resources>
