@@ -220,4 +220,6 @@
     <string name="zen_screening_explain">若要在 Zen 期间只让 3 位信任联系人和紧急号码响铃，请将 Instant Pause 设为来电过滤应用。这会替换当前的过滤应用。</string>
     <string name="zen_screening_activate">启用来电过滤</string>
     <string name="zen_screening_active">来电过滤已启用</string>
+    <string name="zen_contacts_explain">要同时过滤已保存联系人的来电，Instant Pause 需要访问您的联系人。紧急号码仍会响铃。</string>
+    <string name="zen_contacts_allow">允许访问联系人</string>
 </resources>

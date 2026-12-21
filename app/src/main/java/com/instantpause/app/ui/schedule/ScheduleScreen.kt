@@ -1,6 +1,8 @@
 package com.instantpause.app.ui.schedule
 
+import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.provider.Settings
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
@@ -23,6 +25,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
+import androidx.core.content.ContextCompat
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -59,6 +62,19 @@ fun ScheduleScreen(
     val roleLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.StartActivityForResult()
     ) { roleHeld = CallScreeningRole.isHeld(context) }
+    // Sans READ_CONTACTS, Android ne transmet pas au service de filtrage les appels
+    // dont le numero est deja dans le carnet. Demande explicite, jamais au lancement.
+    var contactsGranted by remember {
+        mutableStateOf(
+            ContextCompat.checkSelfPermission(
+                context,
+                Manifest.permission.READ_CONTACTS
+            ) == PackageManager.PERMISSION_GRANTED
+        )
+    }
+    val contactsLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { granted -> contactsGranted = granted }
     var nowMs by remember { mutableLongStateOf(System.currentTimeMillis()) }
     var showAddDialog by remember { mutableStateOf(false) }
 
@@ -172,6 +188,10 @@ fun ScheduleScreen(
                     dndEnabled = dndEnabled,
                     onDndToggle = { securityViewModel.setDndEnabled(it) },
                     screeningRoleHeld = roleHeld,
+                    contactsGranted = contactsGranted,
+                    onRequestContacts = {
+                        contactsLauncher.launch(Manifest.permission.READ_CONTACTS)
+                    },
                     onEnableScreening = {
                         CallScreeningRole.requestIntent(context)?.let { roleLauncher.launch(it) }
                     },
@@ -290,6 +310,8 @@ private fun ZenModeCard(
     dndEnabled: Boolean,
     onDndToggle: (Boolean) -> Unit,
     screeningRoleHeld: Boolean,
+    contactsGranted: Boolean,
+    onRequestContacts: () -> Unit,
     onEnableScreening: () -> Unit,
     onPrioritySettings: () -> Unit
 ) {
@@ -380,6 +402,15 @@ private fun ZenModeCard(
                     style = MaterialTheme.typography.bodySmall,
                     fontWeight = FontWeight.Bold
                 )
+                if (!contactsGranted) {
+                    Text(
+                        text = stringResource(R.string.zen_contacts_explain),
+                        style = MaterialTheme.typography.bodySmall
+                    )
+                    TextButton(onClick = onRequestContacts) {
+                        Text(stringResource(R.string.zen_contacts_allow))
+                    }
+                }
             }
 
             if (zenUntil > 0L) {

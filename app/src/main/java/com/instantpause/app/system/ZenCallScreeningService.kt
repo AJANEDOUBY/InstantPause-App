@@ -4,7 +4,9 @@ import android.telecom.Call
 import android.telecom.CallScreeningService
 import android.telecom.PhoneAccount
 import android.util.Log
+import com.instantpause.app.domain.model.BlockStatus
 import com.instantpause.app.domain.phone.PhoneNumberAnalyzer
+import com.instantpause.app.domain.repository.BlockedLogRepository
 import com.instantpause.app.domain.usecase.AllowReason
 import com.instantpause.app.domain.usecase.CallDecision
 import com.instantpause.app.domain.usecase.IncomingCallPolicy
@@ -50,6 +52,7 @@ class ZenCallScreeningService : CallScreeningService() {
 
     @Inject lateinit var shouldBlock: ShouldBlockCallUseCase
     @Inject lateinit var normalizer: PhoneNumberAnalyzer
+    @Inject lateinit var logs: BlockedLogRepository
 
     private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val pendingResponses = ConcurrentHashMap.newKeySet<AtomicBoolean>()
@@ -120,9 +123,15 @@ class ZenCallScreeningService : CallScreeningService() {
         }.onFailure { Log.e(TAG, "Réponse d'autorisation impossible", it) }
     }
 
-    private fun reject(details: Call.Details, responded: AtomicBoolean) {
+    private suspend fun reject(details: Call.Details, responded: AtomicBoolean) {
         if (!responded.compareAndSet(false, true)) return
         pendingResponses -= responded
+
+        // Journaliser AVANT la réponse : Telecom peut délier le service juste après.
+        val number = details.handle?.schemeSpecificPart.orEmpty()
+        runCatching { logs.log(number, BlockStatus.BLOCKED) }
+            .onFailure { Log.w(TAG, "Échec journalisation blocage entrant", it) }
+
         runCatching {
             respondToCall(
                 details,

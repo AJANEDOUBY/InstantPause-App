@@ -12,6 +12,10 @@
         dans les réglages système : l'app ne le demande jamais d'elle-même.
     -->
     <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
+    <!-- 1.9.0 Beta : sans READ_CONTACTS, Android ne soumet pas au filtrage les appels
+         provenant de numeros enregistres dans le carnet. Permission demande a
+         l'utilisateur depuis la carte Zen, jamais au lancement. -->
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
     <!--
         Écran de pause en plein écran quand un appel est bloqué. Sur Android 14+, cette
         permission n'est accordée d'office qu'aux apps dont le cœur de métier est l'alarme

@@ -246,4 +246,6 @@
     <string name="zen_screening_explain">Pour que seuls vos 3 contacts de confiance et les numéros d\'urgence sonnent pendant le Zen, désignez Instant Pause comme application de filtrage d\'appels. Cela remplace l\'application de filtrage actuelle.</string>
     <string name="zen_screening_activate">Activer le filtrage des appels</string>
     <string name="zen_screening_active">Filtrage des appels actif</string>
+    <string name="zen_contacts_explain">Pour filtrer aussi les appels des contacts enregistrés, Instant Pause doit lire vos contacts. Les numéros d\'urgence sonnent toujours.</string>
+    <string name="zen_contacts_allow">Autoriser l\'accès aux contacts</string>
 </resources>

@@ -220,4 +220,6 @@
     <string name="zen_screening_explain">Zen के दौरान केवल आपके 3 विश्वास संपर्क और आपातकालीन नंबर बजें, इसके लिए Instant Pause को कॉल स्क्रीनिंग ऐप बनाएँ। यह मौजूदा स्क्रीनिंग ऐप की जगह लेगा।</string>
     <string name="zen_screening_activate">कॉल स्क्रीनिंग चालू करें</string>
     <string name="zen_screening_active">कॉल स्क्रीनिंग चालू है</string>
+    <string name="zen_contacts_explain">सहेजे गए संपर्कों की कॉल भी फ़िल्टर करने के लिए Instant Pause को आपके संपर्क देखने की अनुमति चाहिए। आपातकालीन नंबर बजते रहेंगे।</string>
+    <string name="zen_contacts_allow">संपर्कों की अनुमति दें</string>
 </resources>

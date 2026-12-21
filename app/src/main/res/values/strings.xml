@@ -249,4 +249,6 @@
     <string name="zen_screening_explain">For only your 3 trusted contacts and emergency numbers to ring during Zen, set Instant Pause as your call screening app. This replaces your current call screening app.</string>
     <string name="zen_screening_activate">Enable call screening</string>
     <string name="zen_screening_active">Call screening enabled</string>
+    <string name="zen_contacts_explain">To screen calls from saved contacts too, Instant Pause needs access to your contacts. Emergency numbers still ring.</string>
+    <string name="zen_contacts_allow">Allow contacts access</string>
 </resources>
