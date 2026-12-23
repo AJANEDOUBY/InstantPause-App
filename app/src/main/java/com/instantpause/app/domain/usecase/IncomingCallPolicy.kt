@@ -1,6 +1,7 @@
 package com.instantpause.app.domain.usecase
 
 import com.instantpause.app.domain.protection.ProtectionReason
+import com.instantpause.app.domain.protection.ZenScope
 
 /**
  * Traduit la décision de [ShouldBlockCallUseCase] en décision de filtrage d'appel
@@ -16,6 +17,14 @@ import com.instantpause.app.domain.protection.ProtectionReason
  * Toute autre décision, erreur ou timeout est laissée passer (fail-open).
  */
 object IncomingCallPolicy {
-    fun shouldReject(decision: CallDecision): Boolean =
-        decision is CallDecision.Block && decision.reason == ProtectionReason.EMERGENCY_MODE
+    /**
+     * @param scope portée du Zen ; `BOTH` par défaut pour les appels historiques.
+     */
+    fun shouldReject(
+        decision: CallDecision,
+        scope: ZenScope = ZenScope.BOTH
+    ): Boolean =
+        decision is CallDecision.Block &&
+            decision.reason == ProtectionReason.EMERGENCY_MODE &&
+            scope.includesIncoming()
 }

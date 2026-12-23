@@ -1,6 +1,7 @@
 package com.instantpause.app.domain.usecase
 
 import com.instantpause.app.domain.protection.ProtectionReason
+import com.instantpause.app.domain.protection.ZenScope
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -16,6 +17,26 @@ class IncomingCallPolicyTest {
         assertTrue(
             IncomingCallPolicy.shouldReject(
                 CallDecision.Block(ProtectionReason.EMERGENCY_MODE, "+212600000000")
+            )
+        )
+    }
+
+    @Test
+    fun `un Zen sortant ne rejette jamais un appel entrant`() {
+        assertFalse(
+            IncomingCallPolicy.shouldReject(
+                CallDecision.Block(ProtectionReason.EMERGENCY_MODE, "+212600000000"),
+                ZenScope.OUTGOING
+            )
+        )
+    }
+
+    @Test
+    fun `un Zen entrant rejette bien`() {
+        assertTrue(
+            IncomingCallPolicy.shouldReject(
+                CallDecision.Block(ProtectionReason.EMERGENCY_MODE, "+212600000000"),
+                ZenScope.INCOMING
             )
         )
     }

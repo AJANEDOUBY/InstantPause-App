@@ -6,6 +6,7 @@ import android.telecom.PhoneAccount
 import android.util.Log
 import com.instantpause.app.domain.model.BlockStatus
 import com.instantpause.app.domain.phone.PhoneNumberAnalyzer
+import com.instantpause.app.domain.protection.ProtectionWindow
 import com.instantpause.app.domain.repository.BlockedLogRepository
 import com.instantpause.app.domain.usecase.AllowReason
 import com.instantpause.app.domain.usecase.CallDecision
@@ -53,6 +54,7 @@ class ZenCallScreeningService : CallScreeningService() {
     @Inject lateinit var shouldBlock: ShouldBlockCallUseCase
     @Inject lateinit var normalizer: PhoneNumberAnalyzer
     @Inject lateinit var logs: BlockedLogRepository
+    @Inject lateinit var protection: ProtectionWindow
 
     private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val pendingResponses = ConcurrentHashMap.newKeySet<AtomicBoolean>()
@@ -100,7 +102,7 @@ class ZenCallScreeningService : CallScreeningService() {
                         shouldBlock(rawNumber, regions)
                     } ?: CallDecision.Allow(AllowReason.FAIL_OPEN, null)
 
-                    if (IncomingCallPolicy.shouldReject(decision)) {
+                    if (IncomingCallPolicy.shouldReject(decision, protection.zenScope())) {
                         reject(details, responded)
                     } else {
                         allow(details, responded)
