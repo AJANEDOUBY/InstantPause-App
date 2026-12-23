@@ -13,6 +13,7 @@ import androidx.datastore.preferences.preferencesDataStore
 import com.instantpause.app.domain.dnd.DndPreferences
 import com.instantpause.app.domain.dnd.DndState
 import com.instantpause.app.domain.pause.PauseMessagePolicy
+import com.instantpause.app.domain.protection.ZenScope
 import com.instantpause.app.domain.security.LockoutState
 import com.instantpause.app.domain.security.PassphraseStore
 import com.instantpause.app.domain.security.StoredPassphrase
@@ -58,6 +59,19 @@ class ProtectionPrefs @Inject constructor(
         dataStore.edit {
             it.remove(EMERGENCY_UNTIL)
             it.remove(ZEN_EXIT_AFTER)
+            it.remove(ZEN_SCOPE)
+        }
+    }
+
+    /**
+     * Démarre un Zen en une seule écriture : échéance, délai de sortie et portée.
+     * Évite qu'une mort de process laisse une échéance sans portée (ou l'inverse).
+     */
+    suspend fun setZenActivation(end: Long, exitAfter: Long, scope: ZenScope) {
+        dataStore.edit {
+            it[EMERGENCY_UNTIL] = end
+            it[ZEN_EXIT_AFTER] = exitAfter
+            it[ZEN_SCOPE] = scope.stored()
         }
     }
 
@@ -70,6 +84,15 @@ class ProtectionPrefs @Inject constructor(
 
     suspend fun getZenExitAfter(): Long = data.first()[ZEN_EXIT_AFTER] ?: 0L
     suspend fun setZenExitAfter(v: Long) { dataStore.edit { it[ZEN_EXIT_AFTER] = v } }
+
+    // === Portée du Zen (1.9.0 Beta) ===
+    //
+    // `zen_scope` absent = BOTH : les Zen démarrés avant cette version gardent
+    // leur comportement historique après une mise à jour.
+    val zenScope: Flow<ZenScope> =
+        data.map { ZenScope.fromStored(it[ZEN_SCOPE]) }.distinctUntilChanged()
+
+    suspend fun getZenScope(): ZenScope = ZenScope.fromStored(data.first()[ZEN_SCOPE])
 
     // === Message personnalisé de l'écran de pause ===
     //
@@ -221,6 +244,7 @@ class ProtectionPrefs @Inject constructor(
     private companion object {
         val EMERGENCY_UNTIL = longPreferencesKey("emergency_until_wall_ms")
         val ZEN_EXIT_AFTER = longPreferencesKey("zen_exit_after_wall_ms")
+        val ZEN_SCOPE = stringPreferencesKey("zen_scope")
         val PAUSE_MESSAGE = stringPreferencesKey("pause_message")
         val ROLE_REVOKED = booleanPreferencesKey("role_revoked")
         val HELP_BANNER_DISMISSED = booleanPreferencesKey("help_banner_dismissed")

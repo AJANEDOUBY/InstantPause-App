@@ -4,6 +4,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.emptyPreferences
 import com.instantpause.app.domain.pause.PauseMessagePolicy
+import com.instantpause.app.domain.protection.ZenScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
@@ -70,6 +71,33 @@ class ProtectionPrefsTest {
 
         assertEquals(0L, p.getEmergencyUntil())
         assertEquals(0L, p.getZenExitAfter())
+    }
+
+    @Test
+    fun `la portee par defaut est les deux`() = runTest {
+        assertEquals(ZenScope.BOTH, prefs().getZenScope())
+    }
+
+    @Test
+    fun `l'activation atomique ecrit les trois valeurs`() = runTest {
+        val p = prefs()
+
+        p.setZenActivation(1_800_000_000_000L, 1_700_000_000_000L, ZenScope.INCOMING)
+
+        assertEquals(1_800_000_000_000L, p.getEmergencyUntil())
+        assertEquals(1_700_000_000_000L, p.getZenExitAfter())
+        assertEquals(ZenScope.INCOMING, p.getZenScope())
+        assertEquals(ZenScope.INCOMING, p.zenScope.first())
+    }
+
+    @Test
+    fun `effacer l'urgence efface aussi la portee`() = runTest {
+        val p = prefs()
+        p.setZenActivation(1_800_000_000_000L, 1_700_000_000_000L, ZenScope.OUTGOING)
+
+        p.clearEmergency()
+
+        assertEquals(ZenScope.BOTH, p.getZenScope())
     }
 }
 
