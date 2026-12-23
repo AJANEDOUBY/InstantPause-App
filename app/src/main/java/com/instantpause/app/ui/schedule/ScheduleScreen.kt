@@ -35,6 +35,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.instantpause.app.R
 import com.instantpause.app.domain.model.Schedule
+import com.instantpause.app.domain.protection.ZenExitPolicy
 import com.instantpause.app.system.CallScreeningRole
 import com.instantpause.app.ui.security.SecurityViewModel
 import com.instantpause.app.ui.security.UnlockDialog
@@ -54,6 +55,7 @@ fun ScheduleScreen(
 ) {
     val schedules by viewModel.schedules.collectAsStateWithLifecycle()
     val emergencyUntil by viewModel.emergencyUntil.collectAsStateWithLifecycle()
+    val zenExitAfter by viewModel.zenExitAfter.collectAsStateWithLifecycle()
     // Même préférence que l'interrupteur de l'onglet Sécurité : un seul propriétaire
     // du filtre « Ne pas déranger », mais contrôlable aussi depuis la carte Zen.
     val dndEnabled by securityViewModel.dndEnabled.collectAsStateWithLifecycle()
@@ -77,6 +79,8 @@ fun ScheduleScreen(
     ) { granted -> contactsGranted = granted }
     var nowMs by remember { mutableLongStateOf(System.currentTimeMillis()) }
     var showAddDialog by remember { mutableStateOf(false) }
+    // Durée choisie, en attente du dialogue de délai de sortie (null = fermé).
+    var pendingZenDuration by remember { mutableStateOf<Long?>(null) }
 
     // Le mode Zen expire tout seul : on rafraîchit l'état sans attendre une action.
     LaunchedEffect(Unit) {
@@ -115,6 +119,8 @@ fun ScheduleScreen(
     // echeance, un seul proprietaire du filtre « Ne pas deranger ».
     val activateZen: (Long) -> Unit = { durationMs ->
         val now = System.currentTimeMillis()
+        // Le dialogue s'ouvre sur les deux cartes ; le délai choisi est partagé.
+        val openDialog = { pendingZenDuration = durationMs }
         if (ScheduleViewModel.shortensCurrentZen(now, emergencyUntil, durationMs)) {
             guard(
                 resources.getString(
@@ -122,9 +128,9 @@ fun ScheduleScreen(
                     formatClock(now + durationMs),
                     formatClock(emergencyUntil)
                 )
-            ) { viewModel.activateZenMode(durationMs) }
+            ) { openDialog() }
         } else {
-            viewModel.activateZenMode(durationMs)
+            openDialog()
         }
     }
     val cancelZen: () -> Unit = {
@@ -135,6 +141,12 @@ fun ScheduleScreen(
 
     // Vérifie si au moins une plage est active MAINTENANT, ou si le Zen court encore
     val zenActive = emergencyUntil > nowMs
+    val exitLocked = ZenExitPolicy.isExitLocked(nowMs, zenExitAfter)
+    val exitAtLabel = if (exitLocked) {
+        stringResource(R.string.zen_exit_locked, formatClock(zenExitAfter))
+    } else {
+        ""
+    }
     val isCurrentlyProtected = zenActive || schedules.any {
         it.isActive && it.isActiveAt(ZonedDateTime.now())
     }
@@ -190,7 +202,9 @@ fun ScheduleScreen(
                 ZenModeCard(
                     zenUntil = if (zenActive) emergencyUntil else 0L,
                     onActivate = activateZen,
-                    onCancel = cancelZen
+                    onCancel = cancelZen,
+                    exitLocked = exitLocked,
+                    exitAtLabel = exitAtLabel
                 )
             }
 
@@ -198,6 +212,8 @@ fun ScheduleScreen(
             item {
                 IncomingSilenceCard(
                     onActivate = activateZen,
+                    exitLocked = exitLocked,
+                    exitAtLabel = exitAtLabel,
                     dndEnabled = dndEnabled,
                     onDndToggle = { enabled ->
                         // Un seul geste pour éteindre cette carte : le Zen partagé ET
@@ -280,6 +296,17 @@ fun ScheduleScreen(
         )
     }
 
+    pendingZenDuration?.let { durationMs ->
+        ZenExitDelayDialog(
+            durationMs = durationMs,
+            onDismiss = { pendingZenDuration = null },
+            onConfirm = { delayMs ->
+                viewModel.activateZenMode(durationMs, delayMs)
+                pendingZenDuration = null
+            }
+        )
+    }
+
     gatedAction?.let { action ->
         UnlockDialog(
             vm = securityViewModel,
@@ -288,6 +315,58 @@ fun ScheduleScreen(
             onSuccess = { action() }
         )
     }
+}
+
+/**
+ * Choix du délai de sortie au moment où l'utilisateur appuie sur une durée.
+ * 30 min est présélectionné ; « Tout de suite » reste le désengagement explicite.
+ */
+@Composable
+private fun ZenExitDelayDialog(
+    durationMs: Long,
+    onDismiss: () -> Unit,
+    onConfirm: (Long) -> Unit
+) {
+    var selected by remember { mutableStateOf(ZenExitPolicy.DEFAULT_DELAY_MS) }
+    val options = listOf(
+        0L to stringResource(R.string.zen_exit_immediate),
+        ZenExitPolicy.DEFAULT_DELAY_MS to stringResource(R.string.zen_exit_30m),
+        2 * 60 * 60 * 1000L to stringResource(R.string.zen_exit_2h),
+        ZenExitPolicy.END_OF_ZEN to stringResource(R.string.zen_exit_at_end)
+    )
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.zen_exit_title)) },
+        text = {
+            Column {
+                options.forEach { (delayMs, label) ->
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        RadioButton(
+                            selected = selected == delayMs,
+                            onClick = { selected = delayMs }
+                        )
+                        Text(label)
+                    }
+                }
+                Spacer(Modifier.height(8.dp))
+                Text(
+                    text = stringResource(R.string.zen_exit_hint),
+                    style = MaterialTheme.typography.bodySmall
+                )
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = { onConfirm(selected) }) {
+                Text(stringResource(R.string.zen_exit_confirm))
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text(stringResource(R.string.action_cancel))
+            }
+        }
+    )
 }
 
 @Composable
@@ -329,7 +408,9 @@ private fun StatusBanner(
 private fun ZenModeCard(
     zenUntil: Long,
     onActivate: (Long) -> Unit,
-    onCancel: () -> Unit
+    onCancel: () -> Unit,
+    exitLocked: Boolean,
+    exitAtLabel: String
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
@@ -377,10 +458,15 @@ private fun ZenModeCard(
                 }
             }
 
-            if (zenUntil > 0L) {
+            if (exitLocked) {
                 Spacer(Modifier.height(8.dp))
+                Text(text = exitAtLabel, style = MaterialTheme.typography.bodySmall)
+            }
+
+            if (zenUntil > 0L) {
                 TextButton(
                     onClick = onCancel,
+                    enabled = !exitLocked,
                     modifier = Modifier.align(Alignment.End)
                 ) {
                     Text(stringResource(R.string.action_stop_zen))
@@ -398,6 +484,8 @@ private fun ZenModeCard(
 @Composable
 private fun IncomingSilenceCard(
     onActivate: (Long) -> Unit,
+    exitLocked: Boolean,
+    exitAtLabel: String,
     dndEnabled: Boolean,
     onDndToggle: (Boolean) -> Unit,
     screeningRoleHeld: Boolean,
@@ -430,7 +518,16 @@ private fun IncomingSilenceCard(
                         style = MaterialTheme.typography.bodySmall
                     )
                 }
-                Switch(checked = dndEnabled, onCheckedChange = onDndToggle)
+                Switch(
+                    checked = dndEnabled,
+                    onCheckedChange = onDndToggle,
+                    enabled = !exitLocked
+                )
+            }
+
+            if (exitLocked) {
+                Spacer(Modifier.height(8.dp))
+                Text(text = exitAtLabel, style = MaterialTheme.typography.bodySmall)
             }
 
             Spacer(Modifier.height(8.dp))
