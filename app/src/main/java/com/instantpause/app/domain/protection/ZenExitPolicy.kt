@@ -26,6 +26,10 @@ object ZenExitPolicy {
 
     fun isExitLocked(nowMs: Long, exitAfterMs: Long): Boolean = exitAfterMs > nowMs
 
+    /** Un raccourcissement du Zen ne doit pas être proposé pendant le délai. */
+    fun canProposeShortening(nowMs: Long, exitAfterMs: Long): Boolean =
+        !isExitLocked(nowMs, exitAfterMs)
+
     /**
      * @return l'instant mural où la sortie redevient possible, ou 0 si aucun délai.
      */

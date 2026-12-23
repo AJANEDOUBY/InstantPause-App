@@ -53,6 +53,14 @@ class ProtectionPrefsTest {
     }
 
     @Test
+    fun `une nouvelle instance relit l'echeance de sortie apres redemarrage`() = runTest {
+        val store = FakeDataStore(emptyPreferences())
+        ProtectionPrefs(store).setZenExitAfter(1_700_000_000_000L)
+
+        assertEquals(1_700_000_000_000L, ProtectionPrefs(store).getZenExitAfter())
+    }
+
+    @Test
     fun `effacer l'urgence efface aussi l'echeance de sortie`() = runTest {
         val p = prefs()
         p.setEmergencyUntil(1_800_000_000_000L)

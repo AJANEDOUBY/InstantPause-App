@@ -161,10 +161,58 @@ class ScheduleViewModelTest {
         viewModel.activateZenMode(4 * 60 * 60 * 1000L)
         val until = prefs.getEmergencyUntil()
         prefs.setZenExitAfter(System.currentTimeMillis() + 60_000L)
+        val exitAfter = prefs.getZenExitAfter()
 
         viewModel.activateZenMode(12 * 60 * 60 * 1000L)
 
         assertTrue("prolongation refusee", prefs.getEmergencyUntil() > until)
+        assertTrue("delai raccourci", prefs.getZenExitAfter() >= exitAfter)
+        assertTrue("delai au-dela du Zen", prefs.getZenExitAfter() <= prefs.getEmergencyUntil())
+    }
+
+    @Test
+    fun `un engagement jusqu'a l'echeance suit la prolongation`() = runTest {
+        val repository = RecordingScheduleRepository()
+        val viewModel = ScheduleViewModel(repository, prefs, dndController(repository), NoopAlarms)
+        viewModel.activateZenMode(8 * 60 * 60 * 1000L, ZenExitPolicy.END_OF_ZEN)
+        val until = prefs.getEmergencyUntil()
+        assertEquals(until, prefs.getZenExitAfter())
+
+        viewModel.activateZenMode(12 * 60 * 60 * 1000L, ZenExitPolicy.END_OF_ZEN)
+
+        assertTrue("prolongation refusee", prefs.getEmergencyUntil() > until)
+        assertEquals(prefs.getEmergencyUntil(), prefs.getZenExitAfter())
+    }
+
+    @Test
+    fun `le verrou est maintenu apres une relecture du DataStore`() = runTest {
+        val repository = RecordingScheduleRepository()
+        val first = ScheduleViewModel(repository, prefs, dndController(repository), NoopAlarms)
+        first.activateZenMode()
+        val until = prefs.getEmergencyUntil()
+
+        val restartedPrefs = ProtectionPrefs(dataStore)
+        val restarted = ScheduleViewModel(
+            repository, restartedPrefs, dndController(repository, restartedPrefs), NoopAlarms
+        )
+        restarted.cancelZenMode()
+
+        assertEquals("Zen annule apres redemarrage", until, prefs.getEmergencyUntil())
+    }
+
+    @Test
+    fun `prolonger un Zen verrouille ne raccourcit pas le delai`() = runTest {
+        val repository = RecordingScheduleRepository()
+        val viewModel = ScheduleViewModel(repository, prefs, dndController(repository), NoopAlarms)
+        viewModel.activateZenMode(8 * 60 * 60 * 1000L, 2 * 60 * 60 * 1000L)
+        val until = prefs.getEmergencyUntil()
+        val exitAfter = prefs.getZenExitAfter()
+
+        viewModel.activateZenMode(12 * 60 * 60 * 1000L, ZenExitPolicy.DEFAULT_DELAY_MS)
+
+        assertTrue("prolongation refusee", prefs.getEmergencyUntil() > until)
+        assertTrue("delai raccourci", prefs.getZenExitAfter() >= exitAfter)
+        assertTrue("delai au-dela du Zen", prefs.getZenExitAfter() <= prefs.getEmergencyUntil())
     }
 
     @Test
@@ -238,10 +286,13 @@ class ScheduleViewModelTest {
      * `sync()` ne touche à rien. Les tests du filtre lui-même vivent dans
      * `DndControllerTest`.
      */
-    private fun dndController(repository: ScheduleRepository): DndController =
+    private fun dndController(
+        repository: ScheduleRepository,
+        p: ProtectionPrefs = prefs
+    ): DndController =
         DndController(
-            protection = ProtectionState(repository, prefs),
-            prefs = prefs,
+            protection = ProtectionState(repository, p),
+            prefs = p,
             gateway = DeniedDndGateway,
             clock = Clock.systemUTC()
         )

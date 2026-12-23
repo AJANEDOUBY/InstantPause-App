@@ -46,6 +46,15 @@ class ZenExitPolicyTest {
     }
 
     @Test
+    fun `un raccourcissement n'est pas propose pendant le delai`() {
+        val now = 1_000_000L
+
+        assertFalse(ZenExitPolicy.canProposeShortening(now, now + 60_000L))
+        assertTrue(ZenExitPolicy.canProposeShortening(now, now - 1_000L))
+        assertTrue(ZenExitPolicy.canProposeShortening(now, 0L))
+    }
+
+    @Test
     fun `un delai nul ne cree aucun verrou`() {
         val now = 1_000_000L
         val after = ZenExitPolicy.scheduleExitAfter(now, now + 4 * 60 * 60 * 1000L, 0L)

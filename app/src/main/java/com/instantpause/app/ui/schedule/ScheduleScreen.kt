@@ -115,30 +115,6 @@ fun ScheduleScreen(
         }
     }
 
-    // Les deux cartes (sortant / entrant) partagent la même periode Zen : une seule
-    // echeance, un seul proprietaire du filtre « Ne pas deranger ».
-    val activateZen: (Long) -> Unit = { durationMs ->
-        val now = System.currentTimeMillis()
-        // Le dialogue s'ouvre sur les deux cartes ; le délai choisi est partagé.
-        val openDialog = { pendingZenDuration = durationMs }
-        if (ScheduleViewModel.shortensCurrentZen(now, emergencyUntil, durationMs)) {
-            guard(
-                resources.getString(
-                    R.string.zen_shorten_reason,
-                    formatClock(now + durationMs),
-                    formatClock(emergencyUntil)
-                )
-            ) { openDialog() }
-        } else {
-            openDialog()
-        }
-    }
-    val cancelZen: () -> Unit = {
-        guard(resources.getString(R.string.zen_cancel_reason)) {
-            viewModel.cancelZenMode()
-        }
-    }
-
     // Vérifie si au moins une plage est active MAINTENANT, ou si le Zen court encore
     val zenActive = emergencyUntil > nowMs
     val exitLocked = ZenExitPolicy.isExitLocked(nowMs, zenExitAfter)
@@ -147,6 +123,36 @@ fun ScheduleScreen(
     } else {
         ""
     }
+
+    // Les deux cartes (sortant / entrant) partagent la même periode Zen : une seule
+    // echeance, un seul proprietaire du filtre « Ne pas deranger ».
+    val activateZen: (Long) -> Unit = { durationMs ->
+        val now = System.currentTimeMillis()
+        val shortens = ScheduleViewModel.shortensCurrentZen(now, emergencyUntil, durationMs)
+        // Pendant le délai, un raccourcissement est refusé avant même la demande de
+        // code : inutile de faire saisir le code puis ouvrir un dialogue pour rien.
+        if (!shortens || ZenExitPolicy.canProposeShortening(now, zenExitAfter)) {
+            // Le dialogue s'ouvre sur les deux cartes ; le délai choisi est partagé.
+            val openDialog = { pendingZenDuration = durationMs }
+            if (shortens) {
+                guard(
+                    resources.getString(
+                        R.string.zen_shorten_reason,
+                        formatClock(now + durationMs),
+                        formatClock(emergencyUntil)
+                    )
+                ) { openDialog() }
+            } else {
+                openDialog()
+            }
+        }
+    }
+    val cancelZen: () -> Unit = {
+        guard(resources.getString(R.string.zen_cancel_reason)) {
+            viewModel.cancelZenMode()
+        }
+    }
+
     val isCurrentlyProtected = zenActive || schedules.any {
         it.isActive && it.isActiveAt(ZonedDateTime.now())
     }

@@ -83,13 +83,19 @@ class ScheduleViewModel @Inject constructor(
         val end = now + durationMs.coerceIn(MIN_ZEN_MS, MAX_ZEN_MS)
         viewModelScope.launch {
             // Pendant le délai, même le code ne permet pas de raccourcir le Zen.
-            // Prolonger reste libre : cela renforce la protection.
+            // Prolonger reste libre : cela renforce la protection. Le délai est alors
+            // monotone (jamais raccourci), sinon une simple prolongation permettrait de
+            // rétrograder un engagement fort vers 30 min.
             val currentUntil = prefs.getEmergencyUntil()
-            val locked = ZenExitPolicy.isExitLocked(now, prefs.getZenExitAfter())
+            val currentExitAfter = prefs.getZenExitAfter()
+            val locked = ZenExitPolicy.isExitLocked(now, currentExitAfter)
             if (locked && end < currentUntil) return@launch
 
+            val recomputed = ZenExitPolicy.scheduleExitAfter(now, end, exitDelayMs)
+            val nextExitAfter = if (locked) maxOf(currentExitAfter, recomputed) else recomputed
+
             prefs.setEmergencyUntil(end)
-            prefs.setZenExitAfter(ZenExitPolicy.scheduleExitAfter(now, end, exitDelayMs))
+            prefs.setZenExitAfter(nextExitAfter)
             syncDnd()
             rescheduleAlarms()
         }
