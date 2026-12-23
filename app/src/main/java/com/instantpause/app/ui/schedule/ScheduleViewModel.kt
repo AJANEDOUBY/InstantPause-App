@@ -7,6 +7,7 @@ import com.instantpause.app.data.datastore.ProtectionPrefs
 import com.instantpause.app.domain.dnd.DndController
 import com.instantpause.app.domain.model.Schedule
 import com.instantpause.app.domain.protection.ProtectionAlarms
+import com.instantpause.app.domain.protection.ZenExitPolicy
 import com.instantpause.app.domain.repository.ScheduleRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
@@ -42,6 +43,14 @@ class ScheduleViewModel @Inject constructor(
             initialValue = 0L
         )
 
+    /** Instant mural où la sortie du Zen redevient possible (0 = immédiate). */
+    val zenExitAfter: StateFlow<Long> = prefs.zenExitAfter
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5_000),
+            initialValue = 0L
+        )
+
     fun addSchedule(start: LocalTime, end: LocalTime, daysMask: Int) {
         if (start == end || daysMask == 0) return
         viewModelScope.launch {
@@ -66,10 +75,21 @@ class ScheduleViewModel @Inject constructor(
      * débarrasser. On utilise désormais l'échéance ponctuelle `emergencyUntil`, qui
      * expire d'elle-même sans laisser de trace dans la liste des plages.
      */
-    fun activateZenMode(durationMs: Long = ZEN_DURATION_MS) {
-        val end = System.currentTimeMillis() + durationMs.coerceIn(MIN_ZEN_MS, MAX_ZEN_MS)
+    fun activateZenMode(
+        durationMs: Long = ZEN_DURATION_MS,
+        exitDelayMs: Long = ZenExitPolicy.DEFAULT_DELAY_MS
+    ) {
+        val now = System.currentTimeMillis()
+        val end = now + durationMs.coerceIn(MIN_ZEN_MS, MAX_ZEN_MS)
         viewModelScope.launch {
+            // Pendant le délai, même le code ne permet pas de raccourcir le Zen.
+            // Prolonger reste libre : cela renforce la protection.
+            val currentUntil = prefs.getEmergencyUntil()
+            val locked = ZenExitPolicy.isExitLocked(now, prefs.getZenExitAfter())
+            if (locked && end < currentUntil) return@launch
+
             prefs.setEmergencyUntil(end)
+            prefs.setZenExitAfter(ZenExitPolicy.scheduleExitAfter(now, end, exitDelayMs))
             syncDnd()
             rescheduleAlarms()
         }
@@ -78,6 +98,9 @@ class ScheduleViewModel @Inject constructor(
     /** Coupe le mode Zen avant son échéance (action qui affaiblit la protection). */
     fun cancelZenMode() {
         viewModelScope.launch {
+            if (ZenExitPolicy.isExitLocked(System.currentTimeMillis(), prefs.getZenExitAfter())) {
+                return@launch
+            }
             prefs.clearEmergency()
             syncDnd()
             rescheduleAlarms()
@@ -94,6 +117,9 @@ class ScheduleViewModel @Inject constructor(
      */
     fun stopIncomingSilence() {
         viewModelScope.launch {
+            if (ZenExitPolicy.isExitLocked(System.currentTimeMillis(), prefs.getZenExitAfter())) {
+                return@launch
+            }
             prefs.clearEmergency()
             dnd.setEnabled(false)
             syncDnd()

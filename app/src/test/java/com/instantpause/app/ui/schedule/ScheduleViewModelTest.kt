@@ -11,6 +11,7 @@ import com.instantpause.app.domain.dnd.DndState
 import com.instantpause.app.domain.model.Schedule
 import com.instantpause.app.domain.protection.ProtectionAlarms
 import com.instantpause.app.domain.protection.ProtectionState
+import com.instantpause.app.domain.protection.ZenExitPolicy
 import com.instantpause.app.domain.repository.ScheduleRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -88,7 +89,7 @@ class ScheduleViewModelTest {
     @Test
     fun `annuler le mode Zen remet l'echeance a zero`() = runTest {
         val viewModel = ScheduleViewModel(RecordingScheduleRepository(), prefs, dndController(RecordingScheduleRepository()), NoopAlarms)
-        viewModel.activateZenMode()
+        viewModel.activateZenMode(exitDelayMs = 0L)
         assertTrue(prefs.getEmergencyUntil() > 0L)
 
         viewModel.cancelZenMode()
@@ -101,7 +102,7 @@ class ScheduleViewModelTest {
         val repository = RecordingScheduleRepository()
         val viewModel = ScheduleViewModel(repository, prefs, dndController(repository), NoopAlarms)
         prefs.writeDnd(DndState(enabled = true))
-        viewModel.activateZenMode()
+        viewModel.activateZenMode(exitDelayMs = 0L)
         assertTrue("Zen absent au depart", prefs.getEmergencyUntil() > 0L)
         assertTrue("option DND absente au depart", prefs.readDnd().enabled)
 
@@ -109,6 +110,86 @@ class ScheduleViewModelTest {
 
         assertEquals("Zen encore actif", 0L, prefs.getEmergencyUntil())
         assertFalse("option DND encore active", prefs.readDnd().enabled)
+    }
+
+    @Test
+    fun `le delai par defaut est applique au demarrage du Zen`() = runTest {
+        val repository = RecordingScheduleRepository()
+        val viewModel = ScheduleViewModel(repository, prefs, dndController(repository), NoopAlarms)
+        val before = System.currentTimeMillis()
+
+        viewModel.activateZenMode(4 * 60 * 60 * 1000L)
+
+        val exitAfter = prefs.getZenExitAfter()
+        assertTrue("delai absent", exitAfter >= before + ZenExitPolicy.DEFAULT_DELAY_MS)
+        assertTrue("delai aberrant", exitAfter <= System.currentTimeMillis() + ZenExitPolicy.DEFAULT_DELAY_MS)
+        assertTrue(ZenExitPolicy.isExitLocked(System.currentTimeMillis(), exitAfter))
+    }
+
+    @Test
+    fun `annuler le Zen pendant le delai est refuse`() = runTest {
+        val repository = RecordingScheduleRepository()
+        val viewModel = ScheduleViewModel(repository, prefs, dndController(repository), NoopAlarms)
+        viewModel.activateZenMode()
+        val until = prefs.getEmergencyUntil()
+        prefs.setZenExitAfter(System.currentTimeMillis() + 60_000L)
+
+        viewModel.cancelZenMode()
+
+        assertEquals("Zen annule malgre le verrou", until, prefs.getEmergencyUntil())
+    }
+
+    @Test
+    fun `eteindre la carte entrante pendant le delai est refuse`() = runTest {
+        val repository = RecordingScheduleRepository()
+        val viewModel = ScheduleViewModel(repository, prefs, dndController(repository), NoopAlarms)
+        prefs.writeDnd(DndState(enabled = true))
+        viewModel.activateZenMode()
+        val until = prefs.getEmergencyUntil()
+        prefs.setZenExitAfter(System.currentTimeMillis() + 60_000L)
+
+        viewModel.stopIncomingSilence()
+
+        assertEquals("Zen annule malgre le verrou", until, prefs.getEmergencyUntil())
+        assertTrue("option DND coupee malgre le verrou", prefs.readDnd().enabled)
+    }
+
+    @Test
+    fun `prolonger un Zen verrouille est autorise`() = runTest {
+        val repository = RecordingScheduleRepository()
+        val viewModel = ScheduleViewModel(repository, prefs, dndController(repository), NoopAlarms)
+        viewModel.activateZenMode(4 * 60 * 60 * 1000L)
+        val until = prefs.getEmergencyUntil()
+        prefs.setZenExitAfter(System.currentTimeMillis() + 60_000L)
+
+        viewModel.activateZenMode(12 * 60 * 60 * 1000L)
+
+        assertTrue("prolongation refusee", prefs.getEmergencyUntil() > until)
+    }
+
+    @Test
+    fun `annuler le Zen apres le delai est autorise`() = runTest {
+        val repository = RecordingScheduleRepository()
+        val viewModel = ScheduleViewModel(repository, prefs, dndController(repository), NoopAlarms)
+        viewModel.activateZenMode()
+        prefs.setZenExitAfter(System.currentTimeMillis() - 1_000L)
+
+        viewModel.cancelZenMode()
+
+        assertEquals(0L, prefs.getEmergencyUntil())
+    }
+
+    @Test
+    fun `raccourcir un Zen verrouille est refuse`() = runTest {
+        val repository = RecordingScheduleRepository()
+        val viewModel = ScheduleViewModel(repository, prefs, dndController(repository), NoopAlarms)
+        viewModel.activateZenMode(12 * 60 * 60 * 1000L)
+        val until = prefs.getEmergencyUntil()
+        prefs.setZenExitAfter(System.currentTimeMillis() + 60_000L)
+
+        viewModel.activateZenMode(4 * 60 * 60 * 1000L)
+
+        assertEquals("Zen raccourci malgre le verrou", until, prefs.getEmergencyUntil())
     }
 
     @Test
