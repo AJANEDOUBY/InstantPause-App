@@ -269,8 +269,12 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun requestBatteryExemption() {
-        // Ouvre directement la fiche Informations sur l'application (Batterie -> Non restreinte)
-        // au lieu de la liste globale Android filtrée sur Samsung One UI.
+        // One UI n'expose aucun lien public vers l'écran « Batterie » d'une app :
+        // c'est un fragment de com.android.settings/.SubSettings, activité non exportée.
+        // L'extra :settings:show_fragment est ignoré par InstalledAppDetails, et
+        // IGNORE_BATTERY_OPTIMIZATION_SETTINGS ouvre une liste globale de 31 apps.
+        // On ouvre donc la fiche de l'app et le texte du bandeau donne le chemin exact
+        // (« Autoriser → Batterie → Non restreinte ») pour ne rien laisser deviner.
         openAppSettings()
     }
 }

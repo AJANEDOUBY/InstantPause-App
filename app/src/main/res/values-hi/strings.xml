@@ -11,7 +11,7 @@
     <string name="banner_overlay_title">कॉल के ऊपर दिखाएँ</string>
     <string name="banner_overlay_message">कॉल के दौरान पॉज़ स्क्रीन दिखाने के लिए आवश्यक।</string>
     <string name="banner_battery_title">रीबूट के बाद सुरक्षा</string>
-    <string name="banner_battery_message">ऑटो-स्टार्ट और बिना प्रतिबंध बैटरी उपयोग की अनुमति दें।</string>
+    <string name="banner_battery_message">अनुमति दें → बैटरी → असीमित</string>
     <string name="banner_notifications_title">सूचनाएँ अक्षम हैं</string>
     <string name="banner_notifications_message">कॉल ब्लॉक होने पर विराम अलर्ट दिखाने के लिए सूचनाओं की अनुमति दें।</string>
     <string name="banner_allow">अनुमति दें</string>

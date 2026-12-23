@@ -7,6 +7,7 @@ import com.instantpause.app.MainDispatcherRule
 import com.instantpause.app.data.datastore.ProtectionPrefs
 import com.instantpause.app.domain.dnd.DndController
 import com.instantpause.app.domain.dnd.DndGateway
+import com.instantpause.app.domain.dnd.DndState
 import com.instantpause.app.domain.model.Schedule
 import com.instantpause.app.domain.protection.ProtectionAlarms
 import com.instantpause.app.domain.protection.ProtectionState
@@ -93,6 +94,21 @@ class ScheduleViewModelTest {
         viewModel.cancelZenMode()
 
         assertEquals(0L, prefs.getEmergencyUntil())
+    }
+
+    @Test
+    fun `eteindre la carte appels entrants coupe le Zen et l'option DND d'un seul geste`() = runTest {
+        val repository = RecordingScheduleRepository()
+        val viewModel = ScheduleViewModel(repository, prefs, dndController(repository), NoopAlarms)
+        prefs.writeDnd(DndState(enabled = true))
+        viewModel.activateZenMode()
+        assertTrue("Zen absent au depart", prefs.getEmergencyUntil() > 0L)
+        assertTrue("option DND absente au depart", prefs.readDnd().enabled)
+
+        viewModel.stopIncomingSilence()
+
+        assertEquals("Zen encore actif", 0L, prefs.getEmergencyUntil())
+        assertFalse("option DND encore active", prefs.readDnd().enabled)
     }
 
     @Test

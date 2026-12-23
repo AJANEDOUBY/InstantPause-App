@@ -197,11 +197,19 @@ fun ScheduleScreen(
             // 2. Mode entrant : je ne recois que mes contacts autorises.
             item {
                 IncomingSilenceCard(
-                    zenUntil = if (zenActive) emergencyUntil else 0L,
                     onActivate = activateZen,
-                    onCancel = cancelZen,
                     dndEnabled = dndEnabled,
-                    onDndToggle = { securityViewModel.setDndEnabled(it) },
+                    onDndToggle = { enabled ->
+                        // Un seul geste pour éteindre cette carte : le Zen partagé ET
+                        // l'option DND. Le code reste exigé (action qui affaiblit).
+                        if (!enabled && zenActive) {
+                            guard(resources.getString(R.string.zen_cancel_reason)) {
+                                viewModel.stopIncomingSilence()
+                            }
+                        } else {
+                            securityViewModel.setDndEnabled(enabled)
+                        }
+                    },
                     screeningRoleHeld = roleHeld,
                     contactsGranted = contactsGranted,
                     onRequestContacts = {
@@ -389,9 +397,7 @@ private fun ZenModeCard(
  */
 @Composable
 private fun IncomingSilenceCard(
-    zenUntil: Long,
     onActivate: (Long) -> Unit,
-    onCancel: () -> Unit,
     dndEnabled: Boolean,
     onDndToggle: (Boolean) -> Unit,
     screeningRoleHeld: Boolean,
@@ -474,15 +480,6 @@ private fun IncomingSilenceCard(
             }
             TextButton(onClick = onPrioritySettings) {
                 Text(stringResource(R.string.dnd_priority_link))
-            }
-
-            if (zenUntil > 0L) {
-                TextButton(
-                    onClick = onCancel,
-                    modifier = Modifier.align(Alignment.End)
-                ) {
-                    Text(stringResource(R.string.action_stop_zen))
-                }
             }
         }
     }

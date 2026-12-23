@@ -84,6 +84,23 @@ class ScheduleViewModel @Inject constructor(
         }
     }
 
+    /**
+     * Unique interrupteur de la carte « Appels entrants ».
+     *
+     * Le filtrage entrant dépend de l'échéance Zen (`emergencyUntil`), alors que le
+     * switch de la carte pilotait seulement `dnd_enabled` : il fallait appuyer sur
+     * les deux pour éteindre la carte. On coupe ici les deux états d'un seul geste,
+     * après le code (voir `ScheduleScreen.guard`).
+     */
+    fun stopIncomingSilence() {
+        viewModelScope.launch {
+            prefs.clearEmergency()
+            dnd.setEnabled(false)
+            syncDnd()
+            rescheduleAlarms()
+        }
+    }
+
     fun toggleActive(schedule: Schedule) {
         viewModelScope.launch {
             repository.setActive(schedule.id, !schedule.isActive)

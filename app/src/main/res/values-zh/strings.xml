@@ -11,7 +11,7 @@
     <string name="banner_overlay_title">显示在通话上方</string>
     <string name="banner_overlay_message">通话期间显示暂停界面所必需。</string>
     <string name="banner_battery_title">重启后的保护</string>
-    <string name="banner_battery_message">允许自启动并取消电池使用限制。</string>
+    <string name="banner_battery_message">允许 → 电池 → 不受限制</string>
     <string name="banner_notifications_title">通知已禁用</string>
     <string name="banner_notifications_message">允许通知以在拦截通话时显示暂停提醒。</string>
     <string name="banner_allow">允许</string>
