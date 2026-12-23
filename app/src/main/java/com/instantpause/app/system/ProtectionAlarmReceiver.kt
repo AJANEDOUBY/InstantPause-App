@@ -20,17 +20,16 @@ import kotlinx.coroutines.launch
 class ProtectionAlarmReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent) {
-        DndRestore.request(context)
-
+        // Un seul goAsync() pour les deux : le filtre DND et l'alarme suivante.
         val pending = goAsync()
         CoroutineScope(Dispatchers.IO).launch {
             try {
-                EntryPointAccessors
+                val entry = EntryPointAccessors
                     .fromApplication(context.applicationContext, DndEntryPoint::class.java)
-                    .protectionAlarms()
-                    .reschedule()
+                DndRestore.syncNow(context)
+                entry.protectionAlarms().reschedule()
             } catch (error: Throwable) {
-                Log.w(TAG, "Prochaine transition non programmée", error)
+                Log.w(TAG, "Transition non traitée", error)
             } finally {
                 pending.finish()
             }

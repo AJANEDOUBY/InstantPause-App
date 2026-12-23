@@ -36,17 +36,17 @@ class BootReceiver : BroadcastReceiver() {
 
         // Une plage a pu se terminer pendant l'arrêt : le filtre « Ne pas
         // déranger » doit être retiré même si l'app n'est jamais rouverte.
-        DndRestore.request(context)
-
+        // Tout tient dans UN seul goAsync() : sans lui, le process peut être tué
+        // avant la fin de la restauration du filtre.
         val pending = goAsync()
         CoroutineScope(Dispatchers.IO).launch {
             try {
-                EntryPointAccessors
+                val entry = EntryPointAccessors
                     .fromApplication(context.applicationContext, DndEntryPoint::class.java)
-                    .protectionAlarms()
-                    .reschedule()
+                DndRestore.syncNow(context)
+                entry.protectionAlarms().reschedule()
             } catch (error: Throwable) {
-                Log.w(TAG, "Alarme de transition non reprogrammée", error)
+                Log.w(TAG, "Protection non recalée", error)
             } finally {
                 pending.finish()
             }

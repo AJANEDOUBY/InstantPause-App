@@ -3,27 +3,24 @@ package com.instantpause.app.system
 import android.content.Context
 import com.instantpause.app.di.DndEntryPoint
 import dagger.hilt.android.EntryPointAccessors
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
 
 /**
  * Recale le filtre « Ne pas déranger » depuis un `BroadcastReceiver`.
  *
- * Les récepteurs ne sont pas injectés par Hilt : on passe par
- * [DndEntryPoint]. Le travail est court (deux lectures DataStore et un appel
- * système), d'où l'absence de `goAsync()`.
+ * Les récepteurs ne sont pas injectés par Hilt : on passe par [DndEntryPoint].
+ * Important : l'appel doit se faire **dans le scope `goAsync()`** du récepteur appelant,
+ * sinon le système peut tuer le process dès `onReceive` terminé, avant la restauration
+ * du filtre — c'est ce qui laissait le téléphone silencieux après une mise à jour ou
+ * un redémarrage pendant une plage terminée.
  */
 internal object DndRestore {
 
-    fun request(context: Context) {
+    suspend fun syncNow(context: Context) {
         runCatching {
-            val controller = EntryPointAccessors
+            EntryPointAccessors
                 .fromApplication(context.applicationContext, DndEntryPoint::class.java)
                 .dndController()
-            CoroutineScope(Dispatchers.IO).launch {
-                runCatching { controller.sync() }
-            }
+                .sync()
         }
     }
 }
