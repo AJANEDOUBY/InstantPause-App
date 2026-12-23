@@ -157,11 +157,11 @@ Ya no se solicita la exención de optimización de batería: un aviso abre ahora
 
 ---
 
-## 1.9.0 Beta — prêt, non soumis
+## 1.9.0 — publiée sur GitHub, non soumise au Play
 
-Textes préparés pour la Beta (pré-release GitHub, **aucune soumission Play**). Respectent
-la limite de 500 caractères et la règle « trois phrases maximum, ce qui change pour
-l'utilisateur ».
+Textes de la version 1.9.0 (disponible sur GitHub Releases, **aucune soumission Play**).
+Respectent la limite de 500 caractères et la règle « trois phrases maximum, ce qui change
+pour l'utilisateur ».
 
 ### Français — `fr-FR`
 

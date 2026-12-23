@@ -43,7 +43,7 @@ non-rooted device.
 You pick a contact with the **Android contact picker**, and only the entry you explicitly selected
 is stored locally. Up to and including 1.8.0 the app never requested `READ_CONTACTS`.
 
-From **1.9.0 Beta**, if you switch on *Incoming calls — contacts only* in Zen mode, the app asks
+From **1.9.0**, if you switch on *Incoming calls — contacts only* in Zen mode, the app asks
 for `READ_CONTACTS` (and for the **Call screening** role, see below). This is an Android constraint:
 calls from numbers already saved in your address book are not submitted to a screening app unless
 it holds that permission. The check happens **in memory, at the moment of the incoming call**, to
@@ -57,7 +57,7 @@ To decide whether a call should be intercepted, the app receives the dialled num
 at the time of the call, through the **Call redirection** role you granted. That number is
 analysed in memory, then kept in the local log described above. It is not transmitted to anyone.
 
-With the **Call screening** role (1.9.0 Beta, optional), Android also hands over the incoming
+With the **Call screening** role (1.9.0, optional), Android also hands over the incoming
 caller's number during the ring. The same rules apply: analysed in memory, and — only when the
 call is actually rejected — written to the local block log. Emergency numbers and your three
 trusted contacts are always let through.
@@ -75,7 +75,7 @@ enabled until you turn it off manually in your phone's quick settings.
 
 The app does not override those rules and does not promise that a given app will be blocked. The permission gives access to the Do Not Disturb mode only — the app never reads the content of your notifications.
 
-### Zen engagement (1.9.0 Beta)
+### Zen engagement (1.9.0)
 
 At the start of a Zen period you may choose when it can be stopped and what it protects
 (outgoing calls, incoming calls, or both). These two choices, plus the resulting exit
@@ -91,7 +91,7 @@ permission, role or service. Uninstalling the app remains possible; the dialog s
 - **No analytics, no crash reporting, no advertising SDK.**
 - **No sharing with third parties.** No data is sold, rented or transmitted.
 - **No advertising, no profiling.**
-- **No access** to your SMS, location, microphone or camera. From 1.9.0 Beta, the address book is
+- **No access** to your SMS, location, microphone or camera. From 1.9.0, the address book is
   queried **in memory only** when you opt into incoming-call filtering, as described above; nothing
   from it is copied or sent anywhere.
 
@@ -100,8 +100,8 @@ permission, role or service. Uninstalling the app remains possible; the dialog s
 | Permission | Why |
 |---|---|
 | **Call redirection** role (Telecom) | Intercept the outgoing call to show the pause screen |
-| **Call screening** role (Telecom) *(1.9.0 Beta, optional)* | Decide, during the ring, whether to reject an incoming call while Zen mode is active. Asked only from the *Incoming calls* card |
-| `READ_CONTACTS` *(1.9.0 Beta, optional)* | Let Android submit calls from saved contacts to the screening service. Used in memory at call time only; the address book is never copied, stored or transmitted |
+| **Call screening** role (Telecom) *(1.9.0, optional)* | Decide, during the ring, whether to reject an incoming call while Zen mode is active. Asked only from the *Incoming calls* card |
+| `READ_CONTACTS` *(1.9.0, optional)* | Let Android submit calls from saved contacts to the screening service. Used in memory at call time only; the address book is never copied, stored or transmitted |
 | `ANSWER_PHONE_CALLS` *(optional)* | Automatically hang up at 3 minutes a call to an allowed contact. If refused, blocking and the timer still work; only the automatic hang-up is off |
 | `SYSTEM_ALERT_WINDOW` / `USE_FULL_SCREEN_INTENT` | Show the pause screen over the call screen or the lock screen |
 | `POST_NOTIFICATIONS` / `VIBRATE` | Persistent protection notification and haptic feedback |
@@ -200,7 +200,7 @@ Eliges un contacto con el **selector de contactos de Android** y solo se guarda 
 ficha que has designado explícitamente. Hasta la 1.8.0 inclusive, la aplicación nunca solicitó
 `READ_CONTACTS`.
 
-Desde la **1.9.0 Beta**, si activas *Llamadas entrantes: solo contactos* en el modo Zen, la
+Desde la **1.9.0**, si activas *Llamadas entrantes: solo contactos* en el modo Zen, la
 aplicación pide `READ_CONTACTS` (y el rol **Filtrado de llamadas**, más abajo). Es una limitación
 de Android: las llamadas de números guardados en la agenda no se entregan a una app de filtrado si
 no tiene ese permiso. La comprobación se hace **en memoria, en el momento de la llamada entrante**,
@@ -216,7 +216,7 @@ en el momento de la llamada, mediante el rol **Redirección de llamadas** que ha
 número se analiza en memoria y luego se conserva en el registro local descrito arriba. No se
 transmite a nadie.
 
-Con el rol **Filtrado de llamadas** (1.9.0 Beta, opcional), Android también entrega el número de
+Con el rol **Filtrado de llamadas** (1.9.0, opcional), Android también entrega el número de
 quien llama mientras suena. Se aplican las mismas reglas: se analiza en memoria y, solo si la
 llamada se rechaza de verdad, se escribe en el registro local de bloqueos. Los números de
 emergencia y tus tres contactos de confianza pasan siempre.
@@ -235,7 +235,7 @@ en los ajustes rápidos del teléfono.
 
 La aplicación no modifica esas reglas y no promete que una aplicación concreta quede bloqueada. El permiso da acceso únicamente al modo No molestar: la aplicación nunca lee el contenido de tus notificaciones.
 
-### Compromiso Zen (1.9.0 Beta)
+### Compromiso Zen (1.9.0)
 
 Al iniciar un Zen puedes elegir cuándo se podrá detener y qué protege (llamadas salientes,
 entrantes o ambas). Estas dos elecciones y la hora de salida resultante se guardan solo como
@@ -251,7 +251,7 @@ nuevo. Desinstalar la app sigue siendo posible; el diálogo lo indica.
 - **Sin analítica, sin informes de fallos, sin SDK publicitario.**
 - **Ningún intercambio con terceros.** Ningún dato se vende, se alquila ni se transmite.
 - **Sin publicidad, sin perfilado.**
-- **Ningún acceso** a tus SMS, tu ubicación, tu micrófono ni tu cámara. Desde la 1.9.0 Beta, la
+- **Ningún acceso** a tus SMS, tu ubicación, tu micrófono ni tu cámara. Desde la 1.9.0, la
   agenda se consulta **solo en memoria** si activas el filtrado de llamadas entrantes, como se
   explica arriba; no se copia ni se envía nada.
 
@@ -260,8 +260,8 @@ nuevo. Desinstalar la app sigue siendo posible; el diálogo lo indica.
 | Permiso | Motivo |
 |---|---|
 | Rol **Redirección de llamadas** (Telecom) | Interceptar la llamada saliente para mostrar la pantalla de pausa |
-| Rol **Filtrado de llamadas** (Telecom) *(1.9.0 Beta, opcional)* | Decidir, mientras suena, si se rechaza una llamada entrante con el modo Zen activo. Se pide solo desde la tarjeta *Llamadas entrantes* |
-| `READ_CONTACTS` *(1.9.0 Beta, opcional)* | Permitir que Android entregue al servicio de filtrado las llamadas de contactos guardados. Uso en memoria, solo durante la llamada; la agenda nunca se copia, guarda ni transmite |
+| Rol **Filtrado de llamadas** (Telecom) *(1.9.0, opcional)* | Decidir, mientras suena, si se rechaza una llamada entrante con el modo Zen activo. Se pide solo desde la tarjeta *Llamadas entrantes* |
+| `READ_CONTACTS` *(1.9.0, opcional)* | Permitir que Android entregue al servicio de filtrado las llamadas de contactos guardados. Uso en memoria, solo durante la llamada; la agenda nunca se copia, guarda ni transmite |
 | `ANSWER_PHONE_CALLS` *(opcional)* | Colgar automáticamente a los 3 minutos una llamada a un contacto autorizado. Si se rechaza, el bloqueo y el temporizador siguen funcionando; solo se pierde el colgado automático |
 | `SYSTEM_ALERT_WINDOW` / `USE_FULL_SCREEN_INTENT` | Mostrar la pantalla de pausa sobre la pantalla de llamada o de bloqueo |
 | `POST_NOTIFICATIONS` / `VIBRATE` | Notificación permanente de la protección y respuestas hápticas |
@@ -365,7 +365,7 @@ Vous choisissez un contact avec le **sélecteur de contacts d'Android** : seule 
 avez explicitement désignée est enregistrée localement. Jusqu'à la 1.8.0 incluse, l'application
 ne demandait jamais `READ_CONTACTS`.
 
-Depuis la **1.9.0 Beta**, si vous activez *Appels entrants — contacts autorisés seulement* dans le
+Depuis la **1.9.0**, si vous activez *Appels entrants — contacts autorisés seulement* dans le
 mode Zen, l'application demande `READ_CONTACTS` (et le rôle **Filtrage des appels**, plus bas).
 C'est une contrainte d'Android : les appels provenant de numéros enregistrés dans le carnet ne
 sont pas soumis à une application de filtrage sans cette permission. La vérification se fait
@@ -381,7 +381,7 @@ composé, au moment de l'appel, via le rôle **Redirection d'appels** que vous a
 numéro est analysé en mémoire, puis conservé dans le journal local décrit ci-dessus. Il n'est
 transmis à personne.
 
-Avec le rôle **Filtrage des appels** (1.9.0 Beta, facultatif), Android transmet aussi le numéro de
+Avec le rôle **Filtrage des appels** (1.9.0, facultatif), Android transmet aussi le numéro de
 l'appelant pendant la sonnerie. Mêmes règles : analysé en mémoire et, uniquement si l'appel est
 effectivement rejeté, inscrit dans le journal local des blocages. Les numéros d'urgence et vos
 trois contacts de confiance passent toujours.
@@ -400,7 +400,7 @@ activé jusqu'à ce que vous le désactiviez manuellement dans les réglages rap
 
 L'application ne contourne pas ces règles et ne promet pas qu'une application donnée sera bloquée. La permission ne donne accès qu'au mode Ne pas déranger : l'application ne lit jamais le contenu de vos notifications.
 
-### Engagement Zen (1.9.0 Beta)
+### Engagement Zen (1.9.0)
 
 Au démarrage d'un Zen, vous pouvez choisir quand il sera possible de l'arrêter et ce qu'il
 protège (appels sortants, appels entrants, ou les deux). Ces deux choix et l'heure de sortie
@@ -417,7 +417,7 @@ La désinstallation reste possible ; le dialogue l'indique.
 - **Aucun analytics, aucun rapport de crash, aucun SDK publicitaire.**
 - **Aucun partage avec un tiers.** Aucune donnée n'est vendue, louée ni transmise.
 - **Aucune publicité, aucun profilage.**
-- **Aucun accès** à vos SMS, votre position, votre micro ou votre caméra. Depuis la 1.9.0 Beta, le
+- **Aucun accès** à vos SMS, votre position, votre micro ou votre caméra. Depuis la 1.9.0, le
   carnet d'adresses est consulté **en mémoire uniquement** si vous activez le filtrage des appels
   entrants, comme expliqué ci-dessus ; rien n'en est copié ni envoyé.
 
@@ -426,8 +426,8 @@ La désinstallation reste possible ; le dialogue l'indique.
 | Permission | Pourquoi |
 |---|---|
 | Rôle **Redirection d'appels** (Telecom) | Intercepter l'appel sortant pour afficher l'écran de pause |
-| Rôle **Filtrage des appels** (Telecom) *(1.9.0 Beta, facultatif)* | Décider, pendant la sonnerie, du rejet d'un appel entrant lorsque le mode Zen est actif. Demandé uniquement depuis la carte *Appels entrants* |
-| `READ_CONTACTS` *(1.9.0 Beta, facultative)* | Permettre à Android de soumettre au service de filtrage les appels des numéros enregistrés. Utilisée en mémoire, pendant l'appel uniquement ; le carnet n'est jamais copié, stocké ni transmis |
+| Rôle **Filtrage des appels** (Telecom) *(1.9.0, facultatif)* | Décider, pendant la sonnerie, du rejet d'un appel entrant lorsque le mode Zen est actif. Demandé uniquement depuis la carte *Appels entrants* |
+| `READ_CONTACTS` *(1.9.0, facultative)* | Permettre à Android de soumettre au service de filtrage les appels des numéros enregistrés. Utilisée en mémoire, pendant l'appel uniquement ; le carnet n'est jamais copié, stocké ni transmis |
 | `ANSWER_PHONE_CALLS` *(facultative)* | Raccrocher automatiquement à 3 minutes un appel vers un contact autorisé. Refusée, le blocage et le minuteur fonctionnent toujours ; seule la coupure automatique est désactivée |
 | `SYSTEM_ALERT_WINDOW` / `USE_FULL_SCREEN_INTENT` | Afficher l'écran de pause par-dessus l'écran d'appel ou de verrouillage |
 | `POST_NOTIFICATIONS` / `VIBRATE` | Notification permanente de la protection et retours haptiques |

@@ -21,10 +21,11 @@
 | Icône 512×512 | `app/src/main/ic_launcher-playstore.png` | OK |
 | Captures d'écran | **Absentes du dépôt** | À produire : 4 à 8 captures (Samsung : ratio 2:1, min 4) |
 
-> ⚠️ **Version à publier** : la **1.9.0 Beta** (`versionCode 20`) est en préparation dans
-> la branche `feat/1.9.0-beta-dnd` ; la 1.8.0 (`versionCode 19`) reste la dernière stable
-> publiée. La même clé de signature (`cooldown-release.jks`) doit être utilisée partout
-> pour que les mises à jour fonctionnent. Rien n'est soumis pour l'instant.
+> ⚠️ **Version à publier** : la **1.9.0** (`versionCode 20`) est finalisée et publiée sur
+> GitHub Releases (branche `feat/1.9.0-beta-dnd` fusionnée dans `main`) ; la 1.8.0
+> (`versionCode 19`) reste la dernière stable sur Google Play. La même clé de signature
+> (`cooldown-release.jks`) doit être utilisée partout pour que les mises à jour fonctionnent.
+> Rien n'est soumis aux boutiques pour l'instant.
 
 ---
 
@@ -73,7 +74,7 @@
   `Instant Pause` **créée** dans AppGallery Connect (APK Android, mobile phone,
   `English (US)`, App ID `120417375`, onglet Android, statut *Draft/Unsubmitted*). Le nom
   de package reste `--` tant qu'aucun APK n'est déposé. **Aucune fiche, aucun asset,
-  aucune soumission** : finaliser la 1.9.0 Beta d'abord.
+  aucune soumission** : finaliser la 1.9.0 d'abord.
 
 ## 3. Xiaomi GetApps
 
@@ -131,7 +132,7 @@
 
 ## 6. Prérequis à réunir avant tout envoi
 
-- [ ] **APK release signé** (1.9.0 Beta / `versionCode 20`) avec `keystore/cooldown-release.jks`
+- [ ] **APK release signé** (1.9.0 / `versionCode 20`) avec `keystore/cooldown-release.jks`
       → build local déjà disponible ; ne rien déposer avant décision explicite.
 - [x] **Compte Huawei** : vérification d'identité approuvée, app `Instant Pause` créée
       (App ID `120417375`, statut *Draft/Unsubmitted*, 23/12/2026).

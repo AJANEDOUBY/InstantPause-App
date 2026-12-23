@@ -27,9 +27,9 @@ superior) — o en **Ajustes › Aplicaciones › Instant Pause › Idioma**; si
 idioma del teléfono.
 
 > **Versiones actuales.** Google Play distribuye la **1.8.0** (`versionCode 19`). La
-> **1.9.0 Beta** (`versionCode 20`, `1.9.0-beta`) es una pre-release aparte en GitHub, instalada
-> para pruebas como `com.instantpause.app.debug`. Es la que añade las dos tarjetas Zen y el
-> filtrado opcional de llamadas entrantes descrito más abajo.
+> **1.9.0** (`versionCode 20`, `1.9.0`) está disponible en GitHub Releases. Añade las dos
+> tarjetas Zen, el filtrado opcional de llamadas entrantes y el plazo y alcance del Zen
+> descritos más abajo.
 
 ---
 
@@ -94,9 +94,9 @@ durante una franja o un modo Zen, y restablece el ajuste de sonido anterior al t
   antes de que termine: se respeta tu decisión.
 - Si se retira el acceso, la app lo dice en lugar de disimularlo.
 
-### 📵 Dos tarjetas Zen y llamadas entrantes (1.9.0 Beta, opcional)
+### 📵 Dos tarjetas Zen y llamadas entrantes (1.9.0, opcional)
 
-La 1.9.0 Beta separa la pantalla Zen en **dos tarjetas distintas** que comparten el mismo
+La 1.9.0 separa la pantalla Zen en **dos tarjetas distintas** que comparten el mismo
 vencimiento, el mismo propietario de *No molestar* y la misma alarma de transición:
 
 | Tarjeta | Significado |
@@ -118,7 +118,7 @@ funcionando. Los números de emergencia y los tres contactos de confianza pasan 
 de bloqueos. Durante el Zen, Android pone *No molestar* en `PRIORITY`: que el tile esté
 encendido es normal; la app restablece el filtro anterior al vencer el plazo.
 
-### 🔒 Compromiso y alcance del Zen (1.9.0 Beta)
+### 🔒 Compromiso y alcance del Zen (1.9.0)
 
 Pulsar una duración abre un diálogo con dos elecciones: **cuándo se puede salir** (ahora
 mismo / 30 min / 2 h / hasta el final — 30 min preseleccionado) y **qué protege el Zen**
@@ -134,7 +134,7 @@ Una pestaña **Contactos** permite designar hasta **3 personas** cuyas llamadas 
 pasan, incluso en plena franja de protección.
 - El contacto se elige en la agenda de Android (botón **+**): el selector del sistema solo
   presta la ficha elegida. Hasta la 1.8.0 la app nunca pidió `READ_CONTACTS`; desde la
-  **1.9.0 Beta** el permiso se pide **solo** si activas el filtrado de llamadas entrantes
+  **1.9.0** el permiso se pide **solo** si activas el filtrado de llamadas entrantes
   (más abajo), y la agenda se consulta en memoria durante la llamada, sin copiarla ni
   guardarla.
 - El contador `1 / 3` permanece visible; al llegar a 3, el botón de añadir desaparece.
@@ -361,20 +361,20 @@ Sin dependencia de red, sin analítica, sin cuenta.
 
 ### Descarga
 
-El último APK firmado **estable** está en **[Releases](../../releases/latest)**:
+El último APK firmado está en **[Releases](../../releases/latest)**:
 
-**[⬇ InstantPause-1.8.0](../../releases/download/v1.8.0/InstantPause-1.8.0.apk)** - 6,7 MB · Android 10+
+**[⬇ InstantPause-1.9.0](../../releases/download/v1.9.0/InstantPause-1.9.0.apk)** - 6,8 MB · Android 10+
 
-La **1.9.0 Beta** es una pre-release aparte, no una actualización de Play:
-**[⬇ InstantPause-1.9.0-beta.apk](../../releases/download/v1.9.0-beta/InstantPause-1.9.0-beta.apk)**.
-Se instala como `com.instantpause.app.debug`, así que puede convivir con la versión de Play.
+La versión anterior es **[⬇ InstantPause-1.8.0](../../releases/download/v1.8.0/InstantPause-1.8.0.apk)** - 6,7 MB.
+Ambas usan el mismo paquete `com.instantpause.app` y la misma clave de firma: la 1.9.0 se
+instala sobre la 1.8.0 conservando tus datos. Las builds de debug usan
+`com.instantpause.app.debug` y pueden convivir.
 
-Google Play: **https://play.google.com/store/apps/details?id=com.instantpause.app** (1.8.0).
+Google Play: **https://play.google.com/store/apps/details?id=com.instantpause.app** (1.8.0 por ahora).
 
 ```bash
 # Verificar la integridad del archivo descargado
-sha256sum InstantPause-1.8.0.apk
-sha256sum InstantPause-1.9.0-beta.apk
+sha256sum InstantPause-1.9.0.apk
 ```
 
 > 🔄 **Paquete renombrado en 1.4.0**: las versiones 1.3.x y anteriores usaban
@@ -578,8 +578,8 @@ Android), lo que permite ejecutarlo con fakes en memoria.
 | Permiso | Motivo |
 |---|---|
 | `BIND_CALL_REDIRECTION_SERVICE` | Acceso al flujo Telecom (concedido mediante el rol del sistema, no por el usuario) |
-| `BIND_SCREENING_SERVICE` *(1.9.0 Beta)* | Rol de filtrado: dejar pasar o rechazar una llamada entrante con el Zen activo |
-| `READ_CONTACTS` *(1.9.0 Beta, opcional)* | Permitir que Android entregue al filtrado las llamadas de contactos guardados — búsqueda en memoria solo durante la llamada |
+| `BIND_SCREENING_SERVICE` *(1.9.0)* | Rol de filtrado: dejar pasar o rechazar una llamada entrante con el Zen activo |
+| `READ_CONTACTS` *(1.9.0, opcional)* | Permitir que Android entregue al filtrado las llamadas de contactos guardados — búsqueda en memoria solo durante la llamada |
 | `POST_NOTIFICATIONS` | Alerta única de bloqueo |
 | `VIBRATE` | Respuesta háptica de la pantalla de pausa |
 | `SYSTEM_ALERT_WINDOW` | Mostrar la pantalla de pausa sobre el marcador |

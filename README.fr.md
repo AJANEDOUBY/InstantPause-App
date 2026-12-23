@@ -24,10 +24,10 @@ langue se choisit dans l'app — **onglet Sécurité › Langue de l'application
 plus) — ou dans **Réglages › Applications › Instant Pause › Langue** ; sinon l'app suit la
 langue du téléphone.
 
-> **Versions en cours.** Google Play diffuse la **1.8.0** (`versionCode 19`). La **1.9.0 Beta**
-> (`versionCode 20`, `1.9.0-beta`) est une pré-release GitHub distincte, installée pour les
-> tests sous `com.instantpause.app.debug`. C'est elle qui apporte les deux cartes Zen et le
-> filtrage facultatif des appels entrants décrits plus bas.
+> **Versions en cours.** Google Play diffuse la **1.8.0** (`versionCode 19`). La **1.9.0**
+> (`versionCode 20`, `1.9.0`) est disponible sur GitHub Releases. Elle apporte les deux
+> cartes Zen, le filtrage facultatif des appels entrants et le délai et la portée du Zen
+> décrits plus bas.
 
 ---
 
@@ -92,9 +92,9 @@ une plage ou un mode Zen, puis rétablit le réglage sonore précédent à la fi
   réactive **pas** avant la fin de la plage : votre décision est respectée.
 - Si l'accès est retiré, l'app le dit au lieu de faire semblant.
 
-### 📵 Deux cartes Zen et appels entrants (1.9.0 Beta, facultatif)
+### 📵 Deux cartes Zen et appels entrants (1.9.0, facultatif)
 
-La 1.9.0 Beta sépare l'écran Zen en **deux cartes distinctes** qui partagent la même échéance,
+La 1.9.0 sépare l'écran Zen en **deux cartes distinctes** qui partagent la même échéance,
 le même propriétaire du mode *Ne pas déranger* et la même alarme de transition :
 
 | Carte | Signification |
@@ -116,7 +116,7 @@ toujours (fail-open en cas d'erreur ou de doute), et un appel entrant rejeté es
 journal local des blocages. Pendant le Zen, Android passe en *Ne pas déranger* `PRIORITY` :
 la tuile allumée est normale, l'app rétablit le filtre précédent à l'échéance.
 
-### 🔒 Engagement et portée du Zen (1.9.0 Beta)
+### 🔒 Engagement et portée du Zen (1.9.0)
 
 Appuyer sur une puce de durée ouvre un dialogue avec deux choix : **quand la sortie est
 possible** (tout de suite / 30 min / 2 h / jusqu'à l'échéance — 30 min présélectionné) et
@@ -133,7 +133,7 @@ Un onglet **Contacts** permet de désigner jusqu'à **3 personnes** dont les app
 toujours, même en pleine plage de protection.
 - Le contact est choisi dans le répertoire Android (bouton **+**) : le sélecteur système
   ne prête que la fiche choisie. Jusqu'à la 1.8.0, l'app ne demandait jamais
-  `READ_CONTACTS` ; depuis la **1.9.0 Beta**, la permission n'est demandée **que** si vous
+  `READ_CONTACTS` ; depuis la **1.9.0**, la permission n'est demandée **que** si vous
   activez le filtrage des appels entrants (voir plus bas), et le carnet est consulté en
   mémoire pendant l'appel, jamais copié ni stocké.
 - Le compteur `1 / 3` reste visible ; à 3, le bouton d'ajout disparaît.
@@ -357,20 +357,20 @@ Aucune dépendance réseau, aucun analytics, aucun compte.
 
 ### Téléchargement
 
-Le dernier APK signé **stable** est dans les **[Releases](../../releases/latest)** :
+Le dernier APK signé est dans les **[Releases](../../releases/latest)** :
 
-**[⬇ InstantPause-1.8.0](../../releases/download/v1.8.0/InstantPause-1.8.0.apk)** - 6,7 Mo · Android 10+
+**[⬇ InstantPause-1.9.0](../../releases/download/v1.9.0/InstantPause-1.9.0.apk)** - 6,8 Mo · Android 10+
 
-La **1.9.0 Beta** est une pré-release distincte, pas une mise à jour du Play :
-**[⬇ InstantPause-1.9.0-beta.apk](../../releases/download/v1.9.0-beta/InstantPause-1.9.0-beta.apk)**.
-Elle s'installe sous `com.instantpause.app.debug` et peut donc coexister avec la version Play.
+La version précédente est **[⬇ InstantPause-1.8.0](../../releases/download/v1.8.0/InstantPause-1.8.0.apk)** - 6,7 Mo.
+Les deux utilisent le même paquet `com.instantpause.app` et la même clé de signature :
+la 1.9.0 s'installe par-dessus la 1.8.0 en conservant vos données. Les builds de debug
+utilisent `com.instantpause.app.debug` et peuvent coexister.
 
-Google Play : **https://play.google.com/store/apps/details?id=com.instantpause.app** (1.8.0).
+Google Play : **https://play.google.com/store/apps/details?id=com.instantpause.app** (1.8.0 pour l'instant).
 
 ```bash
 # Vérifier l'intégrité du fichier téléchargé
-sha256sum InstantPause-1.8.0.apk
-sha256sum InstantPause-1.9.0-beta.apk
+sha256sum InstantPause-1.9.0.apk
 ```
 
 > 🔄 **Paquet renommé en 1.4.0** : les versions 1.3.x et antérieures utilisaient
@@ -572,8 +572,8 @@ ce qui permet de l'exécuter avec des fakes en mémoire.
 | Permission | Raison |
 |---|---|
 | `BIND_CALL_REDIRECTION_SERVICE` | Accès au flux Telecom (accordé via le rôle système, pas par l'utilisateur) |
-| `BIND_SCREENING_SERVICE` *(1.9.0 Beta)* | Rôle de filtrage : laisser passer ou rejeter un appel entrant pendant le Zen |
-| `READ_CONTACTS` *(1.9.0 Beta, facultative)* | Permettre à Android de soumettre au filtrage les appels des contacts enregistrés — recherche en mémoire pendant l'appel uniquement |
+| `BIND_SCREENING_SERVICE` *(1.9.0)* | Rôle de filtrage : laisser passer ou rejeter un appel entrant pendant le Zen |
+| `READ_CONTACTS` *(1.9.0, facultative)* | Permettre à Android de soumettre au filtrage les appels des contacts enregistrés — recherche en mémoire pendant l'appel uniquement |
 | `POST_NOTIFICATIONS` | Alerte unique de blocage |
 | `VIBRATE` | Retour haptique de l'écran de pause |
 | `SYSTEM_ALERT_WINDOW` | Affichage de l'écran de pause au-dessus du dialer |

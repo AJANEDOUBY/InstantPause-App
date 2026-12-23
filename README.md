@@ -22,10 +22,9 @@ The interface is available in **English (default), French, Spanish, Chinese and 
 language in the app — **Security tab › App language** (Android 13 and later) — or from
 **Settings › Apps › Instant Pause › Language**; otherwise the app follows the phone language.
 
-> **Current versions.** Google Play serves **1.8.0** (`versionCode 19`). The **1.9.0 Beta**
-> (`versionCode 20`, `1.9.0-beta`) is a separate pre-release on GitHub, installed for testing as
-> `com.instantpause.app.debug`. It is the version that adds the two Zen cards and optional
-> incoming-call filtering described below.
+> **Current versions.** Google Play serves **1.8.0** (`versionCode 19`). The **1.9.0**
+> (`versionCode 20`, `1.9.0`) is available on GitHub Releases. It adds the two Zen cards,
+> the optional incoming-call filtering and the Zen exit delay and scope described below.
 
 ---
 
@@ -89,9 +88,9 @@ active, then restores the previous sound setting when it ends.
   back on before the window ends: it respects your decision.
 - If the access is revoked, the app says so instead of pretending.
 
-### 📵 Two Zen cards and incoming calls (1.9.0 Beta, optional)
+### 📵 Two Zen cards and incoming calls (1.9.0, optional)
 
-The 1.9.0 Beta splits the Zen screen into **two distinct cards** that share the same expiry,
+The 1.9.0 release splits the Zen screen into **two distinct cards** that share the same expiry,
 the same Do Not Disturb owner and the same transition alarm:
 
 | Card | Meaning |
@@ -113,7 +112,7 @@ error or doubt), and a rejected incoming call is written to the local block log.
 Android sets `Do Not Disturb` to `PRIORITY` during Zen, the tile being lit is normal — the
 app restores the previous filter at the deadline.
 
-### 🔒 Zen engagement and scope (1.9.0 Beta)
+### 🔒 Zen engagement and scope (1.9.0)
 
 Tapping any duration chip opens a dialog with two choices: **when exit becomes possible**
 (right away / 30 min / 2 h / until the Zen ends — 30 min preselected) and **what the Zen
@@ -129,7 +128,7 @@ A **Contacts** tab lets you designate up to **3 people** whose calls always go t
 even in the middle of a protection window.
 - The contact is picked from the Android address book (**+** button): the system picker
   only lends the chosen entry. Up to 1.8.0 the app never requested `READ_CONTACTS`; from
-  **1.9.0 Beta** the permission is requested **only** if you turn on incoming-call
+  **1.9.0** the permission is requested **only** if you turn on incoming-call
   filtering (see below), and the address book is queried in memory at call time, never copied
   or stored.
 - The `1 / 3` counter stays visible; at 3, the add button disappears.
@@ -357,20 +356,20 @@ No network dependency, no analytics, no account.
 
 ### Download
 
-The latest **stable** signed APK is in **[Releases](../../releases/latest)**:
+The latest signed APK is in **[Releases](../../releases/latest)**:
 
-**[⬇ InstantPause-1.8.0](../../releases/download/v1.8.0/InstantPause-1.8.0.apk)** - 6.7 MB · Android 10+
+**[⬇ InstantPause-1.9.0](../../releases/download/v1.9.0/InstantPause-1.9.0.apk)** - 6.8 MB · Android 10+
 
-The **1.9.0 Beta** is a separate pre-release, not a Play update:
-**[⬇ InstantPause-1.9.0-beta.apk](../../releases/download/v1.9.0-beta/InstantPause-1.9.0-beta.apk)**.
-It installs as `com.instantpause.app.debug`, so it can live alongside the Play version.
+The previous version is **[⬇ InstantPause-1.8.0](../../releases/download/v1.8.0/InstantPause-1.8.0.apk)** - 6.7 MB.
+Both use the same package `com.instantpause.app` and the same signing key, so 1.9.0 installs
+over 1.8.0 and keeps your data. Debug builds use `com.instantpause.app.debug` and can live
+alongside it.
 
-Google Play: **https://play.google.com/store/apps/details?id=com.instantpause.app** (1.8.0).
+Google Play: **https://play.google.com/store/apps/details?id=com.instantpause.app** (1.8.0 for now).
 
 ```bash
 # Verify the integrity of the downloaded file
-sha256sum InstantPause-1.8.0.apk
-sha256sum InstantPause-1.9.0-beta.apk
+sha256sum InstantPause-1.9.0.apk
 ```
 
 > 🔄 **Package renamed in 1.4.0**: versions 1.3.x and earlier used
@@ -574,8 +573,8 @@ implementation), which allows it to run with in-memory fakes.
 | Permission | Reason |
 |---|---|
 | `BIND_CALL_REDIRECTION_SERVICE` | Access to the Telecom flow (granted through the system role, not by the user) |
-| `BIND_SCREENING_SERVICE` *(1.9.0 Beta)* | Call screening role: allow or reject an incoming call while Zen is active |
-| `READ_CONTACTS` *(1.9.0 Beta, optional)* | Let Android submit calls from saved contacts to the screening service — in-memory lookup at call time only |
+| `BIND_SCREENING_SERVICE` *(1.9.0)* | Call screening role: allow or reject an incoming call while Zen is active |
+| `READ_CONTACTS` *(1.9.0, optional)* | Let Android submit calls from saved contacts to the screening service — in-memory lookup at call time only |
 | `POST_NOTIFICATIONS` | Single block alert |
 | `VIBRATE` | Haptic feedback on the pause screen |
 | `SYSTEM_ALERT_WINDOW` | Show the pause screen above the dialer |

@@ -37,7 +37,7 @@ QUÉ LA HACE DIFERENTE
 • Cortar una franja o eliminar un contacto autorizado exige ese código.
 • Sin cuenta. Sin publicidad. Sin analítica. Sin servidor.
 • Tus 3 contactos de confianza se eligen con el selector de Android: solo esas
-  fichas se guardan. Desde la 1.9.0 Beta, el acceso opcional a la agenda sirve únicamente,
+  fichas se guardan. Desde la 1.9.0, el acceso opcional a la agenda sirve únicamente,
   en memoria, para filtrar las llamadas entrantes.
 
 LOS NÚMEROS DE EMERGENCIA NUNCA SE BLOQUEAN

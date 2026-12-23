@@ -342,7 +342,7 @@ raisonnable (quelques Mo). Ne pas flouter : la vidéo doit rester lisible.
 23 décembre 2026 : finaliser la version d'abord, ne rien envoyer). Ce qui suit est prêt pour ce
 moment-là.
 
-La 1.9.0 Beta ajoute une seconde carte Zen, *Appels entrants — contacts autorisés seulement*.
+La 1.9.0 ajoute une seconde carte Zen, *Appels entrants — contacts autorisés seulement*.
 Deux éléments nouveaux, tous deux **demandés depuis cette carte, jamais au lancement** :
 
 | Élément | Nature |
@@ -375,7 +375,7 @@ trusted contacts, Do Not Disturb option) keeps working; only incoming filtering 
 3. La vidéo de démonstration du §6 reste valable pour `specialUse` ; ne pas y montrer de vrai
    numéro de contact.
 4. Les packs boutique EN/ZH/HI doivent être passés sur les textes 1.9.0 avant tout envoi.
-5. Le **délai de sortie** et la **portée du Zen** (1.9.0 Beta) ne demandent **aucune
+5. Le **délai de sortie** et la **portée du Zen** (1.9.0) ne demandent **aucune
    déclaration supplémentaire** : ce sont deux préférences locales du DataStore privé, sans
    permission, rôle, service ni réseau. `zen_scope` absent vaut « les deux » pour la
    compatibilité des Zen démarrés avant la mise à jour.
