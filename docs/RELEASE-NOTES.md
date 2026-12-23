@@ -157,6 +157,38 @@ Ya no se solicita la exención de optimización de batería: un aviso abre ahora
 
 ---
 
+## 1.9.0 Beta — prêt, non soumis
+
+Textes préparés pour la Beta (pré-release GitHub, **aucune soumission Play**). Respectent
+la limite de 500 caractères et la règle « trois phrases maximum, ce qui change pour
+l'utilisateur ».
+
+### Français — `fr-FR`
+
+```
+<fr-FR>
+Choisissez ce que le mode Zen protège : vos appels sortants, vos appels entrants, ou les deux.
+
+Au départ d'un Zen, décidez aussi quand vous pourrez l'arrêter ; pendant ce délai, la sortie reste bloquée même avec votre code.
+
+Nouvelle formulation : « Mode Zen - je préfère attendre avant d'appeler ».
+</fr-FR>
+```
+
+### Anglais — `en-US`
+
+```
+<en-US>
+Choose what Zen mode protects: your outgoing calls, incoming calls, or both.
+
+When starting Zen, also pick when you can stop it; during that delay, stopping stays blocked even with your code.
+
+New wording: "Zen mode - I prefer to wait before calling".
+</en-US>
+```
+
+---
+
 ## Modèle pour la prochaine version
 
 Garde la même structure : trois phrases maximum, ce qui change pour l'utilisateur, aucun détail

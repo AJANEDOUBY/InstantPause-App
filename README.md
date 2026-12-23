@@ -96,7 +96,7 @@ the same Do Not Disturb owner and the same transition alarm:
 
 | Card | Meaning |
 |---|---|
-| **Mode Zen — je n'appelle pas** | Blocks your own outgoing calls (the historical behaviour) |
+| **Mode Zen — je préfère attendre avant d'appeler** | Blocks your own outgoing calls (the historical behaviour) |
 | **Appels entrants — contacts autorisés seulement** | Rejects incoming calls while the Zen deadline is running |
 
 The second card asks for two things, only when you tap it, never at startup:
@@ -112,6 +112,17 @@ Emergency numbers and the three trusted contacts are always let through (fail-op
 error or doubt), and a rejected incoming call is written to the local block log. Because
 Android sets `Do Not Disturb` to `PRIORITY` during Zen, the tile being lit is normal — the
 app restores the previous filter at the deadline.
+
+### 🔒 Zen engagement and scope (1.9.0 Beta)
+
+Tapping any duration chip opens a dialog with two choices: **when exit becomes possible**
+(right away / 30 min / 2 h / until the Zen ends — 30 min preselected) and **what the Zen
+protects** (outgoing calls / incoming calls / both — outgoing preselected). During the
+chosen delay, stopping or shortening the Zen is refused **even with the code**; the exit
+controls for the chosen scope are disabled and the app shows "Exit allowed at HH:mm".
+Uninstalling remains possible and is stated as such in the dialog. No new permission,
+role or service: this is only a local preference in the app's private DataStore, written
+atomically with the Zen deadline. One deadline, one Do Not Disturb owner, one alarm.
 
 ### 📇 Trusted circle (whitelist)
 A **Contacts** tab lets you designate up to **3 people** whose calls always go through,
@@ -519,7 +530,7 @@ The tag created is `v<versionName>`; `versionName`/`versionCode` must be increme
 
 ## Tests
 
-138 unit tests cover the business logic, with no Android dependency at runtime:
+170 unit tests cover the business logic, with no Android dependency at runtime:
 
 | Suite | Coverage |
 |---|---|
@@ -540,8 +551,9 @@ The tag created is `v<versionName>`; `versionName`/`versionCode` must be increme
 | `OnboardingStageTest` (11) | step order: code → hang-up → role → full screen → app |
 | `ExampleUnitTest` (1) | sanity check of the test runner |
 
-That is **138 tests** in total (the table above lists the historical suites; the 1.8.0/1.9.0
-additions cover DND boundaries, the call-screening policy and emergency matching).
+That is **170 tests** in total (the table above lists the historical suites; the 1.8.0/1.9.0
+additions cover DND boundaries, the call-screening policy, the Zen exit delay, the Zen
+scope and emergency matching).
 
 ```bash
 ./gradlew :app:testDebugUnitTest

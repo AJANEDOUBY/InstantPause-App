@@ -375,3 +375,7 @@ trusted contacts, Do Not Disturb option) keeps working; only incoming filtering 
 3. La vidéo de démonstration du §6 reste valable pour `specialUse` ; ne pas y montrer de vrai
    numéro de contact.
 4. Les packs boutique EN/ZH/HI doivent être passés sur les textes 1.9.0 avant tout envoi.
+5. Le **délai de sortie** et la **portée du Zen** (1.9.0 Beta) ne demandent **aucune
+   déclaration supplémentaire** : ce sont deux préférences locales du DataStore privé, sans
+   permission, rôle, service ni réseau. `zen_scope` absent vaut « les deux » pour la
+   compatibilité des Zen démarrés avant la mise à jour.

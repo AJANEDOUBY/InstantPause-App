@@ -101,7 +101,7 @@ vencimiento, el mismo propietario de *No molestar* y la misma alarma de transici
 
 | Tarjeta | Significado |
 |---|---|
-| **Modo Zen — yo no llamo** | Bloquea tus propias llamadas salientes (comportamiento histórico) |
+| **Modo Zen — prefiero esperar antes de llamar** | Bloquea tus propias llamadas salientes (comportamiento histórico) |
 | **Llamadas entrantes: solo contactos** | Rechaza las llamadas entrantes mientras corre el plazo Zen |
 
 La segunda tarjeta pide dos cosas, solo al pulsarla, nunca al iniciar la app:
@@ -117,6 +117,17 @@ funcionando. Los números de emergencia y los tres contactos de confianza pasan 
 (fail-open ante error o duda), y una llamada entrante rechazada se anota en el registro local
 de bloqueos. Durante el Zen, Android pone *No molestar* en `PRIORITY`: que el tile esté
 encendido es normal; la app restablece el filtro anterior al vencer el plazo.
+
+### 🔒 Compromiso y alcance del Zen (1.9.0 Beta)
+
+Pulsar una duración abre un diálogo con dos elecciones: **cuándo se puede salir** (ahora
+mismo / 30 min / 2 h / hasta el final — 30 min preseleccionado) y **qué protege el Zen**
+(llamadas salientes / entrantes / ambas — salientes preseleccionado). Durante el plazo
+elegido, detener o acortar el Zen se rechaza **incluso con el código**; los controles de
+salida del alcance elegido se desactivan y la app muestra « Salida posible a las HH:mm ».
+Desinstalar sigue siendo posible y el diálogo lo dice. Ningún permiso, rol o servicio nuevo:
+solo una preferencia local en el DataStore privado, escrita atómicamente con el vencimiento.
+Un vencimiento, un propietario de *No molestar*, una alarma.
 
 ### 📇 Círculo de confianza (lista blanca)
 Una pestaña **Contactos** permite designar hasta **3 personas** cuyas llamadas siempre
@@ -522,7 +533,7 @@ La etiqueta creada es `v<versionName>`; hay que incrementar `versionName`/`versi
 
 ## Pruebas
 
-138 pruebas unitarias cubren la lógica de negocio, sin dependencia de Android en tiempo de
+170 pruebas unitarias cubren la lógica de negocio, sin dependencia de Android en tiempo de
 ejecución:
 
 | Suite | Cobertura |
@@ -544,9 +555,9 @@ ejecución:
 | `OnboardingStageTest` (11) | orden de los pasos: código → colgar → rol → pantalla completa → app |
 | `ExampleUnitTest` (1) | comprobación de que el lanzador de pruebas funciona |
 
-Es decir, **138 pruebas** en total (la tabla anterior recoge las suites históricas; las
-incorporaciones de 1.8.0/1.9.0 cubren los límites de No molestar, la política de filtrado de
-llamadas y los números de emergencia).
+Es decir, **170 pruebas** en total (la tabla anterior recoge las suites históricas; las
+incorporaciones de 1.8.0/1.9.0 cubren los límites de No molestar, la política de filtrado,
+el plazo y el alcance del Zen, y los números de emergencia).
 
 ```bash
 ./gradlew :app:testDebugUnitTest

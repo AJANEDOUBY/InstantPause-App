@@ -75,6 +75,14 @@ enabled until you turn it off manually in your phone's quick settings.
 
 The app does not override those rules and does not promise that a given app will be blocked. The permission gives access to the Do Not Disturb mode only — the app never reads the content of your notifications.
 
+### Zen engagement (1.9.0 Beta)
+
+At the start of a Zen period you may choose when it can be stopped and what it protects
+(outgoing calls, incoming calls, or both). These two choices, plus the resulting exit
+time, are stored only as local preferences in the app's private DataStore, alongside the
+Zen deadline. They contain no personal data, are never transmitted, and ask for no new
+permission, role or service. Uninstalling the app remains possible; the dialog says so.
+
 ## 3. What the app does not do
 
 - **No network connection.** The app does not declare the `INTERNET` permission and embeds no
@@ -226,6 +234,14 @@ está activa, Android mantendrá activado el modo *No molestar* hasta que lo des
 en los ajustes rápidos del teléfono.
 
 La aplicación no modifica esas reglas y no promete que una aplicación concreta quede bloqueada. El permiso da acceso únicamente al modo No molestar: la aplicación nunca lee el contenido de tus notificaciones.
+
+### Compromiso Zen (1.9.0 Beta)
+
+Al iniciar un Zen puedes elegir cuándo se podrá detener y qué protege (llamadas salientes,
+entrantes o ambas). Estas dos elecciones y la hora de salida resultante se guardan solo como
+preferencias locales en el DataStore privado de la app, junto al vencimiento del Zen. No
+contienen datos personales, nunca se transmiten y no piden ningún permiso, rol ni servicio
+nuevo. Desinstalar la app sigue siendo posible; el diálogo lo indica.
 
 ## 3. Lo que la aplicación no hace
 
@@ -383,6 +399,15 @@ s'efface et ne réapplique pas le sien. Si vous désinstallez l'application ou l
 activé jusqu'à ce que vous le désactiviez manuellement dans les réglages rapides du téléphone.
 
 L'application ne contourne pas ces règles et ne promet pas qu'une application donnée sera bloquée. La permission ne donne accès qu'au mode Ne pas déranger : l'application ne lit jamais le contenu de vos notifications.
+
+### Engagement Zen (1.9.0 Beta)
+
+Au démarrage d'un Zen, vous pouvez choisir quand il sera possible de l'arrêter et ce qu'il
+protège (appels sortants, appels entrants, ou les deux). Ces deux choix et l'heure de sortie
+qui en découle sont stockés uniquement comme préférences locales dans le DataStore privé de
+l'application, aux côtés de l'échéance Zen. Ils ne contiennent aucune donnée personnelle, ne
+sont jamais transmis et ne demandent aucune permission, aucun rôle ni aucun service nouveau.
+La désinstallation reste possible ; le dialogue l'indique.
 
 ## 3. Ce que l'application ne fait pas
 

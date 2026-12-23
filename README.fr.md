@@ -99,7 +99,7 @@ le même propriétaire du mode *Ne pas déranger* et la même alarme de transiti
 
 | Carte | Signification |
 |---|---|
-| **Mode Zen — je n'appelle pas** | Bloque vos propres appels sortants (comportement historique) |
+| **Mode Zen — je préfère attendre avant d'appeler** | Bloque vos propres appels sortants (comportement historique) |
 | **Appels entrants — contacts autorisés seulement** | Rejette les appels entrants pendant l'échéance Zen |
 
 La seconde carte demande deux choses, uniquement quand vous appuyez dessus, jamais au lancement :
@@ -115,6 +115,18 @@ continuent de fonctionner. Les numéros d'urgence et les trois contacts de confi
 toujours (fail-open en cas d'erreur ou de doute), et un appel entrant rejeté est inscrit au
 journal local des blocages. Pendant le Zen, Android passe en *Ne pas déranger* `PRIORITY` :
 la tuile allumée est normale, l'app rétablit le filtre précédent à l'échéance.
+
+### 🔒 Engagement et portée du Zen (1.9.0 Beta)
+
+Appuyer sur une puce de durée ouvre un dialogue avec deux choix : **quand la sortie est
+possible** (tout de suite / 30 min / 2 h / jusqu'à l'échéance — 30 min présélectionné) et
+**ce que le Zen protège** (appels sortants / appels entrants / les deux — sortants
+présélectionné). Pendant le délai choisi, arrêter ou raccourcir le Zen est refusé **même
+avec le code** ; les commandes de sortie de la portée choisie sont désactivées et l'app
+affiche « Sortie possible à HH:mm ». La désinstallation reste possible et le dialogue le
+dit. Aucune permission, aucun rôle, aucun service nouveau : simple préférence locale dans
+le DataStore privé, écrite atomiquement avec l'échéance. Une échéance, un propriétaire
+*Ne pas déranger*, une alarme.
 
 ### 📇 Cercle de confiance (whitelist)
 Un onglet **Contacts** permet de désigner jusqu'à **3 personnes** dont les appels passent
@@ -516,7 +528,7 @@ Le tag créé est `v<versionName>` ; il faut incrémenter `versionName`/`version
 
 ## Tests
 
-138 tests unitaires couvrent la logique métier, sans dépendance Android au runtime :
+170 tests unitaires couvrent la logique métier, sans dépendance Android au runtime :
 
 | Suite | Couverture |
 |---|---|
@@ -537,9 +549,9 @@ Le tag créé est `v<versionName>` ; il faut incrémenter `versionName`/`version
 | `OnboardingStageTest` (11) | ordre des étapes : code → raccrochage → rôle → plein écran → app |
 | `ExampleUnitTest` (1) | contrôle de bon fonctionnement du lanceur de tests |
 
-Soit **138 tests** au total (le tableau ci-dessus liste les suites historiques ; les ajouts
-1.8.0/1.9.0 couvrent les frontières DND, la politique de filtrage des appels et les numéros
-d'urgence).
+Soit **170 tests** au total (le tableau ci-dessus liste les suites historiques ; les ajouts
+1.8.0/1.9.0 couvrent les frontières DND, la politique de filtrage, le délai et la portée du
+Zen, et les numéros d'urgence).
 
 ```bash
 ./gradlew :app:testDebugUnitTest

@@ -67,7 +67,7 @@ WHAT'S NEW - 1.8.0 (<= 500 characters)
 1.8.0: clearer call handling (the pause screen never places the call), Do Not Disturb boundaries restored after reboot, optional hang-up permission, Chinese and Hindi languages, notification and accessibility fixes.
 
 WHAT'S NEW - 1.9.0 Beta (ready, not submitted)
-1.9.0-beta: two separate Zen cards (outgoing / incoming), optional incoming-call filtering via the Call screening role, optional READ_CONTACTS used in memory only, rejected incoming calls logged locally, DND restore hardened after reboot.
+1.9.0-beta: two separate Zen cards (outgoing / incoming), optional incoming-call filtering via the Call screening role, optional READ_CONTACTS used in memory only, rejected incoming calls logged locally, DND restore hardened after reboot. Zen engagement: pick the exit delay and which calls Zen protects (outgoing / incoming / both).
 
 CATEGORY: Tools / Lifestyle
 AGE RATING: 3+ (IARC)
