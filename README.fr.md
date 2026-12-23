@@ -384,6 +384,7 @@ Google Play : **https://play.google.com/store/apps/details?id=com.instantpause.a
 # Vérifier l'intégrité du fichier téléchargé
 sha256sum InstantPause-1.9.0.apk
 sha256sum InstantPause-1.8.0.apk
+# 9a59bc055fac26317fa5d92377a3adb3be2b5fb65107c75bd705c1bcde1cfa41
 # a14c4808f15660304801b853c3850c27900cc8bdf98f01a671377a27434c2b29
 ```
 

@@ -26,6 +26,9 @@ Instant Pause 是一款开源 Android 应用，帮助你**抵御冲动的通话*
 可在应用中切换语言 —— **安全标签页 › 应用语言**（Android 13 及以上）—— 或前往
 **设置 › 应用 › Instant Pause › 语言**；否则应用会跟随手机语言。
 
+> **当前版本。** Google Play 提供 **1.8.0**（`versionCode 19`）。**1.9.0**（`versionCode 20`，`1.9.0`）
+> 已在 GitHub Releases 上发布。它新增了两张 Zen 卡片、可选来电过滤，以及下文所述的 Zen 退出延迟与范围。
+
 ---
 
 ## 目录
@@ -85,21 +88,53 @@ Instant Pause 是一款开源 Android 应用，帮助你**抵御冲动的通话*
   它尊重你的决定。
 - 如果访问权限被撤销，应用会如实说明，而不是假装一切正常。
 
+### 📵 两张 Zen 卡片与来电（1.9.0，可选）
+
+1.9.0 版将 Zen 界面分成**两张不同的卡片**，它们共享同一到期时间、同一勿扰模式所有者和同一转换闹钟：
+
+| 卡片 | 含义 |
+|---|---|
+| **Mode Zen — je préfère attendre avant d'appeler** | 拦截你自己拨出的电话（原有行为） |
+| **Appels entrants — contacts autorisés seulement** | 在 Zen 截止时间运行期间拒绝来电 |
+
+第二张卡片只在你点击它时才请求两项内容，绝不在启动时请求：
+
+- **通话筛选**角色（`ROLE_CALL_SCREENING`、`BIND_SCREENING_SERVICE`）—— Android 在响铃期间
+  绑定 `ZenCallScreeningService`，让应用可以放行或拒绝来电；
+- **`READ_CONTACTS`** —— 没有该权限，Android 不会把通讯录中已存号码的来电交给筛选应用。
+  查询在通话期间于内存中进行；通讯录绝不会被复制、建立索引、存储或传输。
+
+两者都是可选的，也可撤销。没有它们，第一张卡片及其他功能继续正常工作。
+紧急号码和三位信任联系人始终会被放行（任何错误或疑问时均放行），被拒绝的来电会写入本地拦截日志。
+由于 Android 在 Zen 期间将 `Do Not Disturb` 设为 `PRIORITY`，快捷设置磁贴亮起属于正常现象 ——
+应用会在截止时间恢复之前的过滤器。
+
+### 🔒 Zen 承诺与范围（1.9.0）
+
+点击任意时长按钮会打开一个对话框，其中有两个选择：**何时可以退出**
+（立即 / 30 分钟 / 2 小时 / 直到 Zen 结束 —— 默认选中 30 分钟）以及 **Zen 保护什么**
+（外拨通话 / 来电 / 两者 —— 默认选中外拨通话）。在所选延迟期间，即使输入代码也无法停止
+或缩短 Zen；所选范围的退出控件会被禁用，应用显示 "Exit allowed at HH:mm"。
+卸载仍然可行，对话框中也如实说明。不需要任何新权限、角色或服务：这只是应用私有 DataStore
+中的本地偏好，与 Zen 截止时间原子地一同写入。一个截止时间、一个勿扰模式所有者、一个闹钟。
+
 ### 📇 信任圈（白名单）
 **联系人**标签页让你指定最多 **3 位**联系人，他们的来电始终可以接通，
 即使正处于保护时段之中。
-- 联系人从 Android 通讯录中选取（**+** 按钮）：系统选择器只借出所选条目，
-  因此应用**绝不会**请求 `READ_CONTACTS` 权限，也不会读取通讯录的其余内容。
+- 联系人从 Android 通讯录中选取（**+** 按钮）：系统选择器只借出所选条目。
+  截至 1.8.0，应用从未请求过 `READ_CONTACTS`；自 **1.9.0** 起，仅当你开启
+  来电过滤（见下文）时才会请求该权限，且通讯录只在通话时于内存中查询，
+  绝不复制或存储。
 - `1 / 3` 计数器会一直显示；达到 3 位时，添加按钮消失。
 - 与停用时段一样，**添加或移除**联系人需要输入代码：这是会改变保护状态的操作。
 - 比较在 **E.164** 格式下进行，因此 `06 12 34 56 78`、`+33 6 12 34 56 78` 和
   `0033612345678` 会被识别为同一个号码（通过 `libphonenumber`）。
 - 被允许的通话**最长为 3 分钟**：一个浮动胶囊会显示"剩余时间"和
   计时器（`2:59 / 3:00`），通知中会重复显示，并在 0:30 和 0:00 时振动提醒。
-  倒计时从**接通**时开始（响铃时间不计入通话时长），到 0:00 时，
-  通过 `ANSWER_PHONE_CALLS` 权限**自动挂断**通话。
-  该权限是**必需的**：安装期间会请求它，没有它应用将无法打开，
-  否则 3 分钟限制就只是一句视觉提醒。
+  倒计时从**接通**时开始（响铃时间不计入通话时长），到 0:00 时，如果已授予
+  `ANSWER_PHONE_CALLS` 权限，通话会**自动挂断**。该权限是**可选的**：安装时会请求，
+  可以拒绝，之后也可在安全标签页中授予。没有它，3 分钟限制仍会保留为
+  视觉提醒（胶囊、通知、振动）。
 
 ### 🌬️ 暂停界面
 当通话被拦截时，会显示一个全屏界面（即使处于锁屏状态）：
@@ -308,15 +343,23 @@ app/src/main/java/com/instantpause/app/
 
 ### 下载
 
-最新的签名版本可在 **[Releases](../../releases/latest)** 中获取：
+最新的签名 APK 可在 **[Releases](../../releases/latest)** 中获取：
 
-**[⬇ InstantPause-1.8.0](../../releases/download/v1.8.0/InstantPause-1.8.0.apk)** - Android 10+
+**[⬇ InstantPause-1.9.0](../../releases/download/v1.9.0/InstantPause-1.9.0.apk)** - 6.8 MB · Android 10+
+
+上一版本是 **[⬇ InstantPause-1.8.0](../../releases/download/v1.8.0/InstantPause-1.8.0.apk)** - Android 10+。
+两者使用相同的包名 `com.instantpause.app` 和相同的签名密钥，因此 1.9.0 可直接覆盖安装
+1.8.0 并保留你的数据。Debug 构建使用 `com.instantpause.app.debug`，可以共存。
 
 > 1.8.0 已在 **Google Play 上线**。其签名 APK 也已附在 `v1.8.0` 发布页中，仍是直接下载渠道。
 
+Google Play：**https://play.google.com/store/apps/details?id=com.instantpause.app**（1.8.0）。
+
 ```bash
 # 校验下载文件的完整性
+sha256sum InstantPause-1.9.0.apk
 sha256sum InstantPause-1.8.0.apk
+# 9a59bc055fac26317fa5d92377a3adb3be2b5fb65107c75bd705c1bcde1cfa41
 # a14c4808f15660304801b853c3850c27900cc8bdf98f01a671377a27434c2b29
 ```
 
@@ -476,7 +519,7 @@ signing.keyPassword=…
 
 ## 测试
 
-122 个单元测试覆盖业务逻辑，运行时无任何 Android 依赖：
+170 个单元测试覆盖业务逻辑，运行时无任何 Android 依赖：
 
 | 测试套件 | 覆盖范围 |
 |---|---|
@@ -497,7 +540,7 @@ signing.keyPassword=…
 | `OnboardingStageTest`（11） | 步骤顺序：代码 → 挂断 → 角色 → 全屏 → 应用 |
 | `ExampleUnitTest`（1） | 测试运行器的基本检查 |
 
-合计 **122 个测试**。
+合计 **170 个测试**（上表列出的是历史测试套件；1.8.0/1.9.0 的新增测试覆盖勿扰边界、通话筛选策略、Zen 退出延迟、Zen 范围及紧急号码匹配）。
 
 ```bash
 ./gradlew :app:testDebugUnitTest
@@ -518,6 +561,8 @@ signing.keyPassword=…
 | 权限 | 原因 |
 |---|---|
 | `BIND_CALL_REDIRECTION_SERVICE` | 访问 Telecom 流程（通过系统角色授予，而非由用户授予） |
+| `BIND_SCREENING_SERVICE` *(1.9.0)* | 通话筛选角色：Zen 模式生效期间允许或拒绝来电 |
+| `READ_CONTACTS` *(1.9.0，可选)* | 让 Android 将来电中的已存联系人转交给筛选服务 —— 仅在通话时于内存中查询 |
 | `POST_NOTIFICATIONS` | 单次拦截提醒 |
 | `VIBRATE` | 暂停界面上的触觉反馈 |
 | `SYSTEM_ALERT_WINDOW` | 在拨号界面之上显示暂停界面 |
