@@ -15,15 +15,16 @@
 | Services Google Play (GMS) | **Aucun** (pas de `play-services`, Firebase, billing, ads, analytics) | Compatible Huawei / Xiaomi / OPPO / vivo / Honor sans adaptation |
 | Bibliothèques natives (`.so`) | **Aucune** (Kotlin + Compose pur) | 64 bits et pages 16 Ko (exigence Galaxy Store depuis le 01/07/2026) OK par construction — à confirmer sur l'APK final |
 | `minSdk` / `targetSdk` | 29 (Android 10) / 37 | Au-dessus des minimums de toutes les boutiques |
-| Format | **APK signé** requis (pas d'AAB) | `assembleRelease` avec `keystore/cooldown-release.jks` — **à autoriser** (aucun build release n'a été fait à ce jour) |
+| Format | **APK signé** requis (pas d'AAB) | `assembleRelease` avec `keystore/cooldown-release.jks` — build release signé disponible localement, **rien de déposé à ce jour** |
 | Permissions sensibles | `ANSWER_PHONE_CALLS`, `SYSTEM_ALERT_WINDOW`, `USE_FULL_SCREEN_INTENT`, `ACCESS_NOTIFICATION_POLICY`, `FOREGROUND_SERVICE_SPECIAL_USE`, `SCHEDULE_EXACT_ALARM`, `RECEIVE_BOOT_COMPLETED` | Déclaration de permissions obligatoire sur chaque boutique ; les OEM chinois sont stricts sur le démarrage auto / service persistant |
 | Politique de confidentialité | Publique et en ligne | URL à fournir partout |
 | Icône 512×512 | `app/src/main/ic_launcher-playstore.png` | OK |
 | Captures d'écran | **Absentes du dépôt** | À produire : 4 à 8 captures (Samsung : ratio 2:1, min 4) |
 
-> ⚠️ **Version à publier** : 1.8.0 (`versionCode 19`, corrections P0 + audits) recommandée
-> plutôt que 1.7.0 encore en revue Play. La même clé de signature (`cooldown-release.jks`)
-> doit être utilisée partout pour que les mises à jour fonctionnent.
+> ⚠️ **Version à publier** : la **1.9.0 Beta** (`versionCode 20`) est en préparation dans
+> la branche `feat/1.9.0-beta-dnd` ; la 1.8.0 (`versionCode 19`) reste la dernière stable
+> publiée. La même clé de signature (`cooldown-release.jks`) doit être utilisée partout
+> pour que les mises à jour fonctionnent. Rien n'est soumis pour l'instant.
 
 ---
 
@@ -68,6 +69,11 @@
 - **Revue** : 1 à 3 jours ouvrés.
 - **Limite** : les téléphones **HarmonyOS NEXT** n'exécutent pas les APK Android — l'APK
   touche les appareils Huawei Android / HarmonyOS 4 et antérieurs.
+- **État au 23/12/2026** : vérification d'identité **approuvée** (email du 22/12) ; app
+  `Instant Pause` **créée** dans AppGallery Connect (APK Android, mobile phone,
+  `English (US)`, App ID `120417375`, onglet Android, statut *Draft/Unsubmitted*). Le nom
+  de package reste `--` tant qu'aucun APK n'est déposé. **Aucune fiche, aucun asset,
+  aucune soumission** : finaliser la 1.9.0 Beta d'abord.
 
 ## 3. Xiaomi GetApps
 
@@ -125,17 +131,20 @@
 
 ## 6. Prérequis à réunir avant tout envoi
 
-- [ ] **APK release signé** (1.8.0 / `versionCode 19`) avec `keystore/cooldown-release.jks`
-      → nécessite d'autoriser `assembleRelease` (interdit jusqu'ici) ou de le produire
-      soi-même.
+- [ ] **APK release signé** (1.9.0 Beta / `versionCode 20`) avec `keystore/cooldown-release.jks`
+      → build local déjà disponible ; ne rien déposer avant décision explicite.
+- [x] **Compte Huawei** : vérification d'identité approuvée, app `Instant Pause` créée
+      (App ID `120417375`, statut *Draft/Unsubmitted*, 23/12/2026).
+- [ ] **Comptes développeur** : Samsung (bloqué : statut commercial + D‑U‑N‑S), Xiaomi,
+      vivo, Honor, OPPO (licences commerciales requises, non disponibles).
 - [ ] **4 à 8 captures d'écran** (écran de pause, plage horaire, contacts de confiance,
       onglet Sécurité) — ratio 2:1 pour Samsung, ≤ 2 Mo pour Xiaomi.
 - [ ] Textes de fiche : réutiliser `docs/FICHE-PLAY.md` (FR) et `docs/description-EN.txt`
       (EN) — prévoir une version anglaise comme langue par défaut hors France.
 - [ ] Justifications de permissions : déjà rédigées dans `docs/FICHE-PLAY.md`, à adapter au
       formulaire de chaque boutique.
-- [ ] Comptes développeur : Samsung, Huawei ID, Xiaomi, vivo, Honor (chacun avec
-      vérification d'identité ; prévoir pièce d'identité et justificatif de domicile).
+- [ ] Comptes développeur restants : Samsung, Xiaomi, vivo, Honor, OPPO (vérification
+      d'identité et pièces demandées ; voir §1 et §3–4 pour les blocages connus).
 - [ ] Confirmer que la piste de test Play / la version 1.7.0 en revue n'est pas impactée
       (aucun changement de `applicationId`, même clé de signature).
 
