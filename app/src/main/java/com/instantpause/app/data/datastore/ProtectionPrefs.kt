@@ -54,7 +54,22 @@ class ProtectionPrefs @Inject constructor(
 
     suspend fun getEmergencyUntil(): Long = data.first()[EMERGENCY_UNTIL] ?: 0L
     suspend fun setEmergencyUntil(v: Long) { dataStore.edit { it[EMERGENCY_UNTIL] = v } }
-    suspend fun clearEmergency() { dataStore.edit { it.remove(EMERGENCY_UNTIL) } }
+    suspend fun clearEmergency() {
+        dataStore.edit {
+            it.remove(EMERGENCY_UNTIL)
+            it.remove(ZEN_EXIT_AFTER)
+        }
+    }
+
+    // === Délai de sortie du mode Zen (1.9.0 Beta) ===
+    //
+    // Instant mural absolu, même base que `emergency_until_wall_ms` : survive au
+    // redémarrage. 0 / clé absente = sortie immédiate. `clearEmergency()` l'efface
+    // aussi, ce qui couvre `cancelZenMode()` et `stopIncomingSilence()`.
+    val zenExitAfter: Flow<Long> = data.map { it[ZEN_EXIT_AFTER] ?: 0L }.distinctUntilChanged()
+
+    suspend fun getZenExitAfter(): Long = data.first()[ZEN_EXIT_AFTER] ?: 0L
+    suspend fun setZenExitAfter(v: Long) { dataStore.edit { it[ZEN_EXIT_AFTER] = v } }
 
     // === Message personnalisé de l'écran de pause ===
     //
@@ -205,6 +220,7 @@ class ProtectionPrefs @Inject constructor(
 
     private companion object {
         val EMERGENCY_UNTIL = longPreferencesKey("emergency_until_wall_ms")
+        val ZEN_EXIT_AFTER = longPreferencesKey("zen_exit_after_wall_ms")
         val PAUSE_MESSAGE = stringPreferencesKey("pause_message")
         val ROLE_REVOKED = booleanPreferencesKey("role_revoked")
         val HELP_BANNER_DISMISSED = booleanPreferencesKey("help_banner_dismissed")

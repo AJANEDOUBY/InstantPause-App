@@ -40,6 +40,29 @@ class ProtectionPrefsTest {
 
         assertEquals("", p.getPauseMessage())
     }
+
+    @Test
+    fun `l'echeance de sortie survit a une relecture du DataStore`() = runTest {
+        val p = prefs()
+        assertEquals(0L, p.getZenExitAfter())
+
+        p.setZenExitAfter(1_700_000_000_000L)
+
+        assertEquals(1_700_000_000_000L, p.getZenExitAfter())
+        assertEquals(1_700_000_000_000L, p.zenExitAfter.first())
+    }
+
+    @Test
+    fun `effacer l'urgence efface aussi l'echeance de sortie`() = runTest {
+        val p = prefs()
+        p.setEmergencyUntil(1_800_000_000_000L)
+        p.setZenExitAfter(1_700_000_000_000L)
+
+        p.clearEmergency()
+
+        assertEquals(0L, p.getEmergencyUntil())
+        assertEquals(0L, p.getZenExitAfter())
+    }
 }
 
 private class FakeDataStore<T>(initial: T) : DataStore<T> {
