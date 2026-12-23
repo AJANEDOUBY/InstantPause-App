@@ -3,7 +3,7 @@
 
 **English** · [Español](#política-de-privacidad--instant-pause) · [Français](#politique-de-confidentialité--instant-pause)
 
-**Last updated: 22 November 2026**
+**Last updated: 23 December 2026**
 
 Instant Pause (`com.instantpause.app`) is an Android app that helps you resist impulsive calls.
 This policy explains, plainly, what data the app uses and what it does not do with it.
@@ -40,15 +40,27 @@ non-rooted device.
 
 ### Allowed contacts
 
-You pick a contact with the **Android contact picker**. The app does **not** request the
-`READ_CONTACTS` permission: Android only hands it the entry you explicitly selected. The full
-address book stays out of the app's reach.
+You pick a contact with the **Android contact picker**, and only the entry you explicitly selected
+is stored locally. Up to and including 1.8.0 the app never requested `READ_CONTACTS`.
+
+From **1.9.0 Beta**, if you switch on *Incoming calls — contacts only* in Zen mode, the app asks
+for `READ_CONTACTS` (and for the **Call screening** role, see below). This is an Android constraint:
+calls from numbers already saved in your address book are not submitted to a screening app unless
+it holds that permission. The check happens **in memory, at the moment of the incoming call**, to
+decide whether the caller is one of your contacts. The app does not copy, index, store or transmit
+your address book, and no contact data is added to the local tables above. Refusing the permission
+leaves the rest of the app working; only calls from saved contacts cannot be filtered.
 
 ### The call identifier
 
 To decide whether a call should be intercepted, the app receives the dialled number from Android,
 at the time of the call, through the **Call redirection** role you granted. That number is
 analysed in memory, then kept in the local log described above. It is not transmitted to anyone.
+
+With the **Call screening** role (1.9.0 Beta, optional), Android also hands over the incoming
+caller's number during the ring. The same rules apply: analysed in memory, and — only when the
+call is actually rejected — written to the local block log. Emergency numbers and your three
+trusted contacts are always let through.
 
 ### The silent mode
 
@@ -71,13 +83,17 @@ The app does not override those rules and does not promise that a given app will
 - **No analytics, no crash reporting, no advertising SDK.**
 - **No sharing with third parties.** No data is sold, rented or transmitted.
 - **No advertising, no profiling.**
-- **No access** to your SMS, location, microphone, camera or address book.
+- **No access** to your SMS, location, microphone or camera. From 1.9.0 Beta, the address book is
+  queried **in memory only** when you opt into incoming-call filtering, as described above; nothing
+  from it is copied or sent anywhere.
 
 ## 4. Permissions requested and why
 
 | Permission | Why |
 |---|---|
 | **Call redirection** role (Telecom) | Intercept the outgoing call to show the pause screen |
+| **Call screening** role (Telecom) *(1.9.0 Beta, optional)* | Decide, during the ring, whether to reject an incoming call while Zen mode is active. Asked only from the *Incoming calls* card |
+| `READ_CONTACTS` *(1.9.0 Beta, optional)* | Let Android submit calls from saved contacts to the screening service. Used in memory at call time only; the address book is never copied, stored or transmitted |
 | `ANSWER_PHONE_CALLS` *(optional)* | Automatically hang up at 3 minutes a call to an allowed contact. If refused, blocking and the timer still work; only the automatic hang-up is off |
 | `SYSTEM_ALERT_WINDOW` / `USE_FULL_SCREEN_INTENT` | Show the pause screen over the call screen or the lock screen |
 | `POST_NOTIFICATIONS` / `VIBRATE` | Persistent protection notification and haptic feedback |
@@ -89,7 +105,8 @@ The app does not override those rules and does not promise that a given app will
 Each permission can be revoked in the Android settings. Removing the Call redirection role disables
 the protection itself: this is deliberate, the app cannot prevent it. The optional hang-up
 permission can be refused or removed without affecting blocking; only the automatic end of the
-call is lost.
+call is lost. Removing the Call screening role or `READ_CONTACTS` disables incoming-call filtering
+only — outgoing blocking, Zen mode, time windows and the trusted circle keep working.
 
 ## 5. Retention
 
@@ -133,7 +150,7 @@ state so explicitly before activation.
 
 [English](#privacy-policy--instant-pause) · **Español** · [Français](#politique-de-confidentialité--instant-pause)
 
-**Última actualización: 22 de noviembre de 2026**
+**Última actualización: 23 de diciembre de 2026**
 
 Instant Pause (`com.instantpause.app`) es una aplicación Android que te ayuda a resistir las
 llamadas impulsivas. Esta política explica, sin rodeos, qué datos utiliza la aplicación y qué no
@@ -171,9 +188,18 @@ no pueden leer en un dispositivo no rooteado.
 
 ### Los contactos autorizados
 
-Eliges un contacto con el **selector de contactos de Android**. La aplicación **no** solicita el
-permiso `READ_CONTACTS`: Android solo le entrega la ficha que has designado explícitamente. La
-agenda completa queda fuera del alcance de la aplicación.
+Eliges un contacto con el **selector de contactos de Android** y solo se guarda localmente la
+ficha que has designado explícitamente. Hasta la 1.8.0 inclusive, la aplicación nunca solicitó
+`READ_CONTACTS`.
+
+Desde la **1.9.0 Beta**, si activas *Llamadas entrantes: solo contactos* en el modo Zen, la
+aplicación pide `READ_CONTACTS` (y el rol **Filtrado de llamadas**, más abajo). Es una limitación
+de Android: las llamadas de números guardados en la agenda no se entregan a una app de filtrado si
+no tiene ese permiso. La comprobación se hace **en memoria, en el momento de la llamada entrante**,
+para saber si quien llama es uno de tus contactos. La aplicación no copia, indexa, guarda ni
+transmite tu agenda, y no añade ningún dato de contactos a las tablas locales anteriores.
+Rechazar el permiso no afecta al resto: solo las llamadas de contactos guardados dejan de poder
+filtrarse.
 
 ### El identificador de llamada
 
@@ -181,6 +207,11 @@ Para decidir si una llamada debe interceptarse, la aplicación recibe de Android
 en el momento de la llamada, mediante el rol **Redirección de llamadas** que has concedido. Ese
 número se analiza en memoria y luego se conserva en el registro local descrito arriba. No se
 transmite a nadie.
+
+Con el rol **Filtrado de llamadas** (1.9.0 Beta, opcional), Android también entrega el número de
+quien llama mientras suena. Se aplican las mismas reglas: se analiza en memoria y, solo si la
+llamada se rechaza de verdad, se escribe en el registro local de bloqueos. Los números de
+emergencia y tus tres contactos de confianza pasan siempre.
 
 ### El modo silencioso
 
@@ -204,13 +235,17 @@ La aplicación no modifica esas reglas y no promete que una aplicación concreta
 - **Sin analítica, sin informes de fallos, sin SDK publicitario.**
 - **Ningún intercambio con terceros.** Ningún dato se vende, se alquila ni se transmite.
 - **Sin publicidad, sin perfilado.**
-- **Ningún acceso** a tus SMS, tu ubicación, tu micrófono, tu cámara ni tu agenda.
+- **Ningún acceso** a tus SMS, tu ubicación, tu micrófono ni tu cámara. Desde la 1.9.0 Beta, la
+  agenda se consulta **solo en memoria** si activas el filtrado de llamadas entrantes, como se
+  explica arriba; no se copia ni se envía nada.
 
 ## 4. Permisos solicitados y motivos
 
 | Permiso | Motivo |
 |---|---|
 | Rol **Redirección de llamadas** (Telecom) | Interceptar la llamada saliente para mostrar la pantalla de pausa |
+| Rol **Filtrado de llamadas** (Telecom) *(1.9.0 Beta, opcional)* | Decidir, mientras suena, si se rechaza una llamada entrante con el modo Zen activo. Se pide solo desde la tarjeta *Llamadas entrantes* |
+| `READ_CONTACTS` *(1.9.0 Beta, opcional)* | Permitir que Android entregue al servicio de filtrado las llamadas de contactos guardados. Uso en memoria, solo durante la llamada; la agenda nunca se copia, guarda ni transmite |
 | `ANSWER_PHONE_CALLS` *(opcional)* | Colgar automáticamente a los 3 minutos una llamada a un contacto autorizado. Si se rechaza, el bloqueo y el temporizador siguen funcionando; solo se pierde el colgado automático |
 | `SYSTEM_ALERT_WINDOW` / `USE_FULL_SCREEN_INTENT` | Mostrar la pantalla de pausa sobre la pantalla de llamada o de bloqueo |
 | `POST_NOTIFICATIONS` / `VIBRATE` | Notificación permanente de la protección y respuestas hápticas |
@@ -222,7 +257,9 @@ La aplicación no modifica esas reglas y no promete que una aplicación concreta
 Cada permiso puede retirarse desde los ajustes de Android. Retirar el rol de Redirección de
 llamadas desactiva la protección: es voluntario, la aplicación no puede impedirlo. El permiso de
 colgado es opcional y puede rechazarse o retirarse sin afectar al bloqueo; solo se pierde el fin
-automático de la llamada.
+automático de la llamada. Retirar el rol de Filtrado de llamadas o `READ_CONTACTS` desactiva
+únicamente el filtrado entrante: el bloqueo saliente, el modo Zen, las franjas y los contactos de
+confianza siguen funcionando.
 
 ## 5. Plazo de conservación
 
@@ -270,7 +307,7 @@ sincronización opcional), lo indicaría explícitamente antes de activarse.
 
 [English](#privacy-policy--instant-pause) · [Español](#política-de-privacidad--instant-pause) · **Français**
 
-**Dernière mise à jour : 22 novembre 2026**
+**Dernière mise à jour : 23 décembre 2026**
 
 Instant Pause (`com.instantpause.app`) est une application Android qui vous aide à résister aux
 appels impulsifs. Cette politique explique, sans détour, quelles données l'application utilise et
@@ -308,9 +345,18 @@ applications ne peuvent pas lire sur un appareil non rooté.
 
 ### Les contacts autorisés
 
-Vous choisissez un contact avec le **sélecteur de contacts d'Android**. L'application ne demande
-**pas** la permission `READ_CONTACTS` : Android ne lui transmet que la fiche que vous avez
-explicitement désignée. Le répertoire complet reste hors de portée de l'application.
+Vous choisissez un contact avec le **sélecteur de contacts d'Android** : seule la fiche que vous
+avez explicitement désignée est enregistrée localement. Jusqu'à la 1.8.0 incluse, l'application
+ne demandait jamais `READ_CONTACTS`.
+
+Depuis la **1.9.0 Beta**, si vous activez *Appels entrants — contacts autorisés seulement* dans le
+mode Zen, l'application demande `READ_CONTACTS` (et le rôle **Filtrage des appels**, plus bas).
+C'est une contrainte d'Android : les appels provenant de numéros enregistrés dans le carnet ne
+sont pas soumis à une application de filtrage sans cette permission. La vérification se fait
+**en mémoire, au moment de l'appel entrant**, pour savoir si l'appelant fait partie de vos
+contacts. L'application ne copie, n'indexe, ne stocke ni ne transmet votre carnet, et n'ajoute
+aucune donnée de contact aux tables locales ci-dessus. Refuser la permission ne change rien au
+reste : seuls les appels des contacts enregistrés ne peuvent plus être filtrés.
 
 ### L'identifiant d'appel
 
@@ -318,6 +364,11 @@ Pour décider si un appel doit être intercepté, l'application reçoit de la pa
 composé, au moment de l'appel, via le rôle **Redirection d'appels** que vous avez accordé. Ce
 numéro est analysé en mémoire, puis conservé dans le journal local décrit ci-dessus. Il n'est
 transmis à personne.
+
+Avec le rôle **Filtrage des appels** (1.9.0 Beta, facultatif), Android transmet aussi le numéro de
+l'appelant pendant la sonnerie. Mêmes règles : analysé en mémoire et, uniquement si l'appel est
+effectivement rejeté, inscrit dans le journal local des blocages. Les numéros d'urgence et vos
+trois contacts de confiance passent toujours.
 
 ### Le mode silencieux
 
@@ -341,13 +392,17 @@ L'application ne contourne pas ces règles et ne promet pas qu'une application d
 - **Aucun analytics, aucun rapport de crash, aucun SDK publicitaire.**
 - **Aucun partage avec un tiers.** Aucune donnée n'est vendue, louée ni transmise.
 - **Aucune publicité, aucun profilage.**
-- **Aucun accès** à vos SMS, votre position, votre micro, votre caméra ou votre répertoire.
+- **Aucun accès** à vos SMS, votre position, votre micro ou votre caméra. Depuis la 1.9.0 Beta, le
+  carnet d'adresses est consulté **en mémoire uniquement** si vous activez le filtrage des appels
+  entrants, comme expliqué ci-dessus ; rien n'en est copié ni envoyé.
 
 ## 4. Permissions demandées et raisons
 
 | Permission | Pourquoi |
 |---|---|
 | Rôle **Redirection d'appels** (Telecom) | Intercepter l'appel sortant pour afficher l'écran de pause |
+| Rôle **Filtrage des appels** (Telecom) *(1.9.0 Beta, facultatif)* | Décider, pendant la sonnerie, du rejet d'un appel entrant lorsque le mode Zen est actif. Demandé uniquement depuis la carte *Appels entrants* |
+| `READ_CONTACTS` *(1.9.0 Beta, facultative)* | Permettre à Android de soumettre au service de filtrage les appels des numéros enregistrés. Utilisée en mémoire, pendant l'appel uniquement ; le carnet n'est jamais copié, stocké ni transmis |
 | `ANSWER_PHONE_CALLS` *(facultative)* | Raccrocher automatiquement à 3 minutes un appel vers un contact autorisé. Refusée, le blocage et le minuteur fonctionnent toujours ; seule la coupure automatique est désactivée |
 | `SYSTEM_ALERT_WINDOW` / `USE_FULL_SCREEN_INTENT` | Afficher l'écran de pause par-dessus l'écran d'appel ou de verrouillage |
 | `POST_NOTIFICATIONS` / `VIBRATE` | Notification permanente de la protection et retours haptiques |
@@ -359,7 +414,9 @@ L'application ne contourne pas ces règles et ne promet pas qu'une application d
 Chaque permission peut être retirée depuis les réglages Android. Retirer le rôle Redirection
 d'appels désactive la protection elle-même : c'est volontaire, l'application ne peut pas vous en
 empêcher. La permission de raccrochage est facultative : la refuser ou la retirer ne change rien au
-blocage, seule la coupure automatique de l'appel est perdue.
+blocage, seule la coupure automatique de l'appel est perdue. Retirer le rôle Filtrage des appels
+ou `READ_CONTACTS` ne désactive que le filtrage entrant : blocage sortant, mode Zen, plages et
+contacts de confiance continuent de fonctionner.
 
 ## 5. Durée de conservation
 

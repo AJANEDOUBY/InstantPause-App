@@ -1,4 +1,4 @@
-﻿STORE: Huawei AppGallery
+STORE: Huawei AppGallery
 LANGUAGE: English (en-US)
 APP TITLE: Instant Pause
 
@@ -19,20 +19,20 @@ Instant Pause exists for that minute.
 <b>Phone calls only:</b> WhatsApp, Signal, Telegram and Messenger calls are not
 intercepted.
 
-â€¢ You choose time windows (for example 10 p.m. - 7 a.m., every day).
-â€¢ Any outgoing SIM call during a window opens the pause screen instead of dialling.
-â€¢ A Zen mode can block calls on demand, for 4 to 12 hours.
-â€¢ Three trusted contacts can always be reached: their call is automatically cut
+• You choose time windows (for example 10 p.m. - 7 a.m., every day).
+• Any outgoing SIM call during a window opens the pause screen instead of dialling.
+• A Zen mode can block calls on demand, for 4 to 12 hours.
+• Three trusted contacts can always be reached: their call is automatically cut
 at 3 minutes.
 
 WHAT MAKES IT DIFFERENT
 
-â€¢ The protection code is created cold, before anything else, and is never stored
+• The protection code is created cold, before anything else, and is never stored
 in clear text.
-â€¢ Cutting a window or removing an allowed contact requires that code.
-â€¢ No account. No ads. No analytics. No server.
-â€¢ The app does not ask for permission to read your contacts: you pick one contact
-with Android's own picker, and only that entry is stored.
+• Cutting a window or removing an allowed contact requires that code.
+• No account. No ads. No analytics. No server.
+• Your 3 trusted contacts are picked with Android's own picker; only those entries are stored.
+In 1.9.0, optional contact access is used in memory only during incoming-call filtering.
 
 EMERGENCY NUMBERS ARE NEVER BLOCKED
 
@@ -66,6 +66,9 @@ A code fix, a doubt, a crash: write to janedouby@gmail.com.
 WHAT'S NEW - 1.8.0 (<= 500 characters)
 1.8.0: clearer call handling (the pause screen never places the call), Do Not Disturb boundaries restored after reboot, optional hang-up permission, Chinese and Hindi languages, notification and accessibility fixes.
 
+WHAT'S NEW - 1.9.0 Beta (ready, not submitted)
+1.9.0-beta: two separate Zen cards (outgoing / incoming), optional incoming-call filtering via the Call screening role, optional READ_CONTACTS used in memory only, rejected incoming calls logged locally, DND restore hardened after reboot.
+
 CATEGORY: Tools / Lifestyle
 AGE RATING: 3+ (IARC)
 KEYWORDS / TAGS: call blocker, pause, zen, wellbeing
@@ -83,7 +86,7 @@ USE_FULL_SCREEN_INTENT / SYSTEM_ALERT_WINDOW: shows the pause screen over the di
 ACCESS_NOTIFICATION_POLICY: enables Do Not Disturb during a Zen period and restores the previous state when it ends.
 POST_NOTIFICATIONS: one alert when a call is blocked.
 RECEIVE_BOOT_COMPLETED / SCHEDULE_EXACT_ALARM: re-arms the protection boundaries (window start/end, Zen expiry) after a reboot.
-No READ_CONTACTS permission: a trusted contact is chosen with Android's own picker and only that entry is stored.
+READ_CONTACTS (optional, 1.9.0): lets Android deliver calls from saved contacts to the Call screening service. In-memory lookup at call time only; the address book is never copied, stored or transmitted. Refusing it disables only incoming-call filtering.
 
 SCREENSHOTS TO UPLOAD (in this order)
 1. 01_home.png - Windows tab, Zen mode

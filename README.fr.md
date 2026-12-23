@@ -19,10 +19,15 @@ plage protégée : réessayez après. L’appel intercepté ne peut pas être re
 
 Pas de blocage d'urgence, pas de surveillance, pas de serveur : tout reste sur votre téléphone.
 
-L'interface est disponible en **anglais (par défaut), français et espagnol**. La langue se
-choisit dans l'app — **onglet Sécurité › Langue de l'application** (Android 13 et plus) — ou
-dans **Réglages › Applications › Instant Pause › Langue** ; sinon l'app suit la langue du
-téléphone.
+L'interface est disponible en **anglais (par défaut), français, espagnol, chinois et hindi**. La
+langue se choisit dans l'app — **onglet Sécurité › Langue de l'application** (Android 13 et
+plus) — ou dans **Réglages › Applications › Instant Pause › Langue** ; sinon l'app suit la
+langue du téléphone.
+
+> **Versions en cours.** Google Play diffuse la **1.8.0** (`versionCode 19`). La **1.9.0 Beta**
+> (`versionCode 20`, `1.9.0-beta`) est une pré-release GitHub distincte, installée pour les
+> tests sous `com.instantpause.app.debug`. C'est elle qui apporte les deux cartes Zen et le
+> filtrage facultatif des appels entrants décrits plus bas.
 
 ---
 
@@ -87,12 +92,38 @@ une plage ou un mode Zen, puis rétablit le réglage sonore précédent à la fi
   réactive **pas** avant la fin de la plage : votre décision est respectée.
 - Si l'accès est retiré, l'app le dit au lieu de faire semblant.
 
+### 📵 Deux cartes Zen et appels entrants (1.9.0 Beta, facultatif)
+
+La 1.9.0 Beta sépare l'écran Zen en **deux cartes distinctes** qui partagent la même échéance,
+le même propriétaire du mode *Ne pas déranger* et la même alarme de transition :
+
+| Carte | Signification |
+|---|---|
+| **Mode Zen — je n'appelle pas** | Bloque vos propres appels sortants (comportement historique) |
+| **Appels entrants — contacts autorisés seulement** | Rejette les appels entrants pendant l'échéance Zen |
+
+La seconde carte demande deux choses, uniquement quand vous appuyez dessus, jamais au lancement :
+
+- le rôle **Filtrage des appels** (`ROLE_CALL_SCREENING`, `BIND_SCREENING_SERVICE`) : Android
+  lie `ZenCallScreeningService` pendant la sonnerie pour laisser passer ou rejeter l'appel ;
+- **`READ_CONTACTS`** : Android ne soumet pas à une application de filtrage les appels des
+  numéros enregistrés dans le carnet sans cette permission. La recherche se fait en mémoire
+  pendant l'appel ; le carnet n'est jamais copié, indexé, stocké ni transmis.
+
+Les deux sont facultatifs et révocables. Sans eux, la première carte et tout le reste
+continuent de fonctionner. Les numéros d'urgence et les trois contacts de confiance passent
+toujours (fail-open en cas d'erreur ou de doute), et un appel entrant rejeté est inscrit au
+journal local des blocages. Pendant le Zen, Android passe en *Ne pas déranger* `PRIORITY` :
+la tuile allumée est normale, l'app rétablit le filtre précédent à l'échéance.
+
 ### 📇 Cercle de confiance (whitelist)
 Un onglet **Contacts** permet de désigner jusqu'à **3 personnes** dont les appels passent
 toujours, même en pleine plage de protection.
 - Le contact est choisi dans le répertoire Android (bouton **+**) : le sélecteur système
-  ne prête que la fiche choisie, l'app ne demande donc **jamais** la permission
-  `READ_CONTACTS` et ne lit pas le reste du carnet.
+  ne prête que la fiche choisie. Jusqu'à la 1.8.0, l'app ne demandait jamais
+  `READ_CONTACTS` ; depuis la **1.9.0 Beta**, la permission n'est demandée **que** si vous
+  activez le filtrage des appels entrants (voir plus bas), et le carnet est consulté en
+  mémoire pendant l'appel, jamais copié ni stocké.
 - Le compteur `1 / 3` reste visible ; à 3, le bouton d'ajout disparaît.
 - Comme couper une plage, **ajouter ou retirer** un contact exige le code : c'est une
   action qui modifie la protection.
@@ -314,18 +345,20 @@ Aucune dépendance réseau, aucun analytics, aucun compte.
 
 ### Téléchargement
 
-La dernière version signée est disponible dans les **[Releases](../../releases/latest)** :
+Le dernier APK signé **stable** est dans les **[Releases](../../releases/latest)** :
 
-**[⬇ InstantPause-1.6.0](../../releases/download/v1.6.0/InstantPause-1.6.0.apk)** - 6,7 Mo · Android 10+
+**[⬇ InstantPause-1.8.0](../../releases/download/v1.8.0/InstantPause-1.8.0.apk)** - 6,7 Mo · Android 10+
 
-> La 1.7.0 est en cours de déploiement sur Google Play. Son APK sera joint à la release
-> `v1.7.0` après la revue ; d'ici là, le téléchargement GitHub ci-dessus est le dernier APK
-> signé (1.6.0).
+La **1.9.0 Beta** est une pré-release distincte, pas une mise à jour du Play :
+**[⬇ InstantPause-1.9.0-beta.apk](../../releases/download/v1.9.0-beta/InstantPause-1.9.0-beta.apk)**.
+Elle s'installe sous `com.instantpause.app.debug` et peut donc coexister avec la version Play.
+
+Google Play : **https://play.google.com/store/apps/details?id=com.instantpause.app** (1.8.0).
 
 ```bash
 # Vérifier l'intégrité du fichier téléchargé
-sha256sum InstantPause-1.6.0.apk
-# e4c7dde1d3e6a89be20dde68449560fbad13f2e1cb93c42ccd30b42256920af3
+sha256sum InstantPause-1.8.0.apk
+sha256sum InstantPause-1.9.0-beta.apk
 ```
 
 > 🔄 **Paquet renommé en 1.4.0** : les versions 1.3.x et antérieures utilisaient
@@ -483,7 +516,7 @@ Le tag créé est `v<versionName>` ; il faut incrémenter `versionName`/`version
 
 ## Tests
 
-122 tests unitaires couvrent la logique métier, sans dépendance Android au runtime :
+138 tests unitaires couvrent la logique métier, sans dépendance Android au runtime :
 
 | Suite | Couverture |
 |---|---|
@@ -504,7 +537,9 @@ Le tag créé est `v<versionName>` ; il faut incrémenter `versionName`/`version
 | `OnboardingStageTest` (11) | ordre des étapes : code → raccrochage → rôle → plein écran → app |
 | `ExampleUnitTest` (1) | contrôle de bon fonctionnement du lanceur de tests |
 
-Soit **122 tests** au total.
+Soit **138 tests** au total (le tableau ci-dessus liste les suites historiques ; les ajouts
+1.8.0/1.9.0 couvrent les frontières DND, la politique de filtrage des appels et les numéros
+d'urgence).
 
 ```bash
 ./gradlew :app:testDebugUnitTest
@@ -525,6 +560,8 @@ ce qui permet de l'exécuter avec des fakes en mémoire.
 | Permission | Raison |
 |---|---|
 | `BIND_CALL_REDIRECTION_SERVICE` | Accès au flux Telecom (accordé via le rôle système, pas par l'utilisateur) |
+| `BIND_SCREENING_SERVICE` *(1.9.0 Beta)* | Rôle de filtrage : laisser passer ou rejeter un appel entrant pendant le Zen |
+| `READ_CONTACTS` *(1.9.0 Beta, facultative)* | Permettre à Android de soumettre au filtrage les appels des contacts enregistrés — recherche en mémoire pendant l'appel uniquement |
 | `POST_NOTIFICATIONS` | Alerte unique de blocage |
 | `VIBRATE` | Retour haptique de l'écran de pause |
 | `SYSTEM_ALERT_WINDOW` | Affichage de l'écran de pause au-dessus du dialer |

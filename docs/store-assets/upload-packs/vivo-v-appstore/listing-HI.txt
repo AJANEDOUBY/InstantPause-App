@@ -1,4 +1,4 @@
-﻿STORE: vivo V-Appstore (global)
+STORE: vivo V-Appstore (global)
 LANGUAGE: हिन्दी (hi-IN)
 APP TITLE: Instant Pause
 
@@ -65,6 +65,9 @@ https://ajanedouby.github.io/instant-pause-privacy/
 WHAT'S NEW - 1.8.0 (<= 500 characters)
 1.8.0: बेहतर कॉल हैंडलिंग (पॉज़ स्क्रीन से कॉल नहीं लगती), रीबूट के बाद DND सीमाएँ बहाल, हैंग-अप अनुमति वैकल्पिक, चीनी और हिंदी भाषाएँ, अधिसूचना व सुधार।
 
+नया क्या है - 1.9.0 Beta (तैयार, अभी सबमिट नहीं)
+1.9.0-beta: Zen के दो अलग कार्ड (आउटगोइंग / इनकमिंग), कॉल स्क्रीनिंग रोल से वैकल्पिक इनकमिंग फ़िल्टर, केवल मेमोरी में उपयोग होने वाला वैकल्पिक READ_CONTACTS, रिजेक्ट की गई कॉल का लोकल लॉग, और रीबूट के बाद DND बहाली को मज़बूत किया गया।
+
 CATEGORY: Tools
 AGE RATING: IARC 3+
 KEYWORDS / TAGS: call blocker, pause, zen
@@ -82,7 +85,7 @@ USE_FULL_SCREEN_INTENT / SYSTEM_ALERT_WINDOW: नंबर डायल हो�
 ACCESS_NOTIFICATION_POLICY: Zen अवधि में DND चालू करता है और अंत में पुरानी स्थिति बहाल करता है।
 POST_NOTIFICATIONS: कॉल ब्लॉक होने पर एक सूचना।
 RECEIVE_BOOT_COMPLETED / SCHEDULE_EXACT_ALARM: रीबूट के बाद सुरक्षा सीमाएँ फिर से सेट करता है।
-READ_CONTACTS अनुमति नहीं माँगता: Android के पिकर से संपर्क चुना जाता है, केवल वही प्रविष्टि सहेजी जाती है।
+READ_CONTACTS (1.9.0, वैकल्पिक): केवल इनकमिंग कॉल फ़िल्टर करते समय मेमरी में संपर्क जाँचने के लिए; कॉन्टैक्ट बुक कॉपी, सेव या भेजी नहीं जाती। भरोसेमंद संपर्क Android पिकर से चुने जाते हैं, केवल वही सहेजे जाते हैं।
 
 SCREENSHOTS TO UPLOAD (in this order)
 1. 01_home.png - Windows tab, Zen mode

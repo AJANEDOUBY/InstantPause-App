@@ -333,3 +333,45 @@ raisonnable (quelques Mo). Ne pas flouter : la vidéo doit rester lisible.
   justifie la permission. Il doit durer au moins 5 secondes à l'écran.
 - **Ne pas montrer de numéro réel** dans le journal ni dans les contacts : un examen qui voit
   un vrai numéro personnel peut demander des comptes sur la vie privée des tiers.
+
+---
+
+## 7. `READ_CONTACTS` et rôle de filtrage (1.9.0 — à préparer, pas à soumettre)
+
+**Aucune déclaration à déposer tant que la 1.9.0 n'est pas envoyée sur le Play** (décision du
+23 décembre 2026 : finaliser la version d'abord, ne rien envoyer). Ce qui suit est prêt pour ce
+moment-là.
+
+La 1.9.0 Beta ajoute une seconde carte Zen, *Appels entrants — contacts autorisés seulement*.
+Deux éléments nouveaux, tous deux **demandés depuis cette carte, jamais au lancement** :
+
+| Élément | Nature |
+|---|---|
+| Rôle **Call screening** (`ROLE_CALL_SCREENING`, `BIND_SCREENING_SERVICE`) | Rôle Telecom accordé par l'utilisateur, pas une permission dangereuse du groupe Contacts |
+| `READ_CONTACTS` | Permission du groupe Contacts, **facultative**, refusable et révocable |
+
+### Texte de déclaration (anglais, à coller le moment venu)
+
+```
+Instant Pause is a self-discipline app: during a user-defined Zen period it rejects incoming
+phone calls from numbers that are not in the user's three trusted contacts. Android only
+delivers calls from numbers saved in the address book to a CallScreeningService if the app
+holds READ_CONTACTS, so the permission is requested (only when the user enables this optional
+feature) to look up, in memory and at call time, whether the incoming number belongs to a
+saved contact. The app does not read, copy, index, store, cache or transmit the address book:
+no contact data is added to the local database or preferences. Emergency numbers are never
+rejected, and any error or doubt lets the call through. If the permission or the screening role
+is refused or revoked, every other feature (outgoing-call blocking, time windows, Zen mode,
+trusted contacts, Do Not Disturb option) keeps working; only incoming filtering is off.
+```
+
+### À vérifier avant de soumettre
+
+1. Le formulaire **Data safety** reste « no data collected / no data shared » : la consultation
+   du carnet est une vérification en mémoire, pas une collecte ni un transfert.
+2. `PRIVACY_POLICY.md`, `docs/index.html` et la page publique
+   <https://ajanedouby.github.io/instant-pause-privacy/> décrivent déjà ce fonctionnement
+   (mise à jour du 23 décembre 2026) : **ne pas publier la page sans ce texte**.
+3. La vidéo de démonstration du §6 reste valable pour `specialUse` ; ne pas y montrer de vrai
+   numéro de contact.
+4. Les packs boutique EN/ZH/HI doivent être passés sur les textes 1.9.0 avant tout envoi.

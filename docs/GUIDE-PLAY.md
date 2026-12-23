@@ -103,8 +103,9 @@ CE QUI LA REND DIFFÉRENTE
 • Le code de protection est créé à froid, avant tout le reste, et il n'est jamais stocké en clair.
 • Couper une plage ou supprimer un contact autorisé exige ce code.
 • Aucun compte. Aucune publicité. Aucun analytics. Aucun serveur.
-• L'application ne demande pas la permission de lire votre répertoire : vous désignez un contact
-  avec le sélecteur d'Android, et seule cette fiche est enregistrée.
+• Vos 3 contacts de confiance sont choisis avec le sélecteur d'Android : seules ces fiches sont
+  enregistrées. Depuis la 1.9.0 Beta, un accès facultatif au carnet sert uniquement, en mémoire,
+  au filtrage des appels entrants.
 
 LES NUMÉROS D'URGENCE NE SONT JAMAIS BLOQUÉS
 

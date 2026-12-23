@@ -109,7 +109,7 @@
 <header>
   <p class="eyebrow">Instant Pause</p>
   <h1>Politique de confidentialité</h1>
-  <p class="updated">Dernière mise à jour : 3 novembre 2026 · Application <code>com.instantpause.app</code></p>
+  <p class="updated">Dernière mise à jour : 23 décembre 2026 · Application <code>com.instantpause.app</code></p>
 </header>
 
 <div class="lead">
@@ -173,16 +173,28 @@ consulter : l'application n'a aucun serveur.</p>
 autres applications ne peuvent pas lire sur un appareil non rooté.</p>
 
 <h3>Les contacts autorisés</h3>
-<p>Vous choisissez un contact avec le <strong>sélecteur de contacts d'Android</strong>.
-L'application ne demande <strong>pas</strong> la permission <code>READ_CONTACTS</code> : Android
-ne lui transmet que la fiche que vous avez explicitement désignée. Le répertoire complet reste
-hors de portée de l'application.</p>
+<p>Vous choisissez un contact avec le <strong>sélecteur de contacts d'Android</strong> : seule la
+fiche que vous avez explicitement désignée est enregistrée localement. Jusqu'à la 1.8.0 incluse,
+l'application ne demandait jamais <code>READ_CONTACTS</code>.</p>
+<p>Depuis la <strong>1.9.0 Beta</strong>, si vous activez <em>Appels entrants — contacts
+autorisés seulement</em> dans le mode Zen, l'application demande <code>READ_CONTACTS</code> (et le
+rôle <strong>Filtrage des appels</strong>). C'est une contrainte d'Android : les appels provenant
+de numéros enregistrés dans le carnet ne sont pas soumis à une application de filtrage sans cette
+permission. La vérification se fait <strong>en mémoire, au moment de l'appel entrant</strong>,
+pour savoir si l'appelant fait partie de vos contacts. L'application ne copie, n'indexe, ne stocke
+ni ne transmet votre carnet, et n'ajoute aucune donnée de contact aux tables locales ci-dessus.
+Refuser la permission ne change rien au reste : seuls les appels des contacts enregistrés ne
+peuvent plus être filtrés.</p>
 
 <h3>L'identifiant d'appel</h3>
 <p>Pour décider si un appel doit être intercepté, l'application reçoit de la part d'Android le
 numéro composé, au moment de l'appel, via le rôle <strong>Redirection d'appels</strong> que vous
 avez accordé. Ce numéro est analysé en mémoire, puis conservé dans le journal local décrit
 ci-dessus. Il n'est transmis à personne.</p>
+<p>Avec le rôle <strong>Filtrage des appels</strong> (1.9.0 Beta, facultatif), Android transmet
+aussi le numéro de l'appelant pendant la sonnerie. Mêmes règles : analysé en mémoire et, uniquement
+si l'appel est effectivement rejeté, inscrit dans le journal local des blocages. Les numéros
+d'urgence et vos trois contacts de confiance passent toujours.</p>
 
 <h2 id="pas-fait">3. Ce que l'application ne fait pas</h2>
 <ul>
@@ -192,8 +204,9 @@ ci-dessus. Il n'est transmis à personne.</p>
   <li><strong>Aucun analytics, aucun rapport de crash, aucun SDK publicitaire.</strong></li>
   <li><strong>Aucun partage avec un tiers.</strong> Aucune donnée n'est vendue, louée ni transmise.</li>
   <li><strong>Aucune publicité, aucun profilage.</strong></li>
-  <li><strong>Aucun accès</strong> à vos SMS, votre position, votre micro, votre caméra ou votre
-  répertoire.</li>
+  <li><strong>Aucun accès</strong> à vos SMS, votre position, votre micro ou votre caméra. Depuis
+  la 1.9.0 Beta, le carnet d'adresses est consulté <strong>en mémoire uniquement</strong> si vous
+  activez le filtrage des appels entrants ; rien n'en est copié ni envoyé.</li>
 </ul>
 
 <h2 id="permissions">4. Permissions demandées et raisons</h2>
@@ -205,6 +218,8 @@ ci-dessus. Il n'est transmis à personne.</p>
   </thead>
   <tbody>
     <tr><td>Rôle <strong>Redirection d'appels</strong> (Telecom)</td><td>Intercepter l'appel sortant pour afficher l'écran de pause</td></tr>
+    <tr><td>Rôle <strong>Filtrage des appels</strong> (Telecom)</td><td>Décider, pendant la sonnerie, du rejet d'un appel entrant lorsque le mode Zen est actif — <strong>1.9.0 Beta, facultatif</strong>, demandé depuis la carte <em>Appels entrants</em></td></tr>
+    <tr><td><code>READ_CONTACTS</code></td><td>Permettre à Android de soumettre au service de filtrage les appels des numéros enregistrés — <strong>1.9.0 Beta, facultative</strong>. Utilisée en mémoire, pendant l'appel uniquement ; le carnet n'est jamais copié, stocké ni transmis</td></tr>
     <tr><td><code>ANSWER_PHONE_CALLS</code></td><td>Raccrocher automatiquement à 3 minutes un appel vers un contact autorisé — <strong>facultative</strong>, refusable à l'installation et accordable plus tard dans l'onglet Sécurité</td></tr>
     <tr><td><code>SYSTEM_ALERT_WINDOW</code> / <code>USE_FULL_SCREEN_INTENT</code></td><td>Afficher l'écran de pause par-dessus l'écran d'appel ou de verrouillage</td></tr>
     <tr><td><code>POST_NOTIFICATIONS</code> / <code>VIBRATE</code></td><td>Notification permanente de la protection et retours haptiques</td></tr>
@@ -218,7 +233,9 @@ ci-dessus. Il n'est transmis à personne.</p>
 <p>Chaque permission peut être retirée depuis les réglages Android. Retirer le rôle Redirection
 d'appels désactive le blocage lui-même : c'est volontaire, l'application ne peut pas vous en
 empêcher. La permission de raccrochage est facultative : la refuser ou la retirer ne change rien
-au blocage, seule la coupure automatique de l'appel est perdue.</p>
+au blocage, seule la coupure automatique de l'appel est perdue. Retirer le rôle Filtrage des
+appels ou <code>READ_CONTACTS</code> ne désactive que le filtrage entrant : blocage sortant, mode
+Zen, plages et contacts de confiance continuent de fonctionner.</p>
 
 <h2 id="conservation">5. Durée de conservation</h2>
 <ul>
@@ -265,7 +282,9 @@ has no <code>INTERNET</code> permission, no account, no analytics, no ads and no
 Your passphrase (stored as a salted PBKDF2 hash), schedules, allow-listed contacts and a block log
 (purged after 90 days) stay in the app's private storage on your device. All permissions are used
 only to intercept calls, show the pause screen, hang up after 3 minutes and keep the protection
-alive; each can be revoked in Android settings. Contact:
+alive; each can be revoked in Android settings. Since 1.9.0 Beta, an optional Call screening role
+and <code>READ_CONTACTS</code> let the app reject incoming calls during Zen mode: the address book
+is queried in memory at call time only, never copied, stored or transmitted. Contact:
 <a href="mailto:janedouby@gmail.com">janedouby@gmail.com</a> —
 <a href="https://github.com/AJANEDOUBY/instant-pause-privacy/issues" rel="noopener">github.com/AJANEDOUBY/instant-pause-privacy/issues</a></p>
 

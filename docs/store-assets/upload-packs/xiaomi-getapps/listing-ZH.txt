@@ -1,4 +1,4 @@
-﻿STORE: Xiaomi GetApps
+STORE: Xiaomi GetApps
 LANGUAGE: 简体中文 (zh-CN)
 APP TITLE: Instant Pause
 
@@ -63,6 +63,9 @@ https://ajanedouby.github.io/instant-pause-privacy/
 WHAT'S NEW - 1.8.0 (<= 500 characters)
 1.8.0：通话处理更清晰（暂停界面不会接通电话）、重启后恢复勿扰时段边界、挂断权限改为可选、新增简体中文与印地语、改进通知与无障碍。
 
+更新内容 - 1.9.0 Beta（已备好，尚未提交）
+1.9.0-beta：Zen 拆成「不主动拨打」与「仅允许联系人来电」两张卡片；来电过滤与 READ_CONTACTS 均为可选，通讯录只在内存中临时查询；被拒来电写入本地日志；重启后更稳妥地恢复勿扰模式。
+
 CATEGORY: Tools
 AGE RATING: 3+
 KEYWORDS / TAGS: call blocker, pause, zen
@@ -80,7 +83,7 @@ USE_FULL_SCREEN_INTENT / SYSTEM_ALERT_WINDOW：拨号瞬间在拨号器和锁屏
 ACCESS_NOTIFICATION_POLICY：Zen 时段开启勿扰模式，结束时恢复原状态。
 POST_NOTIFICATIONS：呼叫被拦截时发出一条提醒。
 RECEIVE_BOOT_COMPLETED / SCHEDULE_EXACT_ALARM：重启后重新设置保护边界（时段起止、Zen 到期）。
-不申请 READ_CONTACTS 权限：通过 Android 自带选择器挑选信任联系人，仅保存该条记录。
+（1.9.0 可选）READ_CONTACTS 仅在来电过滤时于内存中查询联系人；通讯录不会被复制、保存或上传。信任联系人仍由 Android 选择器挑选，只保存所选条目。
 
 SCREENSHOTS TO UPLOAD (in this order)
 1. 01_home.png - Windows tab, Zen mode

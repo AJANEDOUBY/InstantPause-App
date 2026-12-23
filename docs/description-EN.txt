@@ -34,8 +34,9 @@ WHAT MAKES IT DIFFERENT
   in clear text.
 • Cutting a window or removing an allowed contact requires that code.
 • No account. No ads. No analytics. No server.
-• The app does not ask for permission to read your contacts: you pick one contact
-  with Android's own picker, and only that entry is stored.
+• Your 3 trusted contacts are picked with Android's own picker; only those entries
+  are stored. In 1.9.0, optional contact access is used in memory only during
+  incoming-call filtering.
 
 EMERGENCY NUMBERS ARE NEVER BLOCKED
 
