@@ -44,6 +44,10 @@ class ShouldBlockCallUseCase @Inject constructor(
         if (reason == ProtectionReason.NONE) {
             return CallDecision.Allow(AllowReason.PROTECTION_INACTIVE, null)
         }
+        // Un Zen de portée « appels entrants » ne doit pas bloquer les sortants.
+        if (reason == ProtectionReason.EMERGENCY_MODE && !protection.zenScope().includesOutgoing()) {
+            return CallDecision.Allow(AllowReason.PROTECTION_INACTIVE, null)
+        }
 
         // 3. Whitelist (comparaison E.164)
         val candidates = normalizer.candidates(rawNumber, effectiveRegions)

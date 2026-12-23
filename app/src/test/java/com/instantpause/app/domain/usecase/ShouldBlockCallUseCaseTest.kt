@@ -9,6 +9,7 @@ import com.instantpause.app.domain.model.Schedule
 import com.instantpause.app.domain.phone.PhoneNumberAnalyzer
 import com.instantpause.app.domain.protection.ProtectionReason
 import com.instantpause.app.domain.protection.ProtectionState
+import com.instantpause.app.domain.protection.ZenScope
 import com.instantpause.app.domain.repository.AddWhitelistResult
 import com.instantpause.app.domain.repository.ScheduleRepository
 import com.instantpause.app.domain.repository.WhitelistRepository
@@ -42,11 +43,12 @@ class ShouldBlockCallUseCaseTest {
         whitelisted: Boolean = false,
         normalized: String? = null,
         emergencyNumbers: Set<String> = emptySet(),
-        emergencyUntil: Long = 0L
+        emergencyUntil: Long = 0L,
+        scope: ZenScope = ZenScope.BOTH
     ): ShouldBlockCallUseCase {
         val prefs = ProtectionPrefs(FakeDataStore(emptyPreferences()))
         if (emergencyUntil != 0L) {
-            runBlocking { prefs.setEmergencyUntil(emergencyUntil) }
+            runBlocking { prefs.setZenActivation(emergencyUntil, 0L, scope) }
         }
         return ShouldBlockCallUseCase(
             protection = ProtectionState(FakeScheduleRepository(schedules), prefs),
@@ -83,6 +85,30 @@ class ShouldBlockCallUseCaseTest {
         val uc = useCase(
             schedules = emptyList(),
             emergencyUntil = tuesdayNoon.toInstant().toEpochMilli() + 3_600_000
+        )
+
+        val decision = runBlocking { uc("0612345678", listOf("FR"), tuesdayNoon) }
+
+        assertEquals(ProtectionReason.EMERGENCY_MODE, (decision as CallDecision.Block).reason)
+    }
+
+    @Test
+    fun `un Zen entrant laisse passer les appels sortants`() {
+        val uc = useCase(
+            emergencyUntil = tuesdayNoon.toInstant().toEpochMilli() + 3_600_000,
+            scope = ZenScope.INCOMING
+        )
+
+        val decision = runBlocking { uc("0612345678", listOf("FR"), tuesdayNoon) }
+
+        assertEquals(AllowReason.PROTECTION_INACTIVE, (decision as CallDecision.Allow).reason)
+    }
+
+    @Test
+    fun `un Zen sortant bloque toujours les appels sortants`() {
+        val uc = useCase(
+            emergencyUntil = tuesdayNoon.toInstant().toEpochMilli() + 3_600_000,
+            scope = ZenScope.OUTGOING
         )
 
         val decision = runBlocking { uc("0612345678", listOf("FR"), tuesdayNoon) }

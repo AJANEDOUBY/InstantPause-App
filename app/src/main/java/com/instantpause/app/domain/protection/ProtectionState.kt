@@ -22,6 +22,9 @@ enum class ProtectionReason { NONE, EMERGENCY_MODE, SCHEDULE_WINDOW }
  */
 interface ProtectionWindow {
     suspend fun activeReason(now: ZonedDateTime): ProtectionReason
+
+    /** Ce que le Zen protège ; `BOTH` par défaut pour les installations existantes. */
+    suspend fun zenScope(): ZenScope = ZenScope.BOTH
 }
 
 /**
@@ -44,4 +47,6 @@ class ProtectionState @Inject constructor(
         }
         return ProtectionReason.NONE
     }
+
+    override suspend fun zenScope(): ZenScope = prefs.getZenScope()
 }
