@@ -2,6 +2,7 @@ package com.instantpause.app.domain.dnd
 
 import com.instantpause.app.domain.protection.ProtectionReason
 import com.instantpause.app.domain.protection.ProtectionWindow
+import com.instantpause.app.domain.protection.ZenScope
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -51,8 +52,12 @@ class DndControllerTest {
         }
     }
 
-    private class FakeProtection(var reason: ProtectionReason) : ProtectionWindow {
+    private class FakeProtection(
+        var reason: ProtectionReason,
+        var scope: ZenScope = ZenScope.BOTH
+    ) : ProtectionWindow {
         override suspend fun activeReason(now: ZonedDateTime): ProtectionReason = reason
+        override suspend fun zenScope(): ZenScope = scope
     }
 
     private fun controller(
@@ -72,6 +77,36 @@ class DndControllerTest {
         assertEquals(DndController.FILTER_PRIORITY, gateway.filter)
         assertTrue(prefs.state.active)
         assertEquals(FakeGateway.RING, prefs.state.previousFilter)
+    }
+
+    @Test
+    fun `un Zen sortant ne pose pas le silence DND`() = runBlocking {
+        val prefs = FakePrefs(DndState(enabled = true))
+        val gateway = FakeGateway(filter = FakeGateway.RING)
+        val dnd = controller(
+            prefs, gateway,
+            FakeProtection(ProtectionReason.EMERGENCY_MODE, ZenScope.OUTGOING)
+        )
+
+        dnd.sync(now)
+
+        assertEquals(FakeGateway.RING, gateway.filter)
+        assertFalse(prefs.state.active)
+    }
+
+    @Test
+    fun `une plage pose toujours le silence DND`() = runBlocking {
+        val prefs = FakePrefs(DndState(enabled = true))
+        val gateway = FakeGateway(filter = FakeGateway.RING)
+        val dnd = controller(
+            prefs, gateway,
+            FakeProtection(ProtectionReason.SCHEDULE_WINDOW, ZenScope.OUTGOING)
+        )
+
+        dnd.sync(now)
+
+        assertEquals(DndController.FILTER_PRIORITY, gateway.filter)
+        assertTrue(prefs.state.active)
     }
 
     @Test

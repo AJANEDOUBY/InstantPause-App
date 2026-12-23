@@ -150,8 +150,17 @@ class DndController @Inject constructor(
         prefs.writeDnd(state.copy(active = true, previousFilter = previous))
     }
 
+    /**
+     * Le silence DND suit la **portée entrante** du Zen : un Zen « je préfère attendre
+     * avant d'appeler » ne coupe pas les sonneries. Les plages gardent leur DND
+     * historique, quelle que soit la portée.
+     */
     private suspend fun isProtected(now: ZonedDateTime): Boolean =
-        protection.activeReason(now) != ProtectionReason.NONE
+        when (protection.activeReason(now)) {
+            ProtectionReason.EMERGENCY_MODE -> protection.zenScope().includesIncoming()
+            ProtectionReason.SCHEDULE_WINDOW -> true
+            ProtectionReason.NONE -> false
+        }
 
     private suspend fun restoreLocked(state: DndState) {
         // Migration : un état enregistré par une version défectueuse (PRIORITY ou
