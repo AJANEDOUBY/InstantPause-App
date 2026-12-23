@@ -1,7 +1,7 @@
 # Zen engagement — délai de sortie (1.9.0 Beta)
 
-*Spec courte, 23 décembre 2026. Approche 1 retenue après arbitrage ; aucune ligne de
-code produit avant approbation de ce document.*
+*Spec courte, 23 décembre 2026. Approche 1 retenue après arbitrage ; paramètres
+figés le 23 décembre. Aucune ligne de code produit avant approbation du plan.*
 
 ## Intention et pourquoi
 
@@ -21,16 +21,25 @@ L'objectif n'est donc pas de fermer la désinstallation, mais de faire en sorte 
 **la sortie normale, dans l'app, demande plus qu'une impulsion** : pendant une fenêtre
 choisie à l'avance, même avec le code, on ne peut ni arrêter ni raccourcir le Zen.
 
+## Arbitrage du 23 décembre 2026
+
+| Paramètre | Valeur retenue |
+|---|---|
+| Paliers | **Tout de suite**, **30 min**, **2 h**, **Jusqu'à l'échéance** (les trois paliers d'engagement sont 30 min / 2 h / échéance) |
+| Défaut | **30 min** (présélectionné, donc protecteur sans y penser ; « Tout de suite » reste le désengagement explicite) |
+| Emplacement | **Dialogue ouvert à l'appui sur une puce de durée**, sur les deux cartes ; plus de rangée de puces permanente |
+
 ## Objectifs
 
-- Au démarrage d'un Zen, permettre de choisir un **délai de sortie** : tout de suite
-  (défaut), 30 min, 2 h, ou jusqu'à l'échéance du Zen.
-- Pendant ce délai, bloquer `cancelZenMode()` **et** tout raccourcissement du Zen,
-  y compris après saisie correcte du code. Le code redevient nécessaire une fois le
-  délai écoulé (deux portes successives : temps, puis code).
+- À chaque démarrage d'un Zen, afficher un dialogue « Sortie possible après » avec les
+  quatre choix, 30 min présélectionné, puis démarrer le Zen avec le délai choisi.
+- Pendant ce délai, bloquer `cancelZenMode()`, `stopIncomingSilence()` **et** tout
+  raccourcissement du Zen, y compris après saisie correcte du code. Le code redevient
+  nécessaire une fois le délai écoulé (deux portes successives : temps, puis code).
 - Laisser **prolonger** le Zen librement : renforcer la protection n'a jamais demandé le code.
 - Garder le délai après un redémarrage et après une mort du process.
-- Afficher l'heure de sortie possible, pour que l'attente soit lisible et non punitive.
+- Afficher l'heure de sortie possible et désactiver les commandes de sortie, pour que
+  l'attente soit lisible et non punitive.
 
 ## Non-objectifs / anti-objectifs
 
@@ -50,8 +59,12 @@ choisie à l'avance, même avec le code, on ne peut ni arrêter ni raccourcir le
 ## Contraintes
 
 - Deux cartes activent le même Zen (`ZenModeCard` et `IncomingSilenceCard` appellent
-  toutes deux `onActivate(durationMs)` et `onCancel`). Une seule échéance, un seul
-  propriétaire DND, une seule alarme : **un seul délai de sortie partagé**.
+  toutes deux `onActivate(durationMs)`). Une seule échéance, un seul propriétaire DND,
+  une seule alarme : **un seul délai de sortie partagé**. Le dialogue est commun aux
+  deux cartes.
+- Depuis le correctif `e80a0d0`, la carte entrante n'a plus de bouton « Arrêter le
+  mode Zen » : son **switch** appelle `stopIncomingSilence()` via `guard()`. Ce switch
+  doit aussi être désactivé pendant le délai.
 - Base de temps : même base murale que `emergency_until_wall_ms`. Un délai en
   `elapsedRealtime` serait remis à zéro au redémarrage ; le changement manuel d'heure
   est une limite déjà acceptée pour l'échéance Zen elle-même.
@@ -71,65 +84,79 @@ choisie à l'avance, même avec le code, on ne peut ni arrêter ni raccourcir le
 
 `ProtectionPrefs` : `zen_exit_after_wall_ms` (`long`, absolu, 0/absent = pas de délai),
 avec `Flow<Long>`, `getZenExitAfter()`, `setZenExitAfter()`, suppression dans
-`clearEmergency()`. Même DataStore privé, même base de temps que l'échéance Zen.
+`clearEmergency()` — ce qui couvre déjà `cancelZenMode()` et `stopIncomingSilence()`.
+Même DataStore privé, même base de temps que l'échéance Zen.
 
 ### Politique pure, testable
 
 `domain/protection/ZenExitPolicy` :
 
 ```
+const val END_OF_ZEN = -1L                 // sentinelle « jusqu'à l'échéance »
+const val DEFAULT_DELAY_MS = 30 * 60 * 1000L
+val TIERS = listOf(0L, DEFAULT_DELAY_MS, 2 * 60 * 60 * 1000L, END_OF_ZEN)
+
 isExitLocked(nowMs, exitAfterMs) = exitAfterMs > nowMs
+
 scheduleExitAfter(nowMs, zenEndMs, delayMs) =
-    0                       si delayMs == 0
-    min(nowMs + delayMs, zenEndMs)   sinon   // « jusqu'à l'échéance » = zenEndMs
+    0                           si delayMs == 0L
+    zenEndMs                    si delayMs == END_OF_ZEN
+    min(nowMs + delayMs, zenEndMs)   sinon
 ```
 
-`delayMs` ∈ {0, 30 min, 2 h, `END_OF_ZEN`}. Le clamp garantit qu'un délai ne dépasse
-jamais la fin du Zen.
+Le clamp garantit qu'un délai ne dépasse jamais la fin du Zen.
 
 ### ViewModel (porte, pas seulement l'UI)
 
-- `activateZenMode(durationMs, exitDelayMs = 0)` : calcule `end`, écrit
-  `emergencyUntil` puis `zen_exit_after_wall_ms`, `syncDnd()`, `rescheduleAlarms()`.
-- Pendant `isExitLocked` : refuser le raccourcissement **avant** même d'appeler
-  `guard()` ; l'extension reste autorisée.
-- `cancelZenMode()` : refuse si verrouillé ; sinon efface échéance **et** délai,
-  puis `syncDnd()` / `rescheduleAlarms()`.
+`ScheduleViewModel` expose `zenExitAfter: StateFlow<Long>` (comme `emergencyUntil`).
+
+- `activateZenMode(durationMs, exitDelayMs = ZenExitPolicy.DEFAULT_DELAY_MS)` : calcule
+  `end`, refuse un `end` **inférieur** à l'échéance en cours si `isExitLocked` est vrai,
+  écrit `emergencyUntil` puis `zen_exit_after_wall_ms`, `syncDnd()`,
+  `rescheduleAlarms()`.
+- `cancelZenMode()` et `stopIncomingSilence()` : refusent si `isExitLocked`.
 - Le verrou est donc effectif quel que soit l'appelant, pas seulement depuis l'écran.
 
 ### Ce que voit l'utilisateur
 
-Sélecteur de délai dans `ZenModeCard`, sous les puces de durée (même style `FilterChip`) :
+Appui sur une puce « 8 h » (sur l'une ou l'autre carte) :
 
 ```
-Sortie possible après   [Tout de suite] [30 min] [2 h] [À l'échéance]
+Sortie possible après
+( ) Tout de suite
+(•) 30 min
+( ) 2 h
+( ) Jusqu'à l'échéance
 La désinstallation reste possible.
+                                  [ Annuler ]  [ Démarrer ]
 ```
 
 Zen actif et verrouillé, sur **les deux** cartes :
 
 ```
 Zen jusqu'à 23:47 · Sortie possible à 22:47
-[ Arrêter le Zen ]  (désactivé)
+[ Arrêter le Zen ]  (désactivé, carte sortante)
+[ switch ]          (désactivé, carte entrante)
 ```
 
-Le délai choisi vaut aussi quand le Zen est démarré depuis la carte « Appels entrants » :
-le lambda `activateZen` est partagé et porte le délai courant.
+Le raccourcissement par puce reste soumis au code (`shortensCurrentZen`), après le
+dialogue ; pendant le délai il est refusé avant même `guard()`.
 
 ### Traductions
 
-7 clés × 5 langues (`zen_exit_title`, `zen_exit_immediate`, `zen_exit_30m`,
-`zen_exit_2h`, `zen_exit_at_end`, `zen_exit_locked` avec `%1$s`, `zen_exit_hint`),
-**192 → 199 clés**, 0 manquante / 0 en trop.
+8 clés × 5 langues (`zen_exit_title`, `zen_exit_immediate`, `zen_exit_30m`,
+`zen_exit_2h`, `zen_exit_at_end`, `zen_exit_locked` avec `%1$s`, `zen_exit_hint`,
+`zen_exit_confirm`), **192 → 200 clés**, 0 manquante / 0 en trop. `zen_exit_locked`
+garde le même placeholder `%1$s` dans les 5 langues.
 
 ### Vérification
 
-`ZenExitPolicyTest` (clamp, extension vs raccourcissement, expiration, délai nul),
-extension de `ProtectionPrefsTest` et de `ScheduleViewModelTest` (refus même avec code,
-passage du délai, nettoyage à l'annulation). ~138 → ~144 tests. Puis
-`assembleDebug` / `assembleRelease` / `lintDebug` / `testDebugUnitTest`, et essai sur la
-tablette SM-X236B avec un Zen court (délai 30 min) pour valider l'affichage des deux
-cartes et la restauration DND à l'échéance.
+`ZenExitPolicyTest` (sentinelle, clamp, expiration, délai nul, paliers), extension de
+`ProtectionPrefsTest` et de `ScheduleViewModelTest` (refus même avec code, passage du
+délai, nettoyage, défaut appliqué). ~139 → ~148 tests. Puis `assembleDebug` /
+`assembleRelease` / `lintDebug` / `testDebugUnitTest`, et essai sur la tablette
+SM-X236B : dialogue sur les deux cartes, défaut 30 min, contrôles désactivés,
+restauration DND à l'échéance.
 
 ### Documentation
 
@@ -138,5 +165,5 @@ modifier : fonctionnalité de la Beta, **rien n'est envoyé**.
 
 ## Ce qui reste au builder
 
-Disposition exacte de la rangée de puces sur tablette en paysage, libellé final des
-7 chaînes, nommage des tests. Tout le reste est fixé ci-dessus.
+Disposition exacte du dialogue sur tablette en paysage, libellé final des 8 chaînes,
+nommage des tests. Tout le reste est fixé ci-dessus.
