@@ -225,4 +225,12 @@
     <string name="zen_outgoing_title">Zen 模式 - 我不打电话</string>
     <string name="zen_outgoing_subtitle">在所选时段内，外拨电话会被拦截并显示暂停界面。</string>
     <string name="zen_incoming_title">来电 - 仅允许的联系人</string>
+    <string name="zen_exit_title">允许退出时间</string>
+    <string name="zen_exit_immediate">立即</string>
+    <string name="zen_exit_30m">30 分钟</string>
+    <string name="zen_exit_2h">2 小时</string>
+    <string name="zen_exit_at_end">直到 Zen 结束</string>
+    <string name="zen_exit_locked">%1$s 后可退出</string>
+    <string name="zen_exit_hint">仍可卸载本应用。</string>
+    <string name="zen_exit_confirm">开始</string>
 </resources>

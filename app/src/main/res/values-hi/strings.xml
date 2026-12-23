@@ -225,4 +225,12 @@
     <string name="zen_outgoing_title">ज़ेन मोड - मैं कॉल नहीं करता</string>
     <string name="zen_outgoing_subtitle">चुनी गई अवधि में आने वाली कॉल रोकी जाती हैं और पॉज़ स्क्रीन दिखती है।</string>
     <string name="zen_incoming_title">आने वाली कॉल - केवल अनुमत संपर्क</string>
+    <string name="zen_exit_title">बाहर निकलने की अनुमति</string>
+    <string name="zen_exit_immediate">अभी</string>
+    <string name="zen_exit_30m">30 मिनट</string>
+    <string name="zen_exit_2h">2 घंटे</string>
+    <string name="zen_exit_at_end">Zen खत्म होने तक</string>
+    <string name="zen_exit_locked">%1$s बजे बाहर निकल सकते हैं</string>
+    <string name="zen_exit_hint">ऐप को अनइंस्टॉल करना अभी भी संभव है।</string>
+    <string name="zen_exit_confirm">शुरू करें</string>
 </resources>

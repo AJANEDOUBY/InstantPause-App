@@ -251,4 +251,12 @@
     <string name="zen_outgoing_title">Mode Zen - je n\'appelle pas</string>
     <string name="zen_outgoing_subtitle">Pendant la durée choisie, vos appels sortants sont bloqués et l\'écran de pause s\'affiche.</string>
     <string name="zen_incoming_title">Appels entrants - contacts autorisés seulement</string>
+    <string name="zen_exit_title">Sortie possible après</string>
+    <string name="zen_exit_immediate">Tout de suite</string>
+    <string name="zen_exit_30m">30 min</string>
+    <string name="zen_exit_2h">2 h</string>
+    <string name="zen_exit_at_end">Jusqu\'à l\'échéance</string>
+    <string name="zen_exit_locked">Sortie possible à %1$s</string>
+    <string name="zen_exit_hint">La désinstallation reste possible.</string>
+    <string name="zen_exit_confirm">Démarrer</string>
 </resources>

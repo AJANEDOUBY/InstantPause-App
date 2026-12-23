@@ -254,4 +254,12 @@
     <string name="zen_outgoing_title">Zen mode - I do not call</string>
     <string name="zen_outgoing_subtitle">During the chosen period, outgoing calls are blocked and the pause screen appears.</string>
     <string name="zen_incoming_title">Incoming calls - allowed contacts only</string>
+    <string name="zen_exit_title">Exit allowed after</string>
+    <string name="zen_exit_immediate">Right away</string>
+    <string name="zen_exit_30m">30 min</string>
+    <string name="zen_exit_2h">2 h</string>
+    <string name="zen_exit_at_end">At the end of Zen</string>
+    <string name="zen_exit_locked">Exit allowed at %1$s</string>
+    <string name="zen_exit_hint">Uninstalling the app is still possible.</string>
+    <string name="zen_exit_confirm">Start</string>
 </resources>

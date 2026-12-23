@@ -256,4 +256,12 @@
     <string name="zen_outgoing_title">Modo Zen - yo no llamo</string>
     <string name="zen_outgoing_subtitle">Durante el periodo elegido, tus llamadas salientes se bloquean y aparece la pantalla de pausa.</string>
     <string name="zen_incoming_title">Llamadas entrantes - solo contactos permitidos</string>
+    <string name="zen_exit_title">Salida posible tras</string>
+    <string name="zen_exit_immediate">Ahora mismo</string>
+    <string name="zen_exit_30m">30 min</string>
+    <string name="zen_exit_2h">2 h</string>
+    <string name="zen_exit_at_end">Hasta el final del Zen</string>
+    <string name="zen_exit_locked">Salida posible a las %1$s</string>
+    <string name="zen_exit_hint">Desinstalar la app sigue siendo posible.</string>
+    <string name="zen_exit_confirm">Iniciar</string>
 </resources>
