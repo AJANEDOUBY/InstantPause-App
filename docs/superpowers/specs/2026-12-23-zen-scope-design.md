@@ -8,8 +8,9 @@ d'entrée. **Aucun code avant approbation de ce document.**
 
 Retour d'usage sur tablette (09:11) : avec le délai de sortie actif,
 « Arrêter le mode Zen » **et** le switch « Appels entrants » sont désactivés.
-L'utilisateur veut choisir **ce que le Zen protège** : seulement « je n'appelle
-pas », seulement « appels entrants », ou les deux — « mais pas pour tout ».
+L'utilisateur veut choisir **ce que le Zen protège** : seulement « je préfère
+attendre avant d'appeler », seulement « appels entrants », ou les deux — « mais pas
+pour tout ».
 Le délai de sortie ne doit verrouiller que la portée choisie.
 
 ## Décisions
@@ -25,8 +26,24 @@ Le délai de sortie ne doit verrouiller que la portée choisie.
 
 *Appel* : la question laissée ouverte à l'arbitrage (« le silence DND reste-t-il lié
 au Zen entier ? ») est tranchée ainsi parce que la carte « Appels entrants » porte
-précisément le silence ; un Zen « je n'appelle pas » qui couperait quand même les
-sonneries redeviendrait « pour tout ». À corriger si ce n'est pas votre intention.
+précisément le silence ; un Zen « je préfère attendre avant d'appeler » qui couperait
+quand même les sonneries redeviendrait « pour tout ». À corriger si ce n'est pas votre
+intention.
+
+## Copie
+
+`zen_outgoing_title` est **modifié** (clé existante, pas de nouvelle clé) dans les
+5 langues, et `zen_scope_outgoing` reprend la même idée en libellé court :
+
+| Langue | `zen_outgoing_title` | `zen_scope_outgoing` |
+|---|---|---|
+| FR | `Mode Zen - je préfère attendre avant d'appeler` | `Attendre avant d'appeler` |
+| EN | `Zen mode - I prefer to wait before calling` | `Wait before calling` |
+| ES | `Modo Zen - prefiero esperar antes de llamar` | `Esperar antes de llamar` |
+| ZH | `Zen 模式 - 我更愿意等一等再打` | `等一等再打` |
+| HI | `ज़ेन मोड - कॉल करने से पहले इंतज़ार करना बेहतर है` | `कॉल से पहले इंतज़ार` |
+
+Les 4 clés de portée restent les seules **nouvelles** clés : parité 200 → **220**.
 
 ## Comportement par portée
 
