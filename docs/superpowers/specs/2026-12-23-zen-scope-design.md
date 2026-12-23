@@ -43,7 +43,8 @@ intention.
 | ZH | `Zen 模式 - 我更愿意等一等再打` | `等一等再打` |
 | HI | `ज़ेन मोड - कॉल करने से पहले इंतज़ार करना बेहतर है` | `कॉल से पहले इंतज़ार` |
 
-Les 4 clés de portée restent les seules **nouvelles** clés : parité 200 → **220**.
+Les 4 clés de portée restent les seules **nouvelles** clés : parité 200 → **204 clés**
+par langue (20 entrées de chaînes au total).
 
 ## Comportement par portée
 
@@ -92,7 +93,8 @@ commités de l'utilisateur, et **rien n'est envoyé en boutique**.
 ## Traductions et vérification
 
 4 clés × 5 langues (`zen_scope_title`, `zen_scope_outgoing`, `zen_scope_incoming`,
-`zen_scope_both`), libellés courts → **200 → 220 clés**, parité maintenue.
+`zen_scope_both`), libellés courts → **200 → 204 clés** par langue (20 entrées au
+total), parité maintenue.
 
 Tests : `ZenScopeTest`, extension de `ShouldBlockCallUseCaseTest`,
 `IncomingCallPolicyTest`, `DndControllerTest`, `ProtectionPrefsTest` et

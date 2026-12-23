@@ -222,7 +222,7 @@
     <string name="zen_screening_active">来电过滤已启用</string>
     <string name="zen_contacts_explain">要同时过滤已保存联系人的来电，Instant Pause 需要访问您的联系人。紧急号码仍会响铃。</string>
     <string name="zen_contacts_allow">允许访问联系人</string>
-    <string name="zen_outgoing_title">Zen 模式 - 我不打电话</string>
+    <string name="zen_outgoing_title">Zen 模式 - 我更愿意等一等再打</string>
     <string name="zen_outgoing_subtitle">在所选时段内，外拨电话会被拦截并显示暂停界面。</string>
     <string name="zen_incoming_title">来电 - 仅允许的联系人</string>
     <string name="zen_exit_title">允许退出时间</string>
@@ -233,4 +233,8 @@
     <string name="zen_exit_locked">%1$s 后可退出</string>
     <string name="zen_exit_hint">仍可卸载本应用。</string>
     <string name="zen_exit_confirm">开始</string>
+    <string name="zen_scope_title">Zen 期间保护</string>
+    <string name="zen_scope_outgoing">等一等再打</string>
+    <string name="zen_scope_incoming">来电</string>
+    <string name="zen_scope_both">两者</string>
 </resources>

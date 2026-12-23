@@ -8,6 +8,7 @@ import com.instantpause.app.domain.dnd.DndController
 import com.instantpause.app.domain.model.Schedule
 import com.instantpause.app.domain.protection.ProtectionAlarms
 import com.instantpause.app.domain.protection.ZenExitPolicy
+import com.instantpause.app.domain.protection.ZenScope
 import com.instantpause.app.domain.repository.ScheduleRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
@@ -51,6 +52,14 @@ class ScheduleViewModel @Inject constructor(
             initialValue = 0L
         )
 
+    /** Ce que le Zen en cours protège (BOTH avant tout choix explicite). */
+    val zenScope: StateFlow<ZenScope> = prefs.zenScope
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5_000),
+            initialValue = ZenScope.BOTH
+        )
+
     fun addSchedule(start: LocalTime, end: LocalTime, daysMask: Int) {
         if (start == end || daysMask == 0) return
         viewModelScope.launch {
@@ -77,7 +86,8 @@ class ScheduleViewModel @Inject constructor(
      */
     fun activateZenMode(
         durationMs: Long = ZEN_DURATION_MS,
-        exitDelayMs: Long = ZenExitPolicy.DEFAULT_DELAY_MS
+        exitDelayMs: Long = ZenExitPolicy.DEFAULT_DELAY_MS,
+        scope: ZenScope = ZenScope.OUTGOING
     ) {
         val now = System.currentTimeMillis()
         val end = now + durationMs.coerceIn(MIN_ZEN_MS, MAX_ZEN_MS)
@@ -94,8 +104,7 @@ class ScheduleViewModel @Inject constructor(
             val recomputed = ZenExitPolicy.scheduleExitAfter(now, end, exitDelayMs)
             val nextExitAfter = if (locked) maxOf(currentExitAfter, recomputed) else recomputed
 
-            prefs.setEmergencyUntil(end)
-            prefs.setZenExitAfter(nextExitAfter)
+            prefs.setZenActivation(end, nextExitAfter, scope)
             syncDnd()
             rescheduleAlarms()
         }
@@ -126,7 +135,11 @@ class ScheduleViewModel @Inject constructor(
             if (ZenExitPolicy.isExitLocked(System.currentTimeMillis(), prefs.getZenExitAfter())) {
                 return@launch
             }
-            prefs.clearEmergency()
+            // En portée « sortants », la carte entrante n'est pas couverte par le Zen :
+            // couper son switch ne doit pas effacer l'échéance du Zen sortant.
+            if (prefs.getZenScope() != ZenScope.OUTGOING) {
+                prefs.clearEmergency()
+            }
             dnd.setEnabled(false)
             syncDnd()
             rescheduleAlarms()

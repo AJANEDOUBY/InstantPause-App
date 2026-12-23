@@ -12,6 +12,7 @@ import com.instantpause.app.domain.model.Schedule
 import com.instantpause.app.domain.protection.ProtectionAlarms
 import com.instantpause.app.domain.protection.ProtectionState
 import com.instantpause.app.domain.protection.ZenExitPolicy
+import com.instantpause.app.domain.protection.ZenScope
 import com.instantpause.app.domain.repository.ScheduleRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -102,7 +103,7 @@ class ScheduleViewModelTest {
         val repository = RecordingScheduleRepository()
         val viewModel = ScheduleViewModel(repository, prefs, dndController(repository), NoopAlarms)
         prefs.writeDnd(DndState(enabled = true))
-        viewModel.activateZenMode(exitDelayMs = 0L)
+        viewModel.activateZenMode(exitDelayMs = 0L, scope = ZenScope.BOTH)
         assertTrue("Zen absent au depart", prefs.getEmergencyUntil() > 0L)
         assertTrue("option DND absente au depart", prefs.readDnd().enabled)
 
@@ -238,6 +239,30 @@ class ScheduleViewModelTest {
         viewModel.activateZenMode(4 * 60 * 60 * 1000L)
 
         assertEquals("Zen raccourci malgre le verrou", until, prefs.getEmergencyUntil())
+    }
+
+    @Test
+    fun `l'activation ecrit la portee choisie`() = runTest {
+        val repository = RecordingScheduleRepository()
+        val viewModel = ScheduleViewModel(repository, prefs, dndController(repository), NoopAlarms)
+
+        viewModel.activateZenMode(4 * 60 * 60 * 1000L, 0L, ZenScope.INCOMING)
+
+        assertEquals(ZenScope.INCOMING, prefs.getZenScope())
+    }
+
+    @Test
+    fun `couper le switch en portee sortants garde le Zen`() = runTest {
+        val repository = RecordingScheduleRepository()
+        val viewModel = ScheduleViewModel(repository, prefs, dndController(repository), NoopAlarms)
+        prefs.writeDnd(DndState(enabled = true))
+        viewModel.activateZenMode(4 * 60 * 60 * 1000L, 0L, ZenScope.OUTGOING)
+        val until = prefs.getEmergencyUntil()
+
+        viewModel.stopIncomingSilence()
+
+        assertEquals("Zen efface par le switch", until, prefs.getEmergencyUntil())
+        assertFalse("option DND encore active", prefs.readDnd().enabled)
     }
 
     @Test

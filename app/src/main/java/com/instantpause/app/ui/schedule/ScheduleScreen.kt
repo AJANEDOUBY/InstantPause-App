@@ -36,6 +36,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.instantpause.app.R
 import com.instantpause.app.domain.model.Schedule
 import com.instantpause.app.domain.protection.ZenExitPolicy
+import com.instantpause.app.domain.protection.ZenScope
 import com.instantpause.app.system.CallScreeningRole
 import com.instantpause.app.ui.security.SecurityViewModel
 import com.instantpause.app.ui.security.UnlockDialog
@@ -56,6 +57,7 @@ fun ScheduleScreen(
     val schedules by viewModel.schedules.collectAsStateWithLifecycle()
     val emergencyUntil by viewModel.emergencyUntil.collectAsStateWithLifecycle()
     val zenExitAfter by viewModel.zenExitAfter.collectAsStateWithLifecycle()
+    val zenScope by viewModel.zenScope.collectAsStateWithLifecycle()
     // Même préférence que l'interrupteur de l'onglet Sécurité : un seul propriétaire
     // du filtre « Ne pas déranger », mais contrôlable aussi depuis la carte Zen.
     val dndEnabled by securityViewModel.dndEnabled.collectAsStateWithLifecycle()
@@ -118,6 +120,8 @@ fun ScheduleScreen(
     // Vérifie si au moins une plage est active MAINTENANT, ou si le Zen court encore
     val zenActive = emergencyUntil > nowMs
     val exitLocked = ZenExitPolicy.isExitLocked(nowMs, zenExitAfter)
+    // La carte entrante n'est verrouillée que si la portée choisie la couvre.
+    val incomingLocked = exitLocked && zenScope.includesIncoming()
     val exitAtLabel = if (exitLocked) {
         stringResource(R.string.zen_exit_locked, formatClock(zenExitAfter))
     } else {
@@ -218,8 +222,8 @@ fun ScheduleScreen(
             item {
                 IncomingSilenceCard(
                     onActivate = activateZen,
-                    exitLocked = exitLocked,
-                    exitAtLabel = exitAtLabel,
+                    exitLocked = incomingLocked,
+                    exitAtLabel = if (incomingLocked) exitAtLabel else "",
                     dndEnabled = dndEnabled,
                     onDndToggle = { enabled ->
                         // Un seul geste pour éteindre cette carte : le Zen partagé ET
@@ -306,8 +310,8 @@ fun ScheduleScreen(
         ZenExitDelayDialog(
             durationMs = durationMs,
             onDismiss = { pendingZenDuration = null },
-            onConfirm = { delayMs ->
-                viewModel.activateZenMode(durationMs, delayMs)
+            onConfirm = { delayMs, scope ->
+                viewModel.activateZenMode(durationMs, delayMs, scope)
                 pendingZenDuration = null
             }
         )
@@ -331,14 +335,20 @@ fun ScheduleScreen(
 private fun ZenExitDelayDialog(
     durationMs: Long,
     onDismiss: () -> Unit,
-    onConfirm: (Long) -> Unit
+    onConfirm: (Long, ZenScope) -> Unit
 ) {
-    var selected by remember { mutableStateOf(ZenExitPolicy.DEFAULT_DELAY_MS) }
-    val options = listOf(
+    var selectedDelay by remember { mutableStateOf(ZenExitPolicy.DEFAULT_DELAY_MS) }
+    var selectedScope by remember { mutableStateOf(ZenScope.OUTGOING) }
+    val delayOptions = listOf(
         0L to stringResource(R.string.zen_exit_immediate),
         ZenExitPolicy.DEFAULT_DELAY_MS to stringResource(R.string.zen_exit_30m),
         2 * 60 * 60 * 1000L to stringResource(R.string.zen_exit_2h),
         ZenExitPolicy.END_OF_ZEN to stringResource(R.string.zen_exit_at_end)
+    )
+    val scopeOptions = listOf(
+        ZenScope.OUTGOING to stringResource(R.string.zen_scope_outgoing),
+        ZenScope.INCOMING to stringResource(R.string.zen_scope_incoming),
+        ZenScope.BOTH to stringResource(R.string.zen_scope_both)
     )
 
     AlertDialog(
@@ -346,11 +356,25 @@ private fun ZenExitDelayDialog(
         title = { Text(stringResource(R.string.zen_exit_title)) },
         text = {
             Column {
-                options.forEach { (delayMs, label) ->
+                delayOptions.forEach { (delayMs, label) ->
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         RadioButton(
-                            selected = selected == delayMs,
-                            onClick = { selected = delayMs }
+                            selected = selectedDelay == delayMs,
+                            onClick = { selectedDelay = delayMs }
+                        )
+                        Text(label)
+                    }
+                }
+                Spacer(Modifier.height(12.dp))
+                Text(
+                    text = stringResource(R.string.zen_scope_title),
+                    fontWeight = FontWeight.Bold
+                )
+                scopeOptions.forEach { (scope, label) ->
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        RadioButton(
+                            selected = selectedScope == scope,
+                            onClick = { selectedScope = scope }
                         )
                         Text(label)
                     }
@@ -363,7 +387,7 @@ private fun ZenExitDelayDialog(
             }
         },
         confirmButton = {
-            TextButton(onClick = { onConfirm(selected) }) {
+            TextButton(onClick = { onConfirm(selectedDelay, selectedScope) }) {
                 Text(stringResource(R.string.zen_exit_confirm))
             }
         },

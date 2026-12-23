@@ -251,7 +251,7 @@
     <string name="zen_screening_active">Call screening enabled</string>
     <string name="zen_contacts_explain">To screen calls from saved contacts too, Instant Pause needs access to your contacts. Emergency numbers still ring.</string>
     <string name="zen_contacts_allow">Allow contacts access</string>
-    <string name="zen_outgoing_title">Zen mode - I do not call</string>
+    <string name="zen_outgoing_title">Zen mode - I prefer to wait before calling</string>
     <string name="zen_outgoing_subtitle">During the chosen period, outgoing calls are blocked and the pause screen appears.</string>
     <string name="zen_incoming_title">Incoming calls - allowed contacts only</string>
     <string name="zen_exit_title">Exit allowed after</string>
@@ -262,4 +262,8 @@
     <string name="zen_exit_locked">Exit allowed at %1$s</string>
     <string name="zen_exit_hint">Uninstalling the app is still possible.</string>
     <string name="zen_exit_confirm">Start</string>
+    <string name="zen_scope_title">Protect during Zen</string>
+    <string name="zen_scope_outgoing">Wait before calling</string>
+    <string name="zen_scope_incoming">Incoming calls</string>
+    <string name="zen_scope_both">Both</string>
 </resources>
