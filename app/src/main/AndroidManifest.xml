@@ -23,7 +23,9 @@
         L'app vérifie donc NotificationManager.canUseFullScreenIntent() au démarrage et
         ouvre les réglages dédiés si nécessaire (MainActivity).
     -->
-    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+    <uses-permission
+        android:name="android.permission.USE_FULL_SCREEN_INTENT"
+        tools:ignore="ProtectedPermissions" />
 
     <!-- Redémarrage du téléphone -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
@@ -43,7 +45,9 @@
         Console demande en plus une justification écrite (formulaire) si l'app y est
         publiée.
     -->
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission
+        android:name="android.permission.FOREGROUND_SERVICE"
+        tools:ignore="ForegroundServicePermission" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
 
     <!--
