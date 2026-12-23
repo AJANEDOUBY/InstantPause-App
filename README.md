@@ -1,6 +1,11 @@
 # Instant Pause
 
-**English** · [Español](README.es.md) · [Français](README.fr.md)
+**English** · [Español](README.es.md) · [Français](README.fr.md) · [简体中文](README.zh.md) · [हिन्दी](README.hi.md)
+
+> ✅ **Google Play:** Instant Pause is **live on Google Play** since **11 December 2026** —
+> release **1.8.0** (versionCode 19), 178 countries:
+> **https://play.google.com/store/apps/details?id=com.instantpause.app**. The signed APK
+> remains available below.
 
 > **Former name: CoolDown.** Since version **1.4.0**, the application ID is
 > `com.instantpause.app`: `com.cooldown.app` and `com.cooldown` were already taken on
@@ -18,9 +23,9 @@ window ends; try again afterward. The intercepted call cannot be resumed from th
 
 No emergency blocking, no surveillance, no server: everything stays on your phone.
 
-The interface is available in **English (default), French, Spanish, Chinese and Hindi**. Pick the
-language in the app — **Security tab › App language** (Android 13 and later) — or from
-**Settings › Apps › Instant Pause › Language**; otherwise the app follows the phone language.
+The interface is available in **English (default), Spanish, French, Simplified Chinese and
+Hindi**. Pick the language in the app — **Security tab › App language** (Android 13 and later) — or
+from **Settings › Apps › Instant Pause › Language**; otherwise the app follows the phone language.
 
 > **Current versions.** Google Play serves **1.8.0** (`versionCode 19`). The **1.9.0**
 > (`versionCode 20`, `1.9.0`) is available on GitHub Releases. It adds the two Zen cards,
@@ -289,6 +294,10 @@ Important design points:
 
 Four layers, with no dependency from the domain to the UI or Android.
 
+Since 1.8.0, **no permanent background service or watchdog runs**. A short-lived `specialUse`
+service opens the pause screen, while `BootReceiver` and `AlarmManager` only restore the previous
+sound state at boot and at window boundaries.
+
 ```
 app/src/main/java/com/instantpause/app/
 ├── CoolDownApplication.kt          # @HiltAndroidApp
@@ -360,16 +369,21 @@ The latest signed APK is in **[Releases](../../releases/latest)**:
 
 **[⬇ InstantPause-1.9.0](../../releases/download/v1.9.0/InstantPause-1.9.0.apk)** - 6.8 MB · Android 10+
 
-The previous version is **[⬇ InstantPause-1.8.0](../../releases/download/v1.8.0/InstantPause-1.8.0.apk)** - 6.7 MB.
+The previous version is **[⬇ InstantPause-1.8.0](../../releases/download/v1.8.0/InstantPause-1.8.0.apk)** - Android 10+.
 Both use the same package `com.instantpause.app` and the same signing key, so 1.9.0 installs
 over 1.8.0 and keeps your data. Debug builds use `com.instantpause.app.debug` and can live
 alongside it.
 
-Google Play: **https://play.google.com/store/apps/details?id=com.instantpause.app** (1.8.0 for now).
+> 1.8.0 is **live on Google Play**. Its signed APK is also attached to the `v1.8.0`
+> release and remains the direct download.
+
+Google Play: **https://play.google.com/store/apps/details?id=com.instantpause.app** (1.8.0).
 
 ```bash
 # Verify the integrity of the downloaded file
 sha256sum InstantPause-1.9.0.apk
+sha256sum InstantPause-1.8.0.apk
+# a14c4808f15660304801b853c3850c27900cc8bdf98f01a671377a27434c2b29
 ```
 
 > 🔄 **Package renamed in 1.4.0**: versions 1.3.x and earlier used
@@ -410,8 +424,11 @@ sha256sum InstantPause-1.9.0.apk
 
 ## Google Play
 
-The application is published under the identifier **`com.instantpause.app`** — immutable
-once the app is created in the Play Console.
+Instant Pause is **live on Google Play** since **11 December 2026**, with release 1.8.0
+(versionCode 19) in **178 countries**:
+**https://play.google.com/store/apps/details?id=com.instantpause.app**. The application is
+published under the identifier **`com.instantpause.app`** — immutable once the app is
+created in the Play Console.
 
 | Item | Value |
 |---|---|
@@ -422,7 +439,7 @@ once the app is created in the Play Console.
 | Data collection | **none** (see [Privacy](#privacy)) |
 | Privacy policy | **https://ajanedouby.github.io/instant-pause-privacy/** |
 
-Before the first publication, the Play Console requires:
+The Play Console required the following for the first publication (all completed):
 
 1. a public **privacy policy URL** — done:
    **https://ajanedouby.github.io/instant-pause-privacy/** (GitHub Pages of the public
@@ -432,7 +449,7 @@ Before the first publication, the Play Console requires:
 2. the **Data safety** form — here everything is local: "no data collected";
 3. the **justification for sensitive permissions**, to be written when submitting:
    - `ANSWER_PHONE_CALLS` (optional): hang up at 3 minutes a call to an allowed contact;
-   - `specialUse` foreground service: displaying the pause screen and the call timer;
+   - `specialUse` foreground service: briefly showing the pause screen and the call timer;
    - `USE_FULL_SCREEN_INTENT`: show the pause screen over the lock screen;
    - `READ_CONTACTS` (1.9.0 only): to declare before that version ships on Play — see
      [`docs/PERMISSIONS-PLAY.md`](docs/PERMISSIONS-PLAY.md);
@@ -474,7 +491,7 @@ verification, git tag and GitHub publication with the APK as an asset.
 .\release.ps1 -DryRun
 
 # With custom release notes
-.\release.ps1 -Notes .\notes-1.7.0.md
+.\release.ps1 -Notes .\notes-1.8.0.md
 ```
 
 If the signing credentials are set (see below), Gradle produces a signed APK directly:
@@ -581,7 +598,7 @@ implementation), which allows it to run with in-memory fakes.
 | `USE_FULL_SCREEN_INTENT` | Display on the lock screen — offered once at install on Android 14+ (non-blocking) |
 | `RECEIVE_BOOT_COMPLETED` | Re-arming after reboot |
 | `SCHEDULE_EXACT_ALARM` | Wake at the start/end of a window to restore the sound (only if *Silence during the pause* is on; inexact fallback if denied) |
-| `FOREGROUND_SERVICE` / `FOREGROUND_SERVICE_SPECIAL_USE` | Pause screen and call timer |
+| `FOREGROUND_SERVICE` / `FOREGROUND_SERVICE_SPECIAL_USE` | Pause screen and call timer (short-lived, no permanent service) |
 | `ANSWER_PHONE_CALLS` | Hang up at 3:00 a call to an allowed contact — optional, can be granted later from the Security tab |
 | `ACCESS_NOTIFICATION_POLICY` | Optional: turns on Do Not Disturb during a window (granted in the Security tab, off by default) |
 
@@ -590,7 +607,7 @@ implementation), which allows it to run with in-memory fakes.
 ## Known limitations
 
 - **VoIP calls not covered** (WhatsApp, Signal, Messenger, Telegram) — *next project,
-  outside the scope of 1.6.x*. These apps do not place calls through Telecom: they open
+  outside the scope of 1.8.x*. These apps do not place calls through Telecom: they open
   their own audio stream, and `CallScreeningService` is never consulted. No Android API
   allows a third-party app to see or reject a VoIP call. Concretely, during a protected
   window:

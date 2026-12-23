@@ -3,8 +3,9 @@
 Chaque bloc ci-dessous se copie **tel quel** dans la Play Console. Les limites de caractères
 sont indiquées et respectées.
 
-> Autres langues : `docs/description-EN.txt` (anglais) et `docs/description-ES.txt` (espagnol).
-> Les trois versions commencent par un titre de section pour qu'un aperçu tronqué vers
+> Autres langues : `docs/description-EN.txt` (anglais), `docs/description-ES.txt` (espagnol),
+> `docs/description-ZH.txt` (chinois simplifié) et `docs/description-HI.txt` (hindi).
+> Les cinq versions commencent par un titre de section pour qu'un aperçu tronqué vers
 > 700 caractères reste lisible.
 
 > Repère : dans `docs/GUIDE-PLAY.md`, ces textes se trouvent à l'**étape 3** (lignes 69 à 126).

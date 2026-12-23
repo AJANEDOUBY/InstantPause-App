@@ -15,7 +15,9 @@ vérifier après.
 | Keystore | `keystore/cooldown-release.jks` (PKCS12, 4 396 octets) | Non (`.gitignore` → `/keystore/`) |
 | Alias | `cooldown` | - |
 | Identifiants | `local.properties` → `signing.storePassword`, `signing.keyPassword` | Non (`.gitignore` → `local.properties`) |
+| Gestionnaire de secrets | KeePassXC, base locale (hors dépôt), entrée « Instant Pause - cle de televersement » | Non (hors dépôt) |
 | Lecture côté Gradle | `app/build.gradle.kts` → `signingValue(...)` | Oui (sans valeur) |
+| Fichier keystore | SHA-256 `7BAAF64EDC546D92B1391CC6AFE15FED940283A6E5B76E4CADD6ACEC2BAB1D6A` (change à chaque rotation ; l'empreinte du certificat, elle, ne change pas) | - |
 | Certificat | SHA-256 `4F:14:D6:6F:67:70:61:BC:C9:37:38:CF:62:51:B8:7B:DA:57:92:D0:F4:28:9E:27:1E:3F:D8:1B:73:1A:F0:F5` | - |
 
 Gradle accepte deux sources, dans cet ordre : la clé `signing.*` de `local.properties`, puis la
@@ -74,6 +76,37 @@ du compte. Règles appliquées le 10 novembre 2026 :
 
 Vidéos, corbeilles et versions de fichiers : après avoir retiré une copie du cloud, **vider la
 corbeille** et l'historique de versions, sinon l'ancienne copie reste accessible des semaines.
+
+### 3.2 Nettoyage du 30 novembre 2026
+
+`keystore/KEYSTORE-INFO.txt` contenait encore le mot de passe en clair, avec deux copies
+synchronisées dans OneDrive. Les fichiers ont été réécrits : ils ne portent plus que l'alias, les
+empreintes et le renvoi vers KeePassXC.
+
+| Contrôle | Résultat |
+|---|---|
+| Mot de passe dans l'historique Git | Aucune occurrence (`.jks` et `local.properties` n'ont jamais été suivis) |
+| `keystore/KEYSTORE-INFO.txt` (dépôt) | Réécrit, 0 secret |
+| `…\AndroidStudioProjects.V2\keystore\KEYSTORE-INFO.txt` | Réécrit, 0 secret |
+| `…\AndroidStudioProjects.V2-1\keystore\KEYSTORE-INFO.txt` | Ancien mot de passe, keystore **différent** (`c85cc291…`, certificat `3E:97:4A:…`) : jamais utilisé pour Play → dossier supprimé le 2 décembre 2026 |
+| Signature après nettoyage | `validateSigningRelease` → BUILD SUCCESSFUL |
+
+L'audit du disque qui a suivi a révélé **une copie supplémentaire**, hors du dépôt : un fichier de
+notes personnel synchronisé dans OneDrive contenait le mot de passe en clair, à côté d'une copie du
+`.jks` et de plusieurs clés d'API. Ces clés ont été **révoquées le 30 novembre 2026**.
+
+| Action | État |
+|---|---|
+| Rotation du mot de passe (`keytool -storepasswd`) | **fait le 2 décembre 2026** |
+| Suppression des deux fichiers de clés d'API (`GitHub api token.txt`, `Opencode Api Key.txt`) | **fait le 2 décembre 2026** |
+| Suppression du keystore obsolète `AndroidStudioProjects.V2-1` et de sa note en clair | **fait le 2 décembre 2026** |
+| Purge de l'historique de versions et de la corbeille OneDrive | **fait le 2 décembre 2026** |
+
+Le mot de passe exposé ne fonctionne plus : la rotation du 2 décembre l'a remplacé, et l'ancien
+keystore n'a jamais signé de version publiée. Côté cloud, la vérification du 2 décembre montre que
+`KEYSTORE-INFO.txt` n'a **qu'une seule version** (celle du 30 novembre, déjà nettoyée) : OneDrive ne
+conservait pas d'ancienne copie contenant le mot de passe. Le dossier `AndroidStudioProjects.V2-1` a
+été supprimé définitivement de la corbeille, et aucun fichier de clé d'API ne subsiste.
 
 ---
 
@@ -159,6 +192,29 @@ Vérification du 14 novembre 2026 : `keytool -list -v` sur `keystore/cooldown-re
 (alias `cooldown`, 4 396 octets) renvoie toujours l'empreinte
 `4F:14:D6:…:F0:F5` et une validité jusqu'au 17 mars 2054. Les copies hors ligne, elles, ne
 peuvent être contrôlées que sur leur support : à refaire lors de la prochaine rotation.
+
+---
+
+### 5.1 Rotation du 2 décembre 2026
+
+Seconde rotation, après l'audit disque du 30 novembre (mot de passe retrouvé en clair dans un
+fichier de notes OneDrive, à côté d'une copie du `.jks`).
+
+| # | Action | Résultat |
+|---|---|---|
+| 1 | Sauvegarde `keystore/backups/cooldown-release.20261202-103750.jks` | SHA-256 `076BC0…84F1`, identique à l'original |
+| 2 | Test de la commande sur une copie | nouveau mot de passe accepté, ancien refusé |
+| 3 | `keytool -storepasswd` sur le vrai fichier | OK |
+| 4 | Ancien mot de passe | refusé (`keystore password was incorrect`) |
+| 5 | Empreinte du certificat | `4F:14:D6:…:F0:F5`, inchangée |
+| 6 | `local.properties` | `signing.storePassword` mis à jour (32 caractères) ; `signing.keyPassword` absent, donc repli sur `storePassword` |
+| 7 | `gradlew :app:signingReport` | BUILD SUCCESSFUL, variante `release` sur `cooldown-release.jks` |
+| 8 | Nouveau fichier keystore | SHA-256 `7BAA…B1D6A` |
+
+Le mot de passe n'a été passé ni en argument ni dans l'historique : `keytool` a lu deux fichiers
+temporaires, supprimés après l'opération, et la valeur a été transférée à KeePassXC par le
+presse-papiers. La sauvegarde du §3 contient encore l'ancien mot de passe : la conserver hors
+ligne jusqu'à la prochaine rotation, puis la détruire.
 
 ---
 
@@ -288,7 +344,9 @@ liens vers des commits précis ne résolvent plus. Le contenu, lui, est identiqu
 ## 9. Règles d'hygiène
 
 - Le mot de passe vit dans `local.properties` et dans un gestionnaire de mots de passe. **Nulle
-  part ailleurs.**
+  part ailleurs.** Depuis le 30 novembre 2026, le gestionnaire est **KeePassXC**, avec une base
+  locale conservée hors dépôt ; les copies en clair restantes sont inventoriées et éliminées,
+  voir §3.2.
 - Ne jamais le coller dans un ticket, un chat, une capture d'écran ou un fichier de documentation.
   S'il a circulé, refaire une rotation.
 - Le fichier `keystore/KEYSTORE-INFO.txt` ne doit contenir **aucun** mot de passe : uniquement

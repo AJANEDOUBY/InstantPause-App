@@ -230,10 +230,11 @@ La désinstallation reste possible ; le dialogue l'indique.</p>
     <tr><td><code>READ_CONTACTS</code></td><td>Permettre à Android de soumettre au service de filtrage les appels des numéros enregistrés — <strong>1.9.0, facultative</strong>. Utilisée en mémoire, pendant l'appel uniquement ; le carnet n'est jamais copié, stocké ni transmis</td></tr>
     <tr><td><code>ANSWER_PHONE_CALLS</code></td><td>Raccrocher automatiquement à 3 minutes un appel vers un contact autorisé — <strong>facultative</strong>, refusable à l'installation et accordable plus tard dans l'onglet Sécurité</td></tr>
     <tr><td><code>SYSTEM_ALERT_WINDOW</code> / <code>USE_FULL_SCREEN_INTENT</code></td><td>Afficher l'écran de pause par-dessus l'écran d'appel ou de verrouillage</td></tr>
-    <tr><td><code>POST_NOTIFICATIONS</code> / <code>VIBRATE</code></td><td>Notification permanente de la protection et retours haptiques</td></tr>
+    <tr><td><code>POST_NOTIFICATIONS</code> / <code>VIBRATE</code></td><td>Alerte de blocage et retours haptiques</td></tr>
     <tr><td><code>RECEIVE_BOOT_COMPLETED</code></td><td>Réactiver la protection après un redémarrage</td></tr>
     <tr><td><code>SCHEDULE_EXACT_ALARM</code></td><td>Réveiller l'application au début et à la fin des plages pour rétablir le son, uniquement si l'option « Silence pendant la pause » est active</td></tr>
-    <tr><td><code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_SPECIAL_USE</code></td><td>Afficher l'écran de pause et le minuteur d'appel</td></tr>
+    <tr><td><code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_SPECIAL_USE</code></td><td>Afficher ponctuellement l'écran de pause et le minuteur d'appel — aucun service permanent en arrière-plan</td></tr>
+    <tr><td><code>ACCESS_NOTIFICATION_POLICY</code> (accès « Ne pas déranger »)</td><td>Activer « Ne pas déranger - prioritaires uniquement » pendant vos plages, uniquement si vous activez cette option ; le mode sonore précédent est rétabli ensuite</td></tr>
   </tbody>
 </table>
 </div>
@@ -244,6 +245,11 @@ empêcher. La permission de raccrochage est facultative : la refuser ou la retir
 au blocage, seule la coupure automatique de l'appel est perdue. Retirer le rôle Filtrage des
 appels ou <code>READ_CONTACTS</code> ne désactive que le filtrage entrant : blocage sortant, mode
 Zen, plages et contacts de confiance continuent de fonctionner.</p>
+
+<p>Depuis la version 1.8.0, l'application ne maintient <strong>aucun service permanent ni
+watchdog</strong> en arrière-plan. Après un redémarrage, ou au début et à la fin d'une plage,
+l'alarme exacte d'Android et le récepteur de démarrage réveillent l'application juste le temps de
+rétablir le mode sonore ; rien ne continue de tourner entre ces moments.</p>
 
 <h2 id="conservation">5. Durée de conservation</h2>
 <ul>
@@ -289,8 +295,8 @@ optionnelle), elle le signalerait explicitement avant activation.</p>
 has no <code>INTERNET</code> permission, no account, no analytics, no ads and no third-party SDK.
 Your passphrase (stored as a salted PBKDF2 hash), schedules, allow-listed contacts and a block log
 (purged after 90 days) stay in the app's private storage on your device. All permissions are used
-only to intercept calls, show the pause screen, hang up after 3 minutes and keep the protection
-alive; each can be revoked in Android settings. Since 1.9.0, an optional Call screening role
+only to intercept calls, show the pause screen, hang up after 3 minutes and run the short-lived
+call timer; no permanent background service runs. Each can be revoked in Android settings. Since 1.9.0, an optional Call screening role
 and <code>READ_CONTACTS</code> let the app reject incoming calls during Zen mode: the address book
 is queried in memory at call time only, never copied, stored or transmitted. Contact:
 <a href="mailto:janedouby@gmail.com">janedouby@gmail.com</a> —

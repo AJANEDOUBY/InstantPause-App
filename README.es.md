@@ -1,6 +1,11 @@
 # Instant Pause
 
-[English](README.md) · **Español** · [Français](README.fr.md)
+[English](README.md) · **Español** · [Français](README.fr.md) · [简体中文](README.zh.md) · [हिन्दी](README.hi.md)
+
+> ✅ **Google Play:** Instant Pause está **disponible en Google Play** desde el
+> **11 de diciembre de 2026** — versión **1.8.0** (versionCode 19), 178 países:
+> **https://play.google.com/store/apps/details?id=com.instantpause.app**. El APK firmado
+> sigue disponible abajo.
 
 > **Nombre anterior: CoolDown.** Desde la versión **1.4.0**, el identificador de la
 > aplicación es `com.instantpause.app`: `com.cooldown.app` y `com.cooldown` ya estaban
@@ -21,10 +26,10 @@ interceptada desde esa pantalla.
 
 Sin bloqueo de emergencia, sin vigilancia, sin servidor: todo se queda en tu teléfono.
 
-La interfaz está disponible en **inglés (por defecto), francés, español, chino e hindi**. El
-idioma se elige en la app — **pestaña Seguridad › Idioma de la aplicación** (Android 13 o
-superior) — o en **Ajustes › Aplicaciones › Instant Pause › Idioma**; si no, la app sigue el
-idioma del teléfono.
+La interfaz está disponible en **inglés (por defecto), español, francés, chino simplificado e
+hindi**. El idioma se elige en la app — **pestaña Seguridad › Idioma de la aplicación**
+(Android 13 o superior) — o en **Ajustes › Aplicaciones › Instant Pause › Idioma**; si no, la
+app sigue el idioma del teléfono.
 
 > **Versiones actuales.** Google Play distribuye la **1.8.0** (`versionCode 19`). La
 > **1.9.0** (`versionCode 20`, `1.9.0`) está disponible en GitHub Releases. Añade las dos
@@ -298,6 +303,10 @@ Puntos de diseño importantes:
 
 Organización en cuatro capas, sin dependencia del dominio hacia la UI o Android.
 
+Desde la 1.8.0, **no se ejecuta ningún servicio permanente ni watchdog**. Un servicio
+`specialUse` de corta duración abre la pantalla de pausa; `BootReceiver` y `AlarmManager` solo
+restablecen el modo de sonido al arrancar y en los límites de las franjas.
+
 ```
 app/src/main/java/com/instantpause/app/
 ├── CoolDownApplication.kt          # @HiltAndroidApp
@@ -365,16 +374,21 @@ El último APK firmado está en **[Releases](../../releases/latest)**:
 
 **[⬇ InstantPause-1.9.0](../../releases/download/v1.9.0/InstantPause-1.9.0.apk)** - 6,8 MB · Android 10+
 
-La versión anterior es **[⬇ InstantPause-1.8.0](../../releases/download/v1.8.0/InstantPause-1.8.0.apk)** - 6,7 MB.
+La versión anterior es **[⬇ InstantPause-1.8.0](../../releases/download/v1.8.0/InstantPause-1.8.0.apk)** - Android 10+.
 Ambas usan el mismo paquete `com.instantpause.app` y la misma clave de firma: la 1.9.0 se
 instala sobre la 1.8.0 conservando tus datos. Las builds de debug usan
 `com.instantpause.app.debug` y pueden convivir.
 
-Google Play: **https://play.google.com/store/apps/details?id=com.instantpause.app** (1.8.0 por ahora).
+> La 1.8.0 ya está **disponible en Google Play**. Su APK firmado también se adjunta a la
+> release `v1.8.0` y sigue siendo la descarga directa.
+
+Google Play: **https://play.google.com/store/apps/details?id=com.instantpause.app** (1.8.0).
 
 ```bash
 # Verificar la integridad del archivo descargado
 sha256sum InstantPause-1.9.0.apk
+sha256sum InstantPause-1.8.0.apk
+# a14c4808f15660304801b853c3850c27900cc8bdf98f01a671377a27434c2b29
 ```
 
 > 🔄 **Paquete renombrado en 1.4.0**: las versiones 1.3.x y anteriores usaban
@@ -417,8 +431,11 @@ sha256sum InstantPause-1.9.0.apk
 
 ## Google Play
 
-La aplicación se publica con el identificador **`com.instantpause.app`** — inmutable una
-vez creada la app en Play Console.
+Instant Pause está **disponible en Google Play** desde el **11 de diciembre de 2026**, con
+la versión 1.8.0 (versionCode 19) en **178 países**:
+**https://play.google.com/store/apps/details?id=com.instantpause.app**. La aplicación se
+publica con el identificador **`com.instantpause.app`** — inmutable una vez creada la app
+en Play Console.
 
 | Elemento | Valor |
 |---|---|
@@ -429,7 +446,7 @@ vez creada la app en Play Console.
 | Recogida de datos | **ninguna** (ver [Privacidad](#privacidad)) |
 | Política de privacidad | **https://ajanedouby.github.io/instant-pause-privacy/** |
 
-Antes de la primera publicación, Play Console exige:
+Play Console exigía lo siguiente para la primera publicación (todo completado):
 
 1. una **URL de política de privacidad** pública — hecho:
    **https://ajanedouby.github.io/instant-pause-privacy/** (GitHub Pages del repositorio
@@ -480,7 +497,7 @@ etiqueta git y publicación en GitHub con el APK como asset.
 .\release.ps1 -DryRun
 
 # Con notas de release personalizadas
-.\release.ps1 -Notes .\notes-1.7.0.md
+.\release.ps1 -Notes .\notes-1.8.0.md
 ```
 
 Si las credenciales de firma están configuradas (ver abajo), Gradle produce directamente un
@@ -586,7 +603,7 @@ Android), lo que permite ejecutarlo con fakes en memoria.
 | `USE_FULL_SCREEN_INTENT` | Visualización en pantalla bloqueada — se propone una vez al instalar en Android 14+ (no bloqueante) |
 | `RECEIVE_BOOT_COMPLETED` | Rearme tras el reinicio |
 | `SCHEDULE_EXACT_ALARM` | Despertar al inicio/fin de una franja para restablecer el sonido (solo si *Silencio durante la pausa* está activo; recurso inexacto si se deniega) |
-| `FOREGROUND_SERVICE` / `FOREGROUND_SERVICE_SPECIAL_USE` | Pantalla de pausa y temporizador de llamada |
+| `FOREGROUND_SERVICE` / `FOREGROUND_SERVICE_SPECIAL_USE` | Pantalla de pausa y temporizador de llamada (de corta duración, sin servicio permanente) |
 | `ANSWER_PHONE_CALLS` | Colgar a las 3:00 la llamada a un contacto autorizado — opcional, se puede conceder más tarde en la pestaña Seguridad |
 | `ACCESS_NOTIFICATION_POLICY` | Opcional: activa « No molestar » durante una franja (se concede en la pestaña Seguridad, desactivado por defecto) |
 
@@ -595,7 +612,7 @@ Android), lo que permite ejecutarlo con fakes en memoria.
 ## Límites conocidos
 
 - **Llamadas VoIP no cubiertas** (WhatsApp, Signal, Messenger, Telegram) — *próximo
-  proyecto, fuera del alcance de la 1.6.x*. Estas apps no llaman a través de Telecom: abren
+  proyecto, fuera del alcance de la 1.8.x*. Estas apps no llaman a través de Telecom: abren
   su propio flujo de audio, y `CallScreeningService` nunca se consulta. Ninguna API de
   Android permite a una app de terceros ver ni rechazar una llamada VoIP. En concreto,
   durante una franja protegida:

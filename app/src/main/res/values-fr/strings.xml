@@ -64,7 +64,7 @@
     <string name="setup_title">Bienvenue dans Instant Pause</string>
     <string name="setup_subtitle">Dernière étape avant la protection : choisissez votre code.</string>
     <string name="setup_explanation">Il sera demandé pour couper une plage ou la supprimer. Choisissez-le maintenant, à froid : c\'est lui qui tiendra ce soir-là.</string>
-    <string name="setup_rules">6 caractères minimum, avec au moins une lettre et un chiffre. Le code n\'est jamais stocké en clair et ne peut pas être récupéré : si vous l\'oubliez, il faudra effacer les données de l\'app.</string>
+    <string name="setup_rules">Six caractères minimum, avec au moins une lettre et un chiffre. Le code n\'est jamais stocké en clair et ne peut pas être récupéré : si vous l\'oubliez, il faudra effacer les données de l\'app.</string>
 
     <!-- Onglet Sécurité -->
     <string name="security_title">Sécurité</string>
@@ -104,10 +104,10 @@
     <string name="pause_exhale">Expirer lentement…</string>
     <string name="action_close">Fermer</string>
 
-    <!-- Étape : raccrochage à 3 minutes -->
-    <string name="hangup_title">Couper les appels à 3 minutes</string>
+    <!-- Étape : raccrochage à trois minutes -->
+    <string name="hangup_title">Couper les appels à trois minutes</string>
     <string name="hangup_body">Un contact autorisé peut toujours vous joindre — mais pas pendant une heure. Android n\'autorise une application à raccrocher qu\'avec cette permission : sans elle, vous pourriez parler indéfiniment.</string>
-    <string name="hangup_info_timer">Le décompte part du décroché : 3 minutes de parole, pas 3 minutes incluant la sonnerie.</string>
+    <string name="hangup_info_timer">Le décompte part du décroché : trois minutes de parole, pas trois minutes incluant la sonnerie.</string>
     <string name="hangup_info_end">À 0:00, la ligne est coupée. Vous repartez de zéro pour le prochain appel, autant de fois que nécessaire.</string>
     <string name="hangup_denied">L\'autorisation a été refusée définitivement : Android ne réaffichera plus la demande. Ouvrez les réglages de l\'app pour l\'accorder.</string>
     <string name="hangup_footer">Vous pouvez l\'activer plus tard dans l\'onglet Sécurité.</string>
