@@ -38,15 +38,16 @@ import javax.inject.Inject
  *    l'appel sonne normalement ;
  *  - une seule réponse à Telecom par appel, garantie par [AtomicBoolean].
  *
- * Aucune lecture du journal d'appels, aucun accès réseau, aucune nouvelle permission :
- * la décision réutilise exactement le cas d'usage des appels sortants.
+ * Aucune lecture du journal d'appels et aucun accès réseau : la décision réutilise
+ * exactement le cas d'usage des appels sortants.
  *
  * Limite imposée par Android : seuls les numéros **absents des contacts** sont soumis
- * à `onScreenCall`, sauf si l'application détient `READ_CONTACTS`. Instant Pause ne
- * demande volontairement pas cette permission : les numéros enregistrés dans le
- * carnet sonnent donc toujours, et seuls les numéros inconnus peuvent être rejetés
- * pendant le Zen. Les présentations restreinte/inconnue/indisponible ne sont pas
- * non plus transmises au service. Ces cas restent fail-open, jamais rejetés.
+ * à `onScreenCall`, sauf si l'application détient `READ_CONTACTS`. Depuis la 1.9.0,
+ * cette permission facultative est demandée uniquement à l'activation de la carte
+ * entrants : si elle est accordée, les appels des contacts enregistrés sont filtrés
+ * comme les autres ; sans elle, ils restent fail-open et sonnent toujours. Les
+ * présentations restreinte/inconnue/indisponible ne sont pas transmises au service
+ * et restent fail-open, jamais rejetées.
  */
 @AndroidEntryPoint
 class ZenCallScreeningService : CallScreeningService() {

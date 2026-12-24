@@ -14,6 +14,8 @@
     <string name="banner_battery_message">允许 → 电池 → 不受限制</string>
     <string name="banner_notifications_title">通知已禁用</string>
     <string name="banner_notifications_message">允许通知以在拦截通话时显示暂停提醒。</string>
+    <string name="banner_exact_alarm_title">精确闹钟已禁用</string>
+    <string name="banner_exact_alarm_message">声音可能延迟恢复。请在设置中允许精确闹钟。</string>
     <string name="banner_allow">允许</string>
 
     <string name="role_title">保护未启用</string>

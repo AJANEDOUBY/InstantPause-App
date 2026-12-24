@@ -26,8 +26,8 @@ Instant Pause 是一款开源 Android 应用，帮助你**抵御冲动的通话*
 可在应用中切换语言 —— **安全标签页 › 应用语言**（Android 13 及以上）—— 或前往
 **设置 › 应用 › Instant Pause › 语言**；否则应用会跟随手机语言。
 
-> **当前版本。** Google Play 提供 **1.8.0**（`versionCode 19`）。**1.9.0**（`versionCode 20`，`1.9.0`）
-> 已在 GitHub Releases 上发布。它新增了两张 Zen 卡片、可选来电过滤，以及下文所述的 Zen 退出延迟与范围。
+> **当前版本。** Google Play 提供 **1.8.0**（`versionCode 19`）。**1.9.1**（`versionCode 21`，`1.9.1`）
+> 已在 GitHub Releases 上发布。它新增了两张 Zen 卡片、可选来电过滤，以及下文所述的 Zen 退出延迟与范围；1.9.1 还增加了可打开系统设置的精确闹钟提示。
 
 ---
 
@@ -161,6 +161,7 @@ Instant Pause 是一款开源 Android 应用，帮助你**抵御冲动的通话*
 ### 🛡️ 稳健性
 - **没有常驻服务**：拦截不依赖应用保持运行 —— 每次通话时 Telecom 都会冷启动应用。
   系统只调度一个闹钟，位于时段的开始和结束，用于在开启*暂停期间静音*时恢复声音。
+- **精确闹钟**：如果 Android 在开启*暂停期间静音*时拒绝精确闹钟，应用内提示会说明原因并打开系统设置；在授权前，声音可能延迟恢复。
 - **重启**：设备重启或应用更新后，保护会自动重新生效。
 - **故障放行（fail-open）**：任何错误、任何超时或服务进程终止都会让通话正常拨出。
   最坏的情况是"电话拨出去了"，而绝不是"电话丢失了"。
@@ -345,11 +346,11 @@ app/src/main/java/com/instantpause/app/
 
 最新的签名 APK 可在 **[Releases](../../releases/latest)** 中获取：
 
-**[⬇ InstantPause-1.9.0](../../releases/download/v1.9.0/InstantPause-1.9.0.apk)** - 6.8 MB · Android 10+
+**[⬇ InstantPause-1.9.1](../../releases/download/v1.9.1/InstantPause-1.9.1.apk)** - 6.8 MB · Android 10+
 
 上一版本是 **[⬇ InstantPause-1.8.0](../../releases/download/v1.8.0/InstantPause-1.8.0.apk)** - Android 10+。
-两者使用相同的包名 `com.instantpause.app` 和相同的签名密钥，因此 1.9.0 可直接覆盖安装
-1.8.0 并保留你的数据。Debug 构建使用 `com.instantpause.app.debug`，可以共存。
+两者使用相同的包名 `com.instantpause.app` 和相同的签名密钥，因此 1.9.1 可直接覆盖安装
+1.8.0 或 1.9.0 并保留你的数据。Debug 构建使用 `com.instantpause.app.debug`，可以共存。
 
 > 1.8.0 已在 **Google Play 上线**。其签名 APK 也已附在 `v1.8.0` 发布页中，仍是直接下载渠道。
 
@@ -357,9 +358,9 @@ Google Play：**https://play.google.com/store/apps/details?id=com.instantpause.a
 
 ```bash
 # 校验下载文件的完整性
-sha256sum InstantPause-1.9.0.apk
+sha256sum InstantPause-1.9.1.apk
 sha256sum InstantPause-1.8.0.apk
-# 9a59bc055fac26317fa5d92377a3adb3be2b5fb65107c75bd705c1bcde1cfa41
+# 6418a6329d88eff668208588aa92ae5698681c10ebfb5f2ce8ce77d8c7aa695a
 # a14c4808f15660304801b853c3850c27900cc8bdf98f01a671377a27434c2b29
 ```
 
@@ -519,7 +520,7 @@ signing.keyPassword=…
 
 ## 测试
 
-170 个单元测试覆盖业务逻辑，运行时无任何 Android 依赖：
+174 个单元测试覆盖业务逻辑，运行时无任何 Android 依赖：
 
 | 测试套件 | 覆盖范围 |
 |---|---|
@@ -538,9 +539,10 @@ signing.keyPassword=…
 | `CallTimerTextTest`（3） | `2:59 / 3:00` 格式、两位数秒、无论区域设置均使用拉丁数字 |
 | `LanguageTagsTest`（5） | `fr-FR`/`es-419`/`FR`、不支持的语言回退到手机语言 |
 | `OnboardingStageTest`（11） | 步骤顺序：代码 → 挂断 → 角色 → 全屏 → 应用 |
+| `ExactAlarmNoticeTest`（4） | 精确闹钟提示：API 31+、勿扰开启、缺少权限，其余情况隐藏 |
 | `ExampleUnitTest`（1） | 测试运行器的基本检查 |
 
-合计 **170 个测试**（上表列出的是历史测试套件；1.8.0/1.9.0 的新增测试覆盖勿扰边界、通话筛选策略、Zen 退出延迟、Zen 范围及紧急号码匹配）。
+合计 **174 个测试**（上表列出的是历史测试套件；1.8.0/1.9.0 的新增测试覆盖勿扰边界、通话筛选策略、Zen 退出延迟、Zen 范围及紧急号码匹配；1.9.1 新增精确闹钟提示测试）。
 
 ```bash
 ./gradlew :app:testDebugUnitTest
@@ -568,7 +570,7 @@ signing.keyPassword=…
 | `SYSTEM_ALERT_WINDOW` | 在拨号界面之上显示暂停界面 |
 | `USE_FULL_SCREEN_INTENT` | 在锁屏上显示 —— Android 14+ 安装时提供一次（不阻塞） |
 | `RECEIVE_BOOT_COMPLETED` | 重启后重新启用保护 |
-| `SCHEDULE_EXACT_ALARM` | 在时段开始/结束时唤醒以恢复声音（仅在开启*暂停期间静音*时使用；被拒绝时回退为非精确闹钟） |
+| `SCHEDULE_EXACT_ALARM` | 在时段开始/结束时唤醒以恢复声音（仅在开启*暂停期间静音*时使用；应用内提示可打开精确闹钟设置，仍被拒绝时回退为非精确闹钟） |
 | `FOREGROUND_SERVICE` / `FOREGROUND_SERVICE_SPECIAL_USE` | 暂停界面和通话计时器（短生命周期，无常驻服务） |
 | `ANSWER_PHONE_CALLS` | 在与允许的联系人通话 3:00 时挂断 —— 可选，可稍后从安全标签页授予 |
 | `ACCESS_NOTIFICATION_POLICY` | 可选：在时段内开启勿扰模式（在安全标签页中授予，默认关闭） |

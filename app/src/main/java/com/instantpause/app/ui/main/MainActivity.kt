@@ -1,6 +1,7 @@
 package com.instantpause.app.ui.main
 
 import android.Manifest
+import android.app.AlarmManager
 import android.app.NotificationManager
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -52,6 +53,7 @@ class MainActivity : ComponentActivity() {
     private var canHangUp by mutableStateOf(false)
     private var hangupAsked by mutableStateOf(false)
     private var fullScreenIntentAllowed by mutableStateOf(true)
+    private var exactAlarmAllowed by mutableStateOf(true)
     private var notificationsEnabled by mutableStateOf(true)
 
     private val roleRequestLauncher = registerForActivityResult(
@@ -92,11 +94,13 @@ class MainActivity : ComponentActivity() {
 
         batteryOptimized = isBatteryOptimized()
         refreshFullScreenIntent()
+        refreshExactAlarmAccess()
         notificationsEnabled = areNotificationsActive()
 
         setContent {
             CoolDownTheme {
                 val roleHeld by viewModel.roleHeld.collectAsStateWithLifecycle()
+                val dndEnabled by viewModel.dndEnabled.collectAsStateWithLifecycle()
                 val securityViewModel: SecurityViewModel = hiltViewModel()
                 val lockState by securityViewModel.state.collectAsStateWithLifecycle()
                 val fullScreenAcknowledged by
@@ -152,6 +156,11 @@ class MainActivity : ComponentActivity() {
                         hasOverlayPermission = hasOverlayPermission,
                         batteryOptimized = batteryOptimized,
                         notificationsEnabled = notificationsEnabled,
+                        showExactAlarmBanner = shouldShowExactAlarmBanner(
+                            androidApi = Build.VERSION.SDK_INT,
+                            dndEnabled = dndEnabled,
+                            canScheduleExactAlarms = exactAlarmAllowed
+                        ),
                         onRequestOverlayPermission = {
                             startActivity(
                                 Intent(
@@ -161,7 +170,8 @@ class MainActivity : ComponentActivity() {
                             )
                         },
                         onRequestBatteryExemption = { requestBatteryExemption() },
-                        onRequestNotifications = { requestOrOpenNotifications() }
+                        onRequestNotifications = { requestOrOpenNotifications() },
+                        onRequestExactAlarm = { openExactAlarmSettings() }
                     )
                 }
             }
@@ -173,6 +183,7 @@ class MainActivity : ComponentActivity() {
         viewModel.refreshRole()
         hasOverlayPermission = Settings.canDrawOverlays(this)
         batteryOptimized = isBatteryOptimized()
+        refreshExactAlarmAccess()
         notificationsEnabled = areNotificationsActive()
         canHangUp = checkSelfPermission(Manifest.permission.ANSWER_PHONE_CALLS) ==
                 PackageManager.PERMISSION_GRANTED
@@ -247,6 +258,28 @@ class MainActivity : ComponentActivity() {
         }.onFailure { openAppSettings() }
     }
 
+    /**
+     * Android 12+ (et par défaut Android 14+ sur une installation neuve) peut
+     * refuser les alarmes exactes. L'option Silence pendant la pause a alors un
+     * repli inexact : ce drapeau pilote le bandeau qui mène au réglage dédié.
+     */
+    private fun refreshExactAlarmAccess() {
+        exactAlarmAllowed = Build.VERSION.SDK_INT < Build.VERSION_CODES.S ||
+                getSystemService(AlarmManager::class.java)?.canScheduleExactAlarms() == true
+    }
+
+    private fun openExactAlarmSettings() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return
+        runCatching {
+            startActivity(
+                Intent(
+                    Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM,
+                    "package:$packageName".toUri(),
+                )
+            )
+        }.onFailure { openAppSettings() }
+    }
+
     /** Vrai si l'app reste soumise à l'optimisation batterie du système. */
     private fun isBatteryOptimized(): Boolean {
         val pm = getSystemService(PowerManager::class.java) ?: return false
@@ -291,9 +324,11 @@ private fun MainScreen(
     hasOverlayPermission: Boolean,
     batteryOptimized: Boolean,
     notificationsEnabled: Boolean,
+    showExactAlarmBanner: Boolean,
     onRequestOverlayPermission: () -> Unit,
     onRequestBatteryExemption: () -> Unit,
-    onRequestNotifications: () -> Unit
+    onRequestNotifications: () -> Unit,
+    onRequestExactAlarm: () -> Unit
 ) {
     var selectedTab by remember { mutableIntStateOf(0) }
 
@@ -325,6 +360,9 @@ private fun MainScreen(
             }
             if (batteryOptimized) {
                 BatteryBanner(onRequestExemption = onRequestBatteryExemption)
+            }
+            if (showExactAlarmBanner) {
+                ExactAlarmBanner(onRequestExactAlarm = onRequestExactAlarm)
             }
             if (!notificationsEnabled) {
                 NotificationBanner(onRequestNotifications = onRequestNotifications)

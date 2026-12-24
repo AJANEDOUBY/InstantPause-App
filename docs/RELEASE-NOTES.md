@@ -261,6 +261,75 @@ New wording: "Zen mode - I prefer to wait before calling".
 
 ---
 
+## 1.9.1 — correctif alarmes exactes, publiée sur GitHub, non soumise au Play
+
+Textes de la version 1.9.1 (disponible sur GitHub Releases, **aucune soumission Play**).
+Respectent la limite de 500 caractères et la règle « trois phrases maximum, ce qui change
+pour l'utilisateur ». Ils couvrent aussi les nouveautés 1.9.0 encore absentes de Google Play
+(1.8.0 en ligne).
+
+### Français — `fr-FR`
+
+```
+<fr-FR>
+Choisissez ce que le mode Zen protège (appels sortants, entrants ou les deux) et quand vous pourrez l'arrêter.
+
+Un bandeau vous prévient si Android refuse les alarmes exactes et ouvre le réglage pour les autoriser, afin que le son revienne à l'heure prévue.
+
+Nouvelle formulation : « Mode Zen - je préfère attendre avant d'appeler ».
+</fr-FR>
+```
+
+### Anglais — `en-US`
+
+```
+<en-US>
+Choose what Zen mode protects (outgoing calls, incoming calls or both) and when you can stop it.
+
+A banner warns you if Android denies exact alarms and opens the setting to allow them, so the sound returns on time.
+
+New wording: "Zen mode - I prefer to wait before calling".
+</en-US>
+```
+
+### Espagnol — `es-ES`
+
+```
+<es-ES>
+Elige qué protege el modo Zen (llamadas salientes, entrantes o ambas) y cuándo podrás detenerlo.
+
+Un aviso te informa si Android deniega las alarmas exactas y abre el ajuste para permitirlas, para que el sonido vuelva a tiempo.
+
+Nueva formulación: «Modo Zen - prefiero esperar antes de llamar».
+</es-ES>
+```
+
+### Chinois simplifié — `zh-CN`
+
+```
+<zh-CN>
+选择 Zen 模式保护什么（去电、来电或两者），以及何时可以结束它。
+
+如果 Android 拒绝精确闹钟，应用内提示会告知你并打开设置以便授权，让声音按时恢复。
+
+新措辞："Zen 模式 - 我宁愿等一会儿再打电话"。
+</zh-CN>
+```
+
+### Hindi — `hi-IN`
+
+```
+<hi-IN>
+चुनें कि Zen मोड किसकी सुरक्षा करे (आउटगोइंग कॉल, इनकमिंग कॉल या दोनों) और आप इसे कब रोक सकते हैं।
+
+यदि Android सटीक अलार्म अस्वीकार करता है, तो एक बैनर सूचित करता है और उन्हें अनुमति देने की सेटिंग खोलता है, ताकि ध्वनि समय पर बहाल हो।
+
+नया वाक्यांश: "Zen मोड - मैं कॉल करने से पहले रुकना पसंद करता हूँ"।
+</hi-IN>
+```
+
+---
+
 ## Modèle pour la prochaine version
 
 Garde la même structure : trois phrases maximum, ce qui change pour l'utilisateur, aucun détail

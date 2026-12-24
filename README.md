@@ -27,9 +27,10 @@ The interface is available in **English (default), Spanish, French, Simplified C
 Hindi**. Pick the language in the app — **Security tab › App language** (Android 13 and later) — or
 from **Settings › Apps › Instant Pause › Language**; otherwise the app follows the phone language.
 
-> **Current versions.** Google Play serves **1.8.0** (`versionCode 19`). The **1.9.0**
-> (`versionCode 20`, `1.9.0`) is available on GitHub Releases. It adds the two Zen cards,
-> the optional incoming-call filtering and the Zen exit delay and scope described below.
+> **Current versions.** Google Play serves **1.8.0** (`versionCode 19`). The **1.9.1**
+> (`versionCode 21`, `1.9.1`) is available on GitHub Releases. It adds the two Zen cards,
+> the optional incoming-call filtering and the Zen exit delay and scope described below,
+> plus an exact-alarm banner that opens the system setting.
 
 ---
 
@@ -178,6 +179,8 @@ See [Protection lock](#protection-lock).
 - **No permanent service**: blocking does not depend on the app staying alive — Telecom restarts
   the app cold on every call. Only one alarm is scheduled, at the start and end of a window,
   to restore the sound when *Silence during the pause* is on.
+- **Exact alarms**: if Android denies exact alarms while *Silence during the pause* is on,
+  a banner explains it and opens the system setting; until then, the sound may return late.
 - **Restart**: protection is re-armed after a reboot or an update.
 - **Fail-open**: any error, any timeout or a service death lets the call through. The
   worst case is "the call goes through", never "the call is lost".
@@ -367,12 +370,12 @@ No network dependency, no analytics, no account.
 
 The latest signed APK is in **[Releases](../../releases/latest)**:
 
-**[⬇ InstantPause-1.9.0](../../releases/download/v1.9.0/InstantPause-1.9.0.apk)** - 6.8 MB · Android 10+
+**[⬇ InstantPause-1.9.1](../../releases/download/v1.9.1/InstantPause-1.9.1.apk)** - 6.8 MB · Android 10+
 
 The previous version is **[⬇ InstantPause-1.8.0](../../releases/download/v1.8.0/InstantPause-1.8.0.apk)** - Android 10+.
-Both use the same package `com.instantpause.app` and the same signing key, so 1.9.0 installs
-over 1.8.0 and keeps your data. Debug builds use `com.instantpause.app.debug` and can live
-alongside it.
+Both use the same package `com.instantpause.app` and the same signing key, so 1.9.1 installs
+over 1.8.0 or 1.9.0 and keeps your data. Debug builds use `com.instantpause.app.debug` and can
+live alongside it.
 
 > 1.8.0 is **live on Google Play**. Its signed APK is also attached to the `v1.8.0`
 > release and remains the direct download.
@@ -381,9 +384,9 @@ Google Play: **https://play.google.com/store/apps/details?id=com.instantpause.ap
 
 ```bash
 # Verify the integrity of the downloaded file
-sha256sum InstantPause-1.9.0.apk
+sha256sum InstantPause-1.9.1.apk
 sha256sum InstantPause-1.8.0.apk
-# 9a59bc055fac26317fa5d92377a3adb3be2b5fb65107c75bd705c1bcde1cfa41
+# 6418a6329d88eff668208588aa92ae5698681c10ebfb5f2ce8ce77d8c7aa695a
 # a14c4808f15660304801b853c3850c27900cc8bdf98f01a671377a27434c2b29
 ```
 
@@ -452,7 +455,7 @@ The Play Console required the following for the first publication (all completed
    - `ANSWER_PHONE_CALLS` (optional): hang up at 3 minutes a call to an allowed contact;
    - `specialUse` foreground service: briefly showing the pause screen and the call timer;
    - `USE_FULL_SCREEN_INTENT`: show the pause screen over the lock screen;
-   - `READ_CONTACTS` (1.9.0 only): to declare before that version ships on Play — see
+   - `READ_CONTACTS` (since 1.9.0): to declare before 1.9.1 ships on Play — see
      [`docs/PERMISSIONS-PLAY.md`](docs/PERMISSIONS-PLAY.md);
 4. the **foreground services** usage declaration (separate form).
 
@@ -547,7 +550,7 @@ The tag created is `v<versionName>`; `versionName`/`versionCode` must be increme
 
 ## Tests
 
-170 unit tests cover the business logic, with no Android dependency at runtime:
+174 unit tests cover the business logic, with no Android dependency at runtime:
 
 | Suite | Coverage |
 |---|---|
@@ -566,11 +569,12 @@ The tag created is `v<versionName>`; `versionName`/`versionCode` must be increme
 | `CallTimerTextTest` (3) | `2:59 / 3:00` format, two-digit seconds, Latin digits whatever the locale |
 | `LanguageTagsTest` (5) | `fr-FR`/`es-419`/`FR`, unsupported language falls back to the phone |
 | `OnboardingStageTest` (11) | step order: code → hang-up → role → full screen → app |
+| `ExactAlarmNoticeTest` (4) | exact-alarm banner: API 31+, DND on, permission missing, hidden otherwise |
 | `ExampleUnitTest` (1) | sanity check of the test runner |
 
-That is **170 tests** in total (the table above lists the historical suites; the 1.8.0/1.9.0
+That is **174 tests** in total (the table above lists the historical suites; the 1.8.0/1.9.0
 additions cover DND boundaries, the call-screening policy, the Zen exit delay, the Zen
-scope and emergency matching).
+scope and emergency matching, and 1.9.1 adds the exact-alarm banner).
 
 ```bash
 ./gradlew :app:testDebugUnitTest
@@ -598,7 +602,7 @@ implementation), which allows it to run with in-memory fakes.
 | `SYSTEM_ALERT_WINDOW` | Show the pause screen above the dialer |
 | `USE_FULL_SCREEN_INTENT` | Display on the lock screen — offered once at install on Android 14+ (non-blocking) |
 | `RECEIVE_BOOT_COMPLETED` | Re-arming after reboot |
-| `SCHEDULE_EXACT_ALARM` | Wake at the start/end of a window to restore the sound (only if *Silence during the pause* is on; inexact fallback if denied) |
+| `SCHEDULE_EXACT_ALARM` | Wake at the start/end of a window to restore the sound (only if *Silence during the pause* is on; the in-app banner opens the exact alarm setting, inexact fallback if still denied) |
 | `FOREGROUND_SERVICE` / `FOREGROUND_SERVICE_SPECIAL_USE` | Pause screen and call timer (short-lived, no permanent service) |
 | `ANSWER_PHONE_CALLS` | Hang up at 3:00 a call to an allowed contact — optional, can be granted later from the Security tab |
 | `ACCESS_NOTIFICATION_POLICY` | Optional: turns on Do Not Disturb during a window (granted in the Security tab, off by default) |

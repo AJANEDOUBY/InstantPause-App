@@ -24,6 +24,8 @@
     <string name="banner_battery_message">Permitir → Batería → Sin restricciones</string>
     <string name="banner_notifications_title">Notificaciones desactivadas</string>
     <string name="banner_notifications_message">Permita las notificaciones para mostrar alertas de pausa al bloquear una llamada.</string>
+    <string name="banner_exact_alarm_title">Alarmas exactas desactivadas</string>
+    <string name="banner_exact_alarm_message">El sonido puede volver tarde. Permite las alarmas exactas en los ajustes.</string>
     <string name="banner_allow">Permitir</string>
 
     <!-- Pantalla de activación del rol -->

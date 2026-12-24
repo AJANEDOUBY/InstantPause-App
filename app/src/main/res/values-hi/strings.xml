@@ -14,6 +14,8 @@
     <string name="banner_battery_message">अनुमति दें → बैटरी → असीमित</string>
     <string name="banner_notifications_title">सूचनाएँ अक्षम हैं</string>
     <string name="banner_notifications_message">कॉल ब्लॉक होने पर विराम अलर्ट दिखाने के लिए सूचनाओं की अनुमति दें।</string>
+    <string name="banner_exact_alarm_title">सटीक अलार्म अक्षम हैं</string>
+    <string name="banner_exact_alarm_message">ध्वनि देर से वापस आ सकती है। सेटिंग्स में सटीक अलार्म की अनुमति दें।</string>
     <string name="banner_allow">अनुमति दें</string>
 
     <string name="role_title">सुरक्षा सक्षम नहीं है</string>

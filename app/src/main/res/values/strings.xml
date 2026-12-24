@@ -22,6 +22,8 @@
     <string name="banner_battery_message">Allow → Battery → Unrestricted</string>
     <string name="banner_notifications_title">Notifications disabled</string>
     <string name="banner_notifications_message">Allow notifications to display pause alerts when a call is blocked.</string>
+    <string name="banner_exact_alarm_title">Exact alarms disabled</string>
+    <string name="banner_exact_alarm_message">The sound may return late. Allow exact alarms in settings.</string>
     <string name="banner_allow">Allow</string>
 
     <!-- Écran d'activation du rôle -->

@@ -11,8 +11,10 @@ import com.instantpause.app.domain.protection.ProtectionAlarms
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -40,6 +42,14 @@ class MainViewModel @Inject constructor(
     /** `null` tant que la valeur n'est pas chargée, comme pour le plein écran. */
     private val _hangupPromptDone = MutableStateFlow<Boolean?>(null)
     val hangupPromptDone: StateFlow<Boolean?> = _hangupPromptDone.asStateFlow()
+
+    /** Vrai si l'option « Silence pendant la pause » est active (alarmes exactes utiles). */
+    val dndEnabled: StateFlow<Boolean> = prefs.dndEnabled
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5_000),
+            initialValue = false
+        )
 
     init {
         // Charge l'état initial du bandeau d'aide (visible si pas encore fermé)

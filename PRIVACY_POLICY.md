@@ -3,7 +3,7 @@
 
 **English** · [Español](#política-de-privacidad--instant-pause) · [Français](#politique-de-confidentialité--instant-pause) · [简体中文](#zh) · [हिन्दी](#hi)
 
-**Last updated: 23 December 2026**
+**Last updated: 24 December 2026**
 
 Instant Pause (`com.instantpause.app`) is an Android app that helps you resist impulsive calls.
 This policy explains, plainly, what data the app uses and what it does not do with it.
@@ -112,7 +112,7 @@ permission, role or service. Uninstalling the app remains possible; the dialog s
 | `SYSTEM_ALERT_WINDOW` / `USE_FULL_SCREEN_INTENT` | Show the pause screen over the call screen or the lock screen |
 | `POST_NOTIFICATIONS` / `VIBRATE` | Block alert and haptic feedback |
 | `RECEIVE_BOOT_COMPLETED` | Re-enable protection after a reboot |
-| `SCHEDULE_EXACT_ALARM` | Wake the app at the start and end of your windows to restore the sound, only if you enabled *Silence during the pause* |
+| `SCHEDULE_EXACT_ALARM` | Wake the app at the start and end of your windows to restore the sound, only if you enabled *Silence during the pause*. If Android denies exact alarms, a banner explains it and opens the system setting |
 | `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_SPECIAL_USE` | Briefly show the pause screen and the call timer — no permanent background service |
 | `ACCESS_NOTIFICATION_POLICY` (Do Not Disturb access) | Switch to *Do Not Disturb - priority only* during your windows, **only if you turn that option on**. The sound mode set before the window is restored afterwards |
 
@@ -164,7 +164,7 @@ state so explicitly before activation.
 
 [English](#privacy-policy--instant-pause) · **Español** · [Français](#politique-de-confidentialité--instant-pause) · [简体中文](#zh) · [हिन्दी](#hi)
 
-**Última actualización: 23 de diciembre de 2026**
+**Última actualización: 24 de diciembre de 2026**
 
 Instant Pause (`com.instantpause.app`) es una aplicación Android que te ayuda a resistir las
 llamadas impulsivas. Esta política explica, sin rodeos, qué datos utiliza la aplicación y qué no
@@ -279,7 +279,7 @@ nuevo. Desinstalar la app sigue siendo posible; el diálogo lo indica.
 | `SYSTEM_ALERT_WINDOW` / `USE_FULL_SCREEN_INTENT` | Mostrar la pantalla de pausa sobre la pantalla de llamada o de bloqueo |
 | `POST_NOTIFICATIONS` / `VIBRATE` | Aviso de bloqueo y respuestas hápticas |
 | `RECEIVE_BOOT_COMPLETED` | Reactivar la protección tras un reinicio |
-| `SCHEDULE_EXACT_ALARM` | Despertar la app al inicio y al final de tus franjas para restablecer el sonido, solo si activaste *Silencio durante la pausa* |
+| `SCHEDULE_EXACT_ALARM` | Despertar la app al inicio y al final de tus franjas para restablecer el sonido, solo si activaste *Silencio durante la pausa*. Si Android deniega las alarmas exactas, un aviso lo explica y abre el ajuste del sistema |
 | `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_SPECIAL_USE` | Mostrar puntualmente la pantalla de pausa y el temporizador de llamada — sin servicio permanente en segundo plano |
 | `ACCESS_NOTIFICATION_POLICY` (acceso a No molestar) | Activar *No molestar - solo prioridad* durante tus franjas, **solo si activas esa opción**. El modo de sonido anterior se restablece después |
 
@@ -336,7 +336,7 @@ sincronización opcional), lo indicaría explícitamente antes de activarse.
 
 [English](#privacy-policy--instant-pause) · [Español](#política-de-privacidad--instant-pause) · **Français** · [简体中文](#zh) · [हिन्दी](#hi)
 
-**Dernière mise à jour : 23 décembre 2026**
+**Dernière mise à jour : 24 décembre 2026**
 
 Instant Pause (`com.instantpause.app`) est une application Android qui vous aide à résister aux
 appels impulsifs. Cette politique explique, sans détour, quelles données l'application utilise et
@@ -452,7 +452,7 @@ La désinstallation reste possible ; le dialogue l'indique.
 | `SYSTEM_ALERT_WINDOW` / `USE_FULL_SCREEN_INTENT` | Afficher l'écran de pause par-dessus l'écran d'appel ou de verrouillage |
 | `POST_NOTIFICATIONS` / `VIBRATE` | Alerte de blocage et retours haptiques |
 | `RECEIVE_BOOT_COMPLETED` | Réactiver la protection après un redémarrage |
-| `SCHEDULE_EXACT_ALARM` | Réveiller l'application au début et à la fin de vos plages pour rétablir le son, uniquement si vous activez *Silence pendant la pause* |
+| `SCHEDULE_EXACT_ALARM` | Réveiller l'application au début et à la fin de vos plages pour rétablir le son, uniquement si vous activez *Silence pendant la pause*. Si Android refuse les alarmes exactes, un bandeau l'explique et ouvre le réglage système |
 | `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_SPECIAL_USE` | Afficher ponctuellement l'écran de pause et le minuteur d'appel — aucun service permanent en arrière-plan |
 | `ACCESS_NOTIFICATION_POLICY` (accès « Ne pas déranger ») | Activer *Ne pas déranger - prioritaires uniquement* pendant vos plages, **uniquement si vous activez cette option**. Le mode sonore d'avant la plage est rétabli ensuite |
 
@@ -509,7 +509,7 @@ optionnelle), elle le signalerait explicitement avant activation.
 
 [English](#privacy-policy--instant-pause) · [Español](#política-de-privacidad--instant-pause) · [Français](#politique-de-confidentialité--instant-pause) · **简体中文** · [हिन्दी](#hi)
 
-**最后更新：2026 年 12 月 23 日**
+**最后更新：2026 年 12 月 24 日**
 
 Instant Pause（`com.instantpause.app`）是一款帮助你抵抗冲动通话的 Android 应用。本政策以平实的语言说明应用使用了哪些数据，以及不会用这些数据做什么。
 
@@ -585,7 +585,7 @@ Instant Pause（`com.instantpause.app`）是一款帮助你抵抗冲动通话的
 | `SYSTEM_ALERT_WINDOW` / `USE_FULL_SCREEN_INTENT` | 在通话界面或锁屏之上显示暂停界面 |
 | `POST_NOTIFICATIONS` / `VIBRATE` | 拦截提醒与触觉反馈 |
 | `RECEIVE_BOOT_COMPLETED` | 重启后重新启用保护 |
-| `SCHEDULE_EXACT_ALARM` | 在你的时段开始和结束时唤醒应用以恢复声音，仅在你启用*暂停期间静音*时使用 |
+| `SCHEDULE_EXACT_ALARM` | 在你的时段开始和结束时唤醒应用以恢复声音，仅在你启用*暂停期间静音*时使用。如果 Android 拒绝精确闹钟，应用内提示会说明原因并打开系统设置 |
 | `FOREGROUND_SERVICE`、`FOREGROUND_SERVICE_SPECIAL_USE` | 短暂显示暂停界面和通话计时器 — 没有常驻后台服务 |
 | `ACCESS_NOTIFICATION_POLICY`（勿扰访问） | 在你的时段期间切换到*勿扰 — 仅优先事项*，**仅在你开启该选项时**。时段之前设置的声音模式会在之后恢复 |
 
@@ -627,7 +627,7 @@ Instant Pause（`com.instantpause.app`）是一款帮助你抵抗冲动通话的
 
 [English](#privacy-policy--instant-pause) · [Español](#política-de-privacidad--instant-pause) · [Français](#politique-de-confidentialité--instant-pause) · [简体中文](#zh) · **हिन्दी**
 
-**अंतिम अद्यतन: 23 दिसंबर 2026**
+**अंतिम अद्यतन: 24 दिसंबर 2026**
 
 Instant Pause (`com.instantpause.app`) एक Android ऐप है जो आपको आवेगपूर्ण कॉलों का विरोध करने में मदद करता है। यह नीति सरल भाषा में बताती है कि ऐप कौन-सा डेटा उपयोग करता है और उसके साथ क्या नहीं करता।
 
@@ -703,7 +703,7 @@ Zen अवधि के आरंभ में आप चुन सकते ह
 | `SYSTEM_ALERT_WINDOW` / `USE_FULL_SCREEN_INTENT` | कॉल स्क्रीन या लॉक स्क्रीन के ऊपर पॉज़ स्क्रीन दिखाना |
 | `POST_NOTIFICATIONS` / `VIBRATE` | ब्लॉक अलर्ट और हैप्टिक फ़ीडबैक |
 | `RECEIVE_BOOT_COMPLETED` | रीबूट के बाद सुरक्षा फिर से सक्षम करना |
-| `SCHEDULE_EXACT_ALARM` | साउंड बहाल करने के लिए आपकी अवधि के आरंभ और अंत में ऐप को जगाना, केवल यदि आपने *पॉज़ के दौरान मौन* सक्षम किया है |
+| `SCHEDULE_EXACT_ALARM` | साउंड बहाल करने के लिए आपकी अवधि के आरंभ और अंत में ऐप को जगाना, केवल यदि आपने *पॉज़ के दौरान मौन* सक्षम किया है। यदि Android सटीक अलार्म अस्वीकार करता है, तो बैनर इसकी जानकारी देता है और सिस्टम सेटिंग खोलता है |
 | `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_SPECIAL_USE` | संक्षेप में पॉज़ स्क्रीन और कॉल टाइमर दिखाना — कोई स्थायी पृष्ठभूमि सेवा नहीं |
 | `ACCESS_NOTIFICATION_POLICY` (परेशान न करें पहुँच) | आपकी अवधि के दौरान *परेशान न करें - केवल प्राथमिक* पर स्विच करना, **केवल यदि आप वह विकल्प चालू करते हैं**। अवधि से पहले सेट किया गया साउंड मोड बाद में बहाल किया जाता है |
 

@@ -29,10 +29,10 @@ hindi**. La langue se choisit dans l'app — **onglet Sécurité › Langue de l
 (Android 13 et plus) — ou dans **Réglages › Applications › Instant Pause › Langue** ; sinon
 l'app suit la langue du téléphone.
 
-> **Versions en cours.** Google Play diffuse la **1.8.0** (`versionCode 19`). La **1.9.0**
-> (`versionCode 20`, `1.9.0`) est disponible sur GitHub Releases. Elle apporte les deux
+> **Versions en cours.** Google Play diffuse la **1.8.0** (`versionCode 19`). La **1.9.1**
+> (`versionCode 21`, `1.9.1`) est disponible sur GitHub Releases. Elle apporte les deux
 > cartes Zen, le filtrage facultatif des appels entrants et le délai et la portée du Zen
-> décrits plus bas.
+> décrits plus bas, ainsi qu'un bandeau d'alarmes exactes qui ouvre le réglage système.
 
 ---
 
@@ -184,6 +184,9 @@ Voir la section [Verrou de protection](#verrou-de-protection).
 - **Aucun service permanent** : le blocage ne dépend pas de la survie de l'app — Telecom la
   relance à froid à chaque appel. Une seule alarme est posée, au début et à la fin d'une plage,
   pour rétablir le son quand *Silence pendant la pause* est actif.
+- **Alarmes exactes** : si Android refuse les alarmes exactes alors que *Silence pendant la pause*
+  est actif, un bandeau l'explique et ouvre le réglage système ; tant que l'autorisation reste
+  refusée, le son peut revenir en retard.
 - **Redémarrage** : la protection est ré-armée après un reboot ou une mise à jour.
 - **Fail-open** : toute erreur, tout timeout ou une mort du service laisse passer l'appel.
   Le pire scénario est « l'appel passe », jamais « l'appel est perdu ».
@@ -368,11 +371,11 @@ Aucune dépendance réseau, aucun analytics, aucun compte.
 
 Le dernier APK signé est dans les **[Releases](../../releases/latest)** :
 
-**[⬇ InstantPause-1.9.0](../../releases/download/v1.9.0/InstantPause-1.9.0.apk)** - 6,8 Mo · Android 10+
+**[⬇ InstantPause-1.9.1](../../releases/download/v1.9.1/InstantPause-1.9.1.apk)** - 6,8 Mo · Android 10+
 
 La version précédente est **[⬇ InstantPause-1.8.0](../../releases/download/v1.8.0/InstantPause-1.8.0.apk)** - Android 10+.
 Les deux utilisent le même paquet `com.instantpause.app` et la même clé de signature :
-la 1.9.0 s'installe par-dessus la 1.8.0 en conservant vos données. Les builds de debug
+la 1.9.1 s'installe par-dessus la 1.8.0 ou la 1.9.0 en conservant vos données. Les builds de debug
 utilisent `com.instantpause.app.debug` et peuvent coexister.
 
 > La 1.8.0 est **disponible sur Google Play**. Son APK signé est également joint à la
@@ -382,9 +385,9 @@ Google Play : **https://play.google.com/store/apps/details?id=com.instantpause.a
 
 ```bash
 # Vérifier l'intégrité du fichier téléchargé
-sha256sum InstantPause-1.9.0.apk
+sha256sum InstantPause-1.9.1.apk
 sha256sum InstantPause-1.8.0.apk
-# 9a59bc055fac26317fa5d92377a3adb3be2b5fb65107c75bd705c1bcde1cfa41
+# 6418a6329d88eff668208588aa92ae5698681c10ebfb5f2ce8ce77d8c7aa695a
 # a14c4808f15660304801b853c3850c27900cc8bdf98f01a671377a27434c2b29
 ```
 
@@ -547,7 +550,7 @@ Le tag créé est `v<versionName>` ; il faut incrémenter `versionName`/`version
 
 ## Tests
 
-170 tests unitaires couvrent la logique métier, sans dépendance Android au runtime :
+174 tests unitaires couvrent la logique métier, sans dépendance Android au runtime :
 
 | Suite | Couverture |
 |---|---|
@@ -566,11 +569,12 @@ Le tag créé est `v<versionName>` ; il faut incrémenter `versionName`/`version
 | `CallTimerTextTest` (3) | format `2:59 / 3:00`, secondes sur deux chiffres, chiffres latins quelle que soit la locale |
 | `LanguageTagsTest` (5) | `fr-FR`/`es-419`/`FR`, langue non traduite → langue du téléphone |
 | `OnboardingStageTest` (11) | ordre des étapes : code → raccrochage → rôle → plein écran → app |
+| `ExactAlarmNoticeTest` (4) | bandeau alarmes exactes : API 31+, silence actif, autorisation absente, masqué sinon |
 | `ExampleUnitTest` (1) | contrôle de bon fonctionnement du lanceur de tests |
 
-Soit **170 tests** au total (le tableau ci-dessus liste les suites historiques ; les ajouts
+Soit **174 tests** au total (le tableau ci-dessus liste les suites historiques ; les ajouts
 1.8.0/1.9.0 couvrent les frontières DND, la politique de filtrage, le délai et la portée du
-Zen, et les numéros d'urgence).
+Zen, et les numéros d'urgence ; la 1.9.1 ajoute le bandeau d'alarmes exactes).
 
 ```bash
 ./gradlew :app:testDebugUnitTest
@@ -598,7 +602,7 @@ ce qui permet de l'exécuter avec des fakes en mémoire.
 | `SYSTEM_ALERT_WINDOW` | Affichage de l'écran de pause au-dessus du dialer |
 | `USE_FULL_SCREEN_INTENT` | Affichage sur écran verrouillé — proposé une fois à l'installation sur Android 14+ (non bloquant) |
 | `RECEIVE_BOOT_COMPLETED` | Ré-armement après redémarrage |
-| `SCHEDULE_EXACT_ALARM` | Réveil au début/à la fin d'une plage pour rétablir le son (uniquement si *Silence pendant la pause* est actif ; repli inexact si refusée) |
+| `SCHEDULE_EXACT_ALARM` | Réveil au début/à la fin d'une plage pour rétablir le son (uniquement si *Silence pendant la pause* est actif ; le bandeau ouvre le réglage des alarmes exactes, repli inexact si toujours refusée) |
 | `FOREGROUND_SERVICE` / `FOREGROUND_SERVICE_SPECIAL_USE` | Écran de pause et minuteur d'appel (de courte durée, aucun service permanent) |
 | `ANSWER_PHONE_CALLS` | Raccrocher à 3:00 l'appel vers un contact autorisé — facultative, accordable plus tard depuis l'onglet Sécurité |
 | `ACCESS_NOTIFICATION_POLICY` | Optionnel : active « Ne pas déranger » pendant une plage (accordée dans l'onglet Sécurité, désactivé par défaut) |

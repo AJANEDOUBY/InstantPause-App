@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.BatteryAlert
 import androidx.compose.material.icons.filled.NotificationsOff
+import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Security
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
@@ -110,6 +111,23 @@ fun BatteryBanner(
         containerColor = Color(0xFFB45309),
         icon = Icons.Default.BatteryAlert,
         onClick = onRequestExemption,
+        modifier = modifier
+    )
+}
+
+/** Bandeau affiché quand les alarmes exactes sont refusées par le système. */
+@Composable
+fun ExactAlarmBanner(
+    modifier: Modifier = Modifier,
+    onRequestExactAlarm: () -> Unit
+) {
+    CompactBanner(
+        title = stringResource(R.string.banner_exact_alarm_title),
+        message = stringResource(R.string.banner_exact_alarm_message),
+        actionLabel = stringResource(R.string.banner_allow),
+        containerColor = Color(0xFF7C3AED),
+        icon = Icons.Default.Schedule,
+        onClick = onRequestExactAlarm,
         modifier = modifier
     )
 }

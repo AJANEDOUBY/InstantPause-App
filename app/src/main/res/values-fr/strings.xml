@@ -19,6 +19,8 @@
     <string name="banner_battery_message">Autoriser → Batterie → Non restreinte</string>
     <string name="banner_notifications_title">Notifications désactivées</string>
     <string name="banner_notifications_message">Autorisez les notifications pour afficher les alertes de pause lors d’un blocage.</string>
+    <string name="banner_exact_alarm_title">Alarmes exactes désactivées</string>
+    <string name="banner_exact_alarm_message">Le son peut revenir en retard. Autorisez les alarmes exactes dans les réglages.</string>
     <string name="banner_allow">Autoriser</string>
 
     <!-- Écran d'activation du rôle -->

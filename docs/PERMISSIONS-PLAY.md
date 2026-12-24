@@ -338,9 +338,9 @@ raisonnable (quelques Mo). Ne pas flouter : la vidéo doit rester lisible.
 
 ---
 
-## 7. `READ_CONTACTS` et rôle de filtrage (1.9.0 — à préparer, pas à soumettre)
+## 7. `READ_CONTACTS` et rôle de filtrage (depuis 1.9.0 — à préparer, pas à soumettre)
 
-**Aucune déclaration à déposer tant que la 1.9.0 n'est pas envoyée sur le Play** (décision du
+**Aucune déclaration à déposer tant que la 1.9.x n'est pas envoyée sur le Play** (décision du
 23 décembre 2026 : finaliser la version d'abord, ne rien envoyer). Ce qui suit est prêt pour ce
 moment-là.
 
@@ -373,10 +373,10 @@ trusted contacts, Do Not Disturb option) keeps working; only incoming filtering 
    du carnet est une vérification en mémoire, pas une collecte ni un transfert.
 2. `PRIVACY_POLICY.md`, `docs/index.html` et la page publique
    <https://ajanedouby.github.io/instant-pause-privacy/> décrivent déjà ce fonctionnement
-   (mise à jour du 23 décembre 2026) : **ne pas publier la page sans ce texte**.
+   (mise à jour du 24 décembre 2026) : **ne pas publier la page sans ce texte**.
 3. La vidéo de démonstration du §6 reste valable pour `specialUse` ; ne pas y montrer de vrai
    numéro de contact.
-4. Les packs boutique EN/ZH/HI doivent être passés sur les textes 1.9.0 avant tout envoi.
+4. Les packs boutique EN/ZH/HI doivent être passés sur les textes 1.9.x avant tout envoi.
 5. Le **délai de sortie** et la **portée du Zen** (1.9.0) ne demandent **aucune
    déclaration supplémentaire** : ce sont deux préférences locales du DataStore privé, sans
    permission, rôle, service ni réseau. `zen_scope` absent vaut « les deux » pour la
