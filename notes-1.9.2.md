@@ -31,7 +31,7 @@ Aucune nouvelle permission par rapport à la 1.9.1.
 SHA-256 de l'APK `InstantPause-1.9.2.apk` :
 
 ```
-c52897b6837ad3f0e43b54f7cd828e22758c8ac7f1808c58931edb1a03042627
+001642cdb50e8c8832098b443976a025a7a917a6dfb80ea17c016e914e694c5b
 ```
 
 ## Mise à jour

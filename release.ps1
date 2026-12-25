@@ -240,7 +240,9 @@ Write-Ok "tag pousse"
 Write-Step "Release GitHub"
 
 if ($Notes -and (Test-Path $Notes)) {
-    $body = Get-Content $Notes -Raw
+    # ReadAllText force UTF-8 sous Windows PowerShell 5.1 et retourne une vraie
+    # chaine (Get-Content -Raw attache des proprietes ETS qui cassent ConvertTo-Json).
+    $body = [System.IO.File]::ReadAllText((Resolve-Path $Notes), [System.Text.Encoding]::UTF8)
 } else {
     $body = @"
 Instant Pause $versionName
