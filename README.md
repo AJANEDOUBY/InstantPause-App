@@ -27,10 +27,10 @@ The interface is available in **English (default), Spanish, French, Simplified C
 Hindi**. Pick the language in the app — **Security tab › App language** (Android 13 and later) — or
 from **Settings › Apps › Instant Pause › Language**; otherwise the app follows the phone language.
 
-> **Current versions.** Google Play serves **1.8.0** (`versionCode 19`). The **1.9.1**
-> (`versionCode 21`, `1.9.1`) is available on GitHub Releases. It adds the two Zen cards,
+> **Current versions.** Google Play serves **1.8.0** (`versionCode 19`). The **1.9.2**
+> (`versionCode 22`, `1.9.2`) is available on GitHub Releases. It adds the two Zen cards,
 > the optional incoming-call filtering and the Zen exit delay and scope described below,
-> plus an exact-alarm banner that opens the system setting.
+> plus the exact-alarm banner and the corrected battery instruction in all five languages.
 
 ---
 
@@ -370,11 +370,11 @@ No network dependency, no analytics, no account.
 
 The latest signed APK is in **[Releases](../../releases/latest)**:
 
-**[⬇ InstantPause-1.9.1](../../releases/download/v1.9.1/InstantPause-1.9.1.apk)** - 6.8 MB · Android 10+
+**[⬇ InstantPause-1.9.2](../../releases/download/v1.9.2/InstantPause-1.9.2.apk)** - 6.8 MB · Android 10+
 
-The previous version is **[⬇ InstantPause-1.8.0](../../releases/download/v1.8.0/InstantPause-1.8.0.apk)** - Android 10+.
-Both use the same package `com.instantpause.app` and the same signing key, so 1.9.1 installs
-over 1.8.0 or 1.9.0 and keeps your data. Debug builds use `com.instantpause.app.debug` and can
+The previous version is **[⬇ InstantPause-1.9.1](../../releases/download/v1.9.1/InstantPause-1.9.1.apk)** - Android 10+.
+Both use the same package `com.instantpause.app` and the same signing key, so 1.9.2 installs
+over 1.8.0, 1.9.0 or 1.9.1 and keeps your data. Debug builds use `com.instantpause.app.debug` and can
 live alongside it.
 
 > 1.8.0 is **live on Google Play**. Its signed APK is also attached to the `v1.8.0`
@@ -384,10 +384,10 @@ Google Play: **https://play.google.com/store/apps/details?id=com.instantpause.ap
 
 ```bash
 # Verify the integrity of the downloaded file
+sha256sum InstantPause-1.9.2.apk
 sha256sum InstantPause-1.9.1.apk
-sha256sum InstantPause-1.8.0.apk
+# c52897b6837ad3f0e43b54f7cd828e22758c8ac7f1808c58931edb1a03042627
 # 6418a6329d88eff668208588aa92ae5698681c10ebfb5f2ce8ce77d8c7aa695a
-# a14c4808f15660304801b853c3850c27900cc8bdf98f01a671377a27434c2b29
 ```
 
 > 🔄 **Package renamed in 1.4.0**: versions 1.3.x and earlier used
@@ -455,7 +455,7 @@ The Play Console required the following for the first publication (all completed
    - `ANSWER_PHONE_CALLS` (optional): hang up at 3 minutes a call to an allowed contact;
    - `specialUse` foreground service: briefly showing the pause screen and the call timer;
    - `USE_FULL_SCREEN_INTENT`: show the pause screen over the lock screen;
-   - `READ_CONTACTS` (since 1.9.0): to declare before 1.9.1 ships on Play — see
+   - `READ_CONTACTS` (since 1.9.0): to declare before the next Play release — see
      [`docs/PERMISSIONS-PLAY.md`](docs/PERMISSIONS-PLAY.md);
 4. the **foreground services** usage declaration (separate form).
 
@@ -574,7 +574,8 @@ The tag created is `v<versionName>`; `versionName`/`versionCode` must be increme
 
 That is **174 tests** in total (the table above lists the historical suites; the 1.8.0/1.9.0
 additions cover DND boundaries, the call-screening policy, the Zen exit delay, the Zen
-scope and emergency matching, and 1.9.1 adds the exact-alarm banner).
+scope and emergency matching, 1.9.1 adds the exact-alarm banner and 1.9.2 fixes the battery
+instruction).
 
 ```bash
 ./gradlew :app:testDebugUnitTest

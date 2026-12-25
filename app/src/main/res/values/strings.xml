@@ -19,7 +19,7 @@
     <string name="banner_overlay_title">Show above calls</string>
     <string name="banner_overlay_message">Required to display the pause screen during a call.</string>
     <string name="banner_battery_title">Protection after reboot</string>
-    <string name="banner_battery_message">Allow → Battery → Unrestricted</string>
+    <string name="banner_battery_message">Go to Battery > choose Unrestricted</string>
     <string name="banner_notifications_title">Notifications disabled</string>
     <string name="banner_notifications_message">Allow notifications to display pause alerts when a call is blocked.</string>
     <string name="banner_exact_alarm_title">Exact alarms disabled</string>

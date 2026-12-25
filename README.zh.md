@@ -26,8 +26,8 @@ Instant Pause 是一款开源 Android 应用，帮助你**抵御冲动的通话*
 可在应用中切换语言 —— **安全标签页 › 应用语言**（Android 13 及以上）—— 或前往
 **设置 › 应用 › Instant Pause › 语言**；否则应用会跟随手机语言。
 
-> **当前版本。** Google Play 提供 **1.8.0**（`versionCode 19`）。**1.9.1**（`versionCode 21`，`1.9.1`）
-> 已在 GitHub Releases 上发布。它新增了两张 Zen 卡片、可选来电过滤，以及下文所述的 Zen 退出延迟与范围；1.9.1 还增加了可打开系统设置的精确闹钟提示。
+> **当前版本。** Google Play 提供 **1.8.0**（`versionCode 19`）。**1.9.2**（`versionCode 22`，`1.9.2`）
+> 已在 GitHub Releases 上发布。它新增了两张 Zen 卡片、可选来电过滤、下文所述的 Zen 退出延迟与范围，以及可打开系统设置的精确闹钟提示；1.9.2 还修正了五种语言中的电池提示文案。
 
 ---
 
@@ -346,11 +346,11 @@ app/src/main/java/com/instantpause/app/
 
 最新的签名 APK 可在 **[Releases](../../releases/latest)** 中获取：
 
-**[⬇ InstantPause-1.9.1](../../releases/download/v1.9.1/InstantPause-1.9.1.apk)** - 6.8 MB · Android 10+
+**[⬇ InstantPause-1.9.2](../../releases/download/v1.9.2/InstantPause-1.9.2.apk)** - 6.8 MB · Android 10+
 
-上一版本是 **[⬇ InstantPause-1.8.0](../../releases/download/v1.8.0/InstantPause-1.8.0.apk)** - Android 10+。
-两者使用相同的包名 `com.instantpause.app` 和相同的签名密钥，因此 1.9.1 可直接覆盖安装
-1.8.0 或 1.9.0 并保留你的数据。Debug 构建使用 `com.instantpause.app.debug`，可以共存。
+上一版本是 **[⬇ InstantPause-1.9.1](../../releases/download/v1.9.1/InstantPause-1.9.1.apk)** - Android 10+。
+两者使用相同的包名 `com.instantpause.app` 和相同的签名密钥，因此 1.9.2 可直接覆盖安装
+1.8.0、1.9.0 或 1.9.1 并保留你的数据。Debug 构建使用 `com.instantpause.app.debug`，可以共存。
 
 > 1.8.0 已在 **Google Play 上线**。其签名 APK 也已附在 `v1.8.0` 发布页中，仍是直接下载渠道。
 
@@ -358,10 +358,10 @@ Google Play：**https://play.google.com/store/apps/details?id=com.instantpause.a
 
 ```bash
 # 校验下载文件的完整性
+sha256sum InstantPause-1.9.2.apk
 sha256sum InstantPause-1.9.1.apk
-sha256sum InstantPause-1.8.0.apk
+# c52897b6837ad3f0e43b54f7cd828e22758c8ac7f1808c58931edb1a03042627
 # 6418a6329d88eff668208588aa92ae5698681c10ebfb5f2ce8ce77d8c7aa695a
-# a14c4808f15660304801b853c3850c27900cc8bdf98f01a671377a27434c2b29
 ```
 
 > 🔄 **1.4.0 中已更改包名**：1.3.x 及更早版本使用
@@ -542,7 +542,7 @@ signing.keyPassword=…
 | `ExactAlarmNoticeTest`（4） | 精确闹钟提示：API 31+、勿扰开启、缺少权限，其余情况隐藏 |
 | `ExampleUnitTest`（1） | 测试运行器的基本检查 |
 
-合计 **174 个测试**（上表列出的是历史测试套件；1.8.0/1.9.0 的新增测试覆盖勿扰边界、通话筛选策略、Zen 退出延迟、Zen 范围及紧急号码匹配；1.9.1 新增精确闹钟提示测试）。
+合计 **174 个测试**（上表列出的是历史测试套件；1.8.0/1.9.0 的新增测试覆盖勿扰边界、通话筛选策略、Zen 退出延迟、Zen 范围及紧急号码匹配；1.9.1 新增精确闹钟提示测试，1.9.2 修正电池提示文案）。
 
 ```bash
 ./gradlew :app:testDebugUnitTest

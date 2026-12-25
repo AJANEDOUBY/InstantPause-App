@@ -330,6 +330,74 @@ Nueva formulación: «Modo Zen - prefiero esperar antes de llamar».
 
 ---
 
+## 1.9.2 — consigne batterie clarifiée, publiée sur GitHub et GitLab, non soumise au Play
+
+Textes de la version 1.9.2 (disponible sur GitHub Releases et GitLab, **aucune soumission Play**).
+Respectent la limite de 500 caractères et la règle « trois phrases maximum, ce qui change
+pour l'utilisateur ». Google Play reste sur 1.8.0.
+
+### Français — `fr-FR`
+
+```
+<fr-FR>
+La consigne du bandeau batterie est désormais limpide : « Allez dans Batterie > choisir Sans restriction ».
+
+La flèche, mal affichée sur certains téléphones, est remplacée par cette phrase dans les cinq langues.
+
+Rappel : la 1.9.1 ajoute le bandeau d'alarmes exactes et les nouveautés Zen de la 1.9.0.
+</fr-FR>
+```
+
+### Anglais — `en-US`
+
+```
+<en-US>
+The battery banner instruction is now crystal clear: "Go to Battery > choose Unrestricted".
+
+The arrow that rendered poorly on some phones is replaced by this wording in all five languages.
+
+Reminder: 1.9.1 adds the exact-alarm banner and the Zen features from 1.9.0.
+</en-US>
+```
+
+### Espagnol — `es-ES`
+
+```
+<es-ES>
+La indicación del aviso de batería ahora es clara: «Ve a Batería > elige Sin restricciones».
+
+La flecha que se veía mal en algunos teléfonos se sustituye por esta frase en los cinco idiomas.
+
+Recordatorio: la 1.9.1 añade el aviso de alarmas exactas y las novedades Zen de la 1.9.0.
+</es-ES>
+```
+
+### Chinois simplifié — `zh-CN`
+
+```
+<zh-CN>
+电池提示现在清晰明了：“前往电池 > 选择不受限制”。
+
+部分手机上显示异常的箭头已由五种语言中的这句说明取代。
+
+提示：1.9.1 新增精确闹钟提示及 1.9.0 的 Zen 新功能。
+</zh-CN>
+```
+
+### Hindi — `hi-IN`
+
+```
+<hi-IN>
+बैटरी बैनर का निर्देश अब स्पष्ट है: "बैटरी में जाएँ > असीमित चुनें"।
+
+कुछ फ़ोन पर ठीक से न दिखने वाले तीर की जगह पाँचों भाषाओं में यह वाक्य जोड़ा गया है।
+
+याद रहे: 1.9.1 सटीक-अलार्म बैनर और 1.9.0 की Zen सुविधाएँ लाता है।
+</hi-IN>
+```
+
+---
+
 ## Modèle pour la prochaine version
 
 Garde la même structure : trois phrases maximum, ce qui change pour l'utilisateur, aucun détail

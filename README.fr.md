@@ -29,10 +29,11 @@ hindi**. La langue se choisit dans l'app — **onglet Sécurité › Langue de l
 (Android 13 et plus) — ou dans **Réglages › Applications › Instant Pause › Langue** ; sinon
 l'app suit la langue du téléphone.
 
-> **Versions en cours.** Google Play diffuse la **1.8.0** (`versionCode 19`). La **1.9.1**
-> (`versionCode 21`, `1.9.1`) est disponible sur GitHub Releases. Elle apporte les deux
-> cartes Zen, le filtrage facultatif des appels entrants et le délai et la portée du Zen
-> décrits plus bas, ainsi qu'un bandeau d'alarmes exactes qui ouvre le réglage système.
+> **Versions en cours.** Google Play diffuse la **1.8.0** (`versionCode 19`). La **1.9.2**
+> (`versionCode 22`, `1.9.2`) est disponible sur GitHub Releases. Elle apporte les deux
+> cartes Zen, le filtrage facultatif des appels entrants, le délai et la portée du Zen
+> décrits plus bas, le bandeau d'alarmes exactes et la consigne batterie corrigée dans les
+> cinq langues.
 
 ---
 
@@ -371,11 +372,11 @@ Aucune dépendance réseau, aucun analytics, aucun compte.
 
 Le dernier APK signé est dans les **[Releases](../../releases/latest)** :
 
-**[⬇ InstantPause-1.9.1](../../releases/download/v1.9.1/InstantPause-1.9.1.apk)** - 6,8 Mo · Android 10+
+**[⬇ InstantPause-1.9.2](../../releases/download/v1.9.2/InstantPause-1.9.2.apk)** - 6,8 Mo · Android 10+
 
-La version précédente est **[⬇ InstantPause-1.8.0](../../releases/download/v1.8.0/InstantPause-1.8.0.apk)** - Android 10+.
+La version précédente est **[⬇ InstantPause-1.9.1](../../releases/download/v1.9.1/InstantPause-1.9.1.apk)** - Android 10+.
 Les deux utilisent le même paquet `com.instantpause.app` et la même clé de signature :
-la 1.9.1 s'installe par-dessus la 1.8.0 ou la 1.9.0 en conservant vos données. Les builds de debug
+la 1.9.2 s'installe par-dessus la 1.8.0, la 1.9.0 ou la 1.9.1 en conservant vos données. Les builds de debug
 utilisent `com.instantpause.app.debug` et peuvent coexister.
 
 > La 1.8.0 est **disponible sur Google Play**. Son APK signé est également joint à la
@@ -385,10 +386,10 @@ Google Play : **https://play.google.com/store/apps/details?id=com.instantpause.a
 
 ```bash
 # Vérifier l'intégrité du fichier téléchargé
+sha256sum InstantPause-1.9.2.apk
 sha256sum InstantPause-1.9.1.apk
-sha256sum InstantPause-1.8.0.apk
+# c52897b6837ad3f0e43b54f7cd828e22758c8ac7f1808c58931edb1a03042627
 # 6418a6329d88eff668208588aa92ae5698681c10ebfb5f2ce8ce77d8c7aa695a
-# a14c4808f15660304801b853c3850c27900cc8bdf98f01a671377a27434c2b29
 ```
 
 > 🔄 **Paquet renommé en 1.4.0** : les versions 1.3.x et antérieures utilisaient
@@ -574,7 +575,8 @@ Le tag créé est `v<versionName>` ; il faut incrémenter `versionName`/`version
 
 Soit **174 tests** au total (le tableau ci-dessus liste les suites historiques ; les ajouts
 1.8.0/1.9.0 couvrent les frontières DND, la politique de filtrage, le délai et la portée du
-Zen, et les numéros d'urgence ; la 1.9.1 ajoute le bandeau d'alarmes exactes).
+Zen, et les numéros d'urgence ; la 1.9.1 ajoute le bandeau d'alarmes exactes et la 1.9.2
+corrige la consigne batterie).
 
 ```bash
 ./gradlew :app:testDebugUnitTest

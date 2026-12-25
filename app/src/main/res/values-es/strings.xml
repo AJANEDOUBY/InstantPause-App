@@ -21,7 +21,7 @@
     <string name="banner_overlay_title">Mostrar sobre las llamadas</string>
     <string name="banner_overlay_message">Necesario para mostrar la pantalla de pausa durante una llamada.</string>
     <string name="banner_battery_title">Protección tras reiniciar</string>
-    <string name="banner_battery_message">Permitir → Batería → Sin restricciones</string>
+    <string name="banner_battery_message">Ve a Batería > elige Sin restricciones</string>
     <string name="banner_notifications_title">Notificaciones desactivadas</string>
     <string name="banner_notifications_message">Permita las notificaciones para mostrar alertas de pausa al bloquear una llamada.</string>
     <string name="banner_exact_alarm_title">Alarmas exactas desactivadas</string>

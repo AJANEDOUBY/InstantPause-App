@@ -16,7 +16,7 @@
     <string name="banner_overlay_title">Affichage par-dessus les appels</string>
     <string name="banner_overlay_message">Requis pour montrer l\'écran de pause pendant un appel.</string>
     <string name="banner_battery_title">Protection après redémarrage</string>
-    <string name="banner_battery_message">Autoriser → Batterie → Non restreinte</string>
+    <string name="banner_battery_message">Allez dans Batterie > choisir Sans restriction</string>
     <string name="banner_notifications_title">Notifications désactivées</string>
     <string name="banner_notifications_message">Autorisez les notifications pour afficher les alertes de pause lors d’un blocage.</string>
     <string name="banner_exact_alarm_title">Alarmes exactes désactivées</string>

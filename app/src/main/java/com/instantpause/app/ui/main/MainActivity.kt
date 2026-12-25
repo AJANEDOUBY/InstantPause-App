@@ -307,7 +307,7 @@ class MainActivity : ComponentActivity() {
         // L'extra :settings:show_fragment est ignoré par InstalledAppDetails, et
         // IGNORE_BATTERY_OPTIMIZATION_SETTINGS ouvre une liste globale de 31 apps.
         // On ouvre donc la fiche de l'app et le texte du bandeau donne le chemin exact
-        // (« Autoriser → Batterie → Non restreinte ») pour ne rien laisser deviner.
+        // (« Allez dans Batterie > choisir Sans restriction ») pour ne rien laisser deviner.
         openAppSettings()
     }
 }
