@@ -1,0 +1,23 @@
+<b>Espera hasta mañana antes de llamar.</b>
+
+Instant Pause es una aplicación Android libre y de código abierto que te ayuda a resistir llamadas impulsivas. Durante las franjas horarias que configures, cada llamada saliente de tu tarjeta SIM se intercepta y se sustituye por una pantalla de pausa sensorial: respira, cálmate y decide. Cerrar la pantalla no realiza la llamada: las llamadas siguen bloqueadas hasta que termine la franja protegida.
+
+<b>Qué hace</b>
+• Franjas recurrentes por día de la semana, incluido el cruce de medianoche (p. ej. 22:00 → 07:00)
+• Modo Zen: bloqueo puntual de 4, 6, 8, 10 o 12 horas con un toque, con retraso de salida y alcance configurables
+• Lista de contactos de confianza siempre accesibles, con corte opcional a los 3 minutos
+• Filtrado opcional de llamadas entrantes mediante el rol de filtrado de Android (dos tarjetas Zen: salientes y entrantes)
+• No molestar opcional durante la pausa, restaurando el ajuste de sonido anterior
+• Registro local de bloqueos y código de protección para acortar o detener una franja
+• Interfaz en inglés, español, francés, chino simplificado e hindi
+
+<b>Solo llamadas telefónicas</b>
+Instant Pause intercepta las llamadas salientes realizadas con tu tarjeta SIM y el marcador del teléfono. Las llamadas dentro de WhatsApp, Signal, Telegram, Messenger u otras aplicaciones no pueden ser interceptadas por Android y no se ven afectadas.
+
+<b>Las emergencias siempre pasan</b>
+Los números de emergencia (112, 15, 17, 18, 19…) nunca se bloquean. Los contactos de confianza y el filtrado de entrantes dejan pasar la llamada ante cualquier error o duda.
+
+<b>Tus datos se quedan en tu teléfono</b>
+Sin cuenta, sin anuncios, sin analítica, sin servidor y sin acceso a la red. Las franjas, contactos, ajustes y el registro permanecen en el almacenamiento privado de la aplicación. Todas las dependencias son libres; F-Droid compila el APK desde el código fuente.
+
+Política de privacidad: https://ajanedouby.github.io/instant-pause-privacy/

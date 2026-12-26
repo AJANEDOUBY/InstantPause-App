@@ -1,0 +1,23 @@
+<b>Attendez demain avant d'appeler.</b>
+
+Instant Pause est une application Android libre et open source qui vous aide à résister aux appels impulsifs. Pendant les plages horaires que vous définissez, chaque appel sortant via votre carte SIM est intercepté et remplacé par un écran de pause sensoriel : respirer, se calmer, puis décider. Fermer l'écran ne passe pas l'appel : les appels restent bloqués jusqu'à la fin de la plage protégée.
+
+<b>Ce que fait l'application</b>
+• Plages récurrentes par jour de la semaine, avec franchissement de minuit (ex. 22:00 → 07:00)
+• Mode Zen : blocage ponctuel de 4, 6, 8, 10 ou 12 heures en un geste, avec délai de sortie et portée configurables
+• Liste de contacts de confiance toujours joignables, avec coupure facultative à 3 minutes
+• Filtrage facultatif des appels entrants via le rôle de filtrage d'appels Android (deux cartes Zen : sortants et entrants)
+• Ne pas déranger facultatif pendant la pause, avec restauration du réglage sonore précédent
+• Journal local des blocages et code de protection pour raccourcir ou arrêter une plage
+• Interface en anglais, espagnol, français, chinois simplifié et hindi
+
+<b>Appels téléphoniques uniquement</b>
+Instant Pause intercepte les appels sortants passés avec votre carte SIM et le composeur du téléphone. Les appels effectués dans WhatsApp, Signal, Telegram, Messenger ou d'autres applications ne peuvent pas être interceptés par Android et ne sont donc pas affectés.
+
+<b>Les urgences passent toujours</b>
+Les numéros d'urgence (112, 15, 17, 18, 19…) ne sont jamais bloqués. Les contacts de confiance et le filtrage des appels entrants laissent passer l'appel en cas de doute ou d'erreur.
+
+<b>Vos données restent sur votre téléphone</b>
+Aucun compte, aucune publicité, aucune analyse, aucun serveur, aucun accès réseau. Plages, contacts, réglages et journal restent dans le stockage privé de l'application. Toutes les dépendances sont libres ; l'APK est compilé depuis les sources par F-Droid.
+
+Politique de confidentialité : https://ajanedouby.github.io/instant-pause-privacy/

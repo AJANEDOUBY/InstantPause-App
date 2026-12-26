@@ -1,0 +1,1 @@
+1.9.2: two Zen cards (outgoing and incoming), optional incoming-call filtering with contact whitelist, Zen exit delay and scope, exact-alarm banner and clearer battery instruction in all five languages.

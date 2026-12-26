@@ -1,0 +1,1 @@
+1.9.2 : deux cartes Zen (sortants / entrants), filtrage facultatif des appels entrants avec liste de contacts autorisés, délai de sortie et portée du Zen, bandeau d'alarmes exactes et consigne batterie corrigée dans les cinq langues.

@@ -1,0 +1,23 @@
+<b>Wait until tomorrow before calling.</b>
+
+Instant Pause is a free, open-source Android app that helps you resist impulsive phone calls. During the time windows you set, every outgoing SIM call is intercepted and replaced by a sensory pause screen: breathe, calm down, then decide. Closing the screen does not place the call — calls stay blocked until the protected window ends.
+
+<b>What it does</b>
+• Recurring time windows per day of the week, including midnight crossing (e.g. 22:00 → 07:00)
+• Zen mode: a one-off block of 4, 6, 8, 10 or 12 hours with a single tap, with configurable exit delay and scope
+• Whitelist of trusted contacts always reachable, with an optional 3-minute hang-up
+• Optional incoming-call filtering via Android's Call screening role (two Zen cards: outgoing and incoming)
+• Optional Do Not Disturb during the pause, restoring your previous sound setting afterwards
+• Local block log and a protection code required to shorten or stop a window
+• Interface in English, Spanish, French, Simplified Chinese and Hindi
+
+<b>Phone calls only</b>
+Instant Pause intercepts outgoing calls made with your SIM card and the phone dialler. Calls made inside WhatsApp, Signal, Telegram, Messenger or other apps cannot be intercepted by Android, so they are not affected.
+
+<b>Emergencies always go through</b>
+Emergency numbers (112, 15, 17, 18, 19…) are never blocked. Trusted contacts and incoming-call filtering fail open on any error or doubt.
+
+<b>Your data stays on your phone</b>
+No account, no ads, no analytics, no server, no network access. Windows, contacts, settings and the block log stay in the app's private storage. All dependencies are free and open source; built from source by F-Droid.
+
+Privacy policy: https://ajanedouby.github.io/instant-pause-privacy/

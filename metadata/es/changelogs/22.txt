@@ -1,0 +1,1 @@
+1.9.2: dos tarjetas Zen (salientes / entrantes), filtrado opcional de llamadas entrantes con lista de contactos permitidos, retraso y alcance de salida del Zen, aviso de alarmas exactas e instrucción de batería corregida en los cinco idiomas.
